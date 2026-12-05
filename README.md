@@ -34,12 +34,6 @@
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
-<!-- ==================== ACTIVE DEVELOPMENT ==================== -->
-
-## ACTIVE_DEVELOPMENT
-
-<img src="assets/active.svg" width="100%" alt="ACTIVE_DEVELOPMENT / ONGOING_MISSIONS" />
-
 <!-- ==================== CONTRIBUTION GRAPH ==================== -->
 
 ## CONTRIBUTION_GRAPH
