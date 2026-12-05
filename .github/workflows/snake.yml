@@ -1,0 +1,44 @@
+name: Generate Contribution Snake HUD
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate contribution snake SVG
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: chz07yon
+          outputs: |
+            dist/github-snake.svg?color_snake=#ffc900&color_dots=#161616,#5a0000,#8a0000,#c40000,#ff2a2a
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Wrap contribution snake in HUD frame
+        run: node scripts/wrap-snake.js dist/github-snake.svg out/github-snake-hud.svg
+
+      - name: Publish github-snake-hud.svg to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: out
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

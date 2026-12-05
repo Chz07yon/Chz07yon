@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-label="CHRIS — ECE · EMBEDDED · CREATIVE STUDIO · THE RED STUDIOS">
+  <defs>
+    <!-- Ambient backdrop radial gradient -->
+    <radialGradient id="bg-aura" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#5a0000" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#220000" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Soft red radial glow behind hero name -->
+    <radialGradient id="name-aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e10600" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#5a0000" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Glass panel subtle top-to-bottom sheen -->
+    <linearGradient id="glass-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e0a0a" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#110606" stop-opacity="0.64"/>
+      <stop offset="100%" stop-color="#0d0404" stop-opacity="0.74"/>
+    </linearGradient>
+
+    <!-- Subtle HUD micro-grid -->
+    <pattern id="hud-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#5a0000" stroke-width="0.5" stroke-opacity="0.22"/>
+    </pattern>
+
+    <!-- Gold HUD neon glow -->
+    <filter id="gold-glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Soft red neon halo (outer glow only, keeps white text crisp) -->
+    <filter id="red-neon-pulse" x="-20%" y="-40%" width="140%" height="180%">
+      <feFlood flood-color="#e10600" flood-opacity="1" result="red"/>
+      <feComposite in="red" in2="SourceAlpha" operator="in" result="redMask"/>
+      <feGaussianBlur in="redMask" stdDeviation="11" result="outerBlur"/>
+      <feGaussianBlur in="redMask" stdDeviation="3.5" result="innerBlur"/>
+      <feMerge result="combinedBlur">
+        <feMergeNode in="outerBlur"/>
+        <feMergeNode in="innerBlur"/>
+      </feMerge>
+      <feComposite in="combinedBlur" in2="SourceAlpha" operator="out"/>
+    </filter>
+  </defs>
+
+  <style>
+    .trace-long {
+      stroke-dasharray: 334;
+      stroke-dashoffset: 334;
+      animation: drawLong 9s ease-in-out infinite;
+    }
+    .trace-mid {
+      stroke-dasharray: 178;
+      stroke-dashoffset: 178;
+      animation: drawMid 9s ease-in-out infinite;
+    }
+    .trace-short {
+      stroke-dasharray: 104;
+      stroke-dashoffset: 104;
+      animation: drawShort 9s ease-in-out infinite;
+    }
+    .trace-center {
+      stroke-dasharray: 170;
+      stroke-dashoffset: 170;
+      animation: drawCenter 9s ease-in-out infinite;
+    }
+    .trace-nodes {
+      opacity: 0;
+      animation: nodesPulse 9s ease-in-out infinite;
+    }
+    .name-fade {
+      opacity: 0;
+      animation: nameReveal 9s ease-in-out infinite;
+    }
+    .name-glow {
+      opacity: 0;
+      animation: redNeonPulse 9s ease-in-out infinite;
+    }
+
+    @keyframes drawLong {
+      0%   { stroke-dashoffset: 334; opacity: 0.25; }
+      26%  { stroke-dashoffset: 0;   opacity: 1; }
+      84%  { stroke-dashoffset: 0;   opacity: 1; }
+      93%  { stroke-dashoffset: 0;   opacity: 0.15; }
+      100% { stroke-dashoffset: 334; opacity: 0.15; }
+    }
+    @keyframes drawMid {
+      0%, 6% { stroke-dashoffset: 178; opacity: 0.2; }
+      30%    { stroke-dashoffset: 0;   opacity: 1; }
+      84%    { stroke-dashoffset: 0;   opacity: 1; }
+      93%    { stroke-dashoffset: 0;   opacity: 0.15; }
+      100%   { stroke-dashoffset: 178; opacity: 0.15; }
+    }
+    @keyframes drawShort {
+      0%, 4% { stroke-dashoffset: 104; opacity: 0.2; }
+      22%    { stroke-dashoffset: 0;   opacity: 1; }
+      84%    { stroke-dashoffset: 0;   opacity: 1; }
+      93%    { stroke-dashoffset: 0;   opacity: 0.15; }
+      100%   { stroke-dashoffset: 104; opacity: 0.15; }
+    }
+    @keyframes drawCenter {
+      0%, 12% { stroke-dashoffset: 170; opacity: 0.2; }
+      34%     { stroke-dashoffset: 0;   opacity: 1; }
+      84%     { stroke-dashoffset: 0;   opacity: 1; }
+      93%     { stroke-dashoffset: 0;   opacity: 0.15; }
+      100%    { stroke-dashoffset: 170; opacity: 0.15; }
+    }
+    @keyframes nodesPulse {
+      0%, 24%   { opacity: 0; }
+      34%, 84%  { opacity: 1; }
+      93%, 100% { opacity: 0; }
+    }
+    @keyframes nameReveal {
+      0%, 28%   { opacity: 0; }
+      44%, 84%  { opacity: 1; }
+      93%, 100% { opacity: 0; }
+    }
+    @keyframes redNeonPulse {
+      0%, 30%   { opacity: 0; }
+      44%       { opacity: 0.6; }
+      55%       { opacity: 1; }
+      65%       { opacity: 0.42; }
+      75%       { opacity: 0.95; }
+      84%       { opacity: 0.55; }
+      93%, 100% { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .trace-long,
+      .trace-mid,
+      .trace-short,
+      .trace-center,
+      .trace-nodes,
+      .name-fade,
+      .name-glow {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+      .trace-long,
+      .trace-mid,
+      .trace-short,
+      .trace-center,
+      .trace-nodes,
+      .name-fade {
+        opacity: 1 !important;
+      }
+      .name-glow {
+        opacity: 0.8 !important;
+      }
+    }
+  </style>
+
+  <!-- Self-contained solid background for both GitHub light & dark mode -->
+  <rect width="1000" height="240" fill="#0a0a0a"/>
+  <rect width="1000" height="240" fill="url(#bg-aura)"/>
+
+  <!-- Glass-like semi-transparent inner HUD panel -->
+  <rect x="36" y="24" width="928" height="192" rx="3" fill="url(#glass-fill)" stroke="#5a0000" stroke-width="1"/>
+  <rect x="36" y="24" width="928" height="192" rx="3" fill="url(#hud-grid)" opacity="0.65"/>
+
+  <!-- Subtle inner border & specular highlight -->
+  <rect x="44" y="32" width="912" height="176" rx="2" fill="none" stroke="#8a8a8a" stroke-opacity="0.14" stroke-width="1"/>
+  <line x1="56" y1="25" x2="944" y2="25" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
+
+  <!-- Side reticle ticks -->
+  <g stroke="#8a8a8a" stroke-opacity="0.35" stroke-width="1">
+    <line x1="48" y1="120" x2="64" y2="120"/>
+    <line x1="936" y1="120" x2="952" y2="120"/>
+    <line x1="500" y1="24" x2="500" y2="31"/>
+    <line x1="500" y1="209" x2="500" y2="216"/>
+  </g>
+
+  <!-- Gold HUD corner brackets -->
+  <g fill="none" stroke="#ffc900" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">
+    <path d="M 16 44 L 16 12 L 48 12"/>
+    <path d="M 952 12 L 984 12 L 984 44"/>
+    <path d="M 16 196 L 16 228 L 48 228"/>
+    <path d="M 952 228 L 984 228 L 984 196"/>
+  </g>
+  <g fill="none" stroke="#ffc900" stroke-width="1" stroke-opacity="0.55">
+    <path d="M 24 36 L 24 20 L 40 20"/>
+    <path d="M 960 20 L 976 20 L 976 36"/>
+    <path d="M 24 204 L 24 220 L 40 220"/>
+    <path d="M 960 220 L 976 220 L 976 204"/>
+  </g>
+
+  <!-- Animated gold circuit traces around the frame -->
+  <g fill="none" stroke="#ffc900" stroke-linecap="round" stroke-linejoin="round" filter="url(#gold-glow)">
+    <!-- Perimeter main traces (length 332.63 -> 334) -->
+    <path class="trace-long" stroke-width="1.3" d="M 54 16 L 220 16 L 236 32 L 380 32"/>
+    <path class="trace-long" stroke-width="1.3" d="M 946 16 L 780 16 L 764 32 L 620 32"/>
+    <path class="trace-long" stroke-width="1.3" d="M 54 224 L 220 224 L 236 208 L 380 208"/>
+    <path class="trace-long" stroke-width="1.3" d="M 946 224 L 780 224 L 764 208 L 620 208"/>
+
+    <!-- Inner branch traces (length 176.97 -> 178) -->
+    <path class="trace-mid" stroke-width="1" stroke-opacity="0.75" d="M 88 24 L 160 24 L 172 36 L 260 36"/>
+    <path class="trace-mid" stroke-width="1" stroke-opacity="0.75" d="M 912 24 L 840 24 L 828 36 L 740 36"/>
+    <path class="trace-mid" stroke-width="1" stroke-opacity="0.75" d="M 88 216 L 160 216 L 172 204 L 260 204"/>
+    <path class="trace-mid" stroke-width="1" stroke-opacity="0.75" d="M 912 216 L 840 216 L 828 204 L 740 204"/>
+
+    <!-- Side vertical traces (length 102.63 -> 104) -->
+    <path class="trace-short" stroke-width="1.2" d="M 20 50 L 20 96 L 36 112 L 36 146"/>
+    <path class="trace-short" stroke-width="1.2" d="M 980 50 L 980 96 L 964 112 L 964 146"/>
+
+    <!-- Top & bottom center bridge traces (length 168.28 -> 170) -->
+    <path class="trace-center" stroke-width="1.1" d="M 420 20 L 456 20 L 466 30 L 534 30 L 544 20 L 580 20"/>
+    <path class="trace-center" stroke-width="1.1" d="M 420 220 L 456 220 L 466 210 L 534 210 L 544 220 L 580 220"/>
+  </g>
+
+  <!-- Circuit terminal solder pads -->
+  <g class="trace-nodes" fill="#ffc900" filter="url(#gold-glow)">
+    <circle cx="380" cy="32" r="2.3"/>
+    <circle cx="620" cy="32" r="2.3"/>
+    <circle cx="380" cy="208" r="2.3"/>
+    <circle cx="620" cy="208" r="2.3"/>
+    <circle cx="260" cy="36" r="1.8"/>
+    <circle cx="740" cy="36" r="1.8"/>
+    <circle cx="260" cy="204" r="1.8"/>
+    <circle cx="740" cy="204" r="1.8"/>
+    <circle cx="36" cy="146" r="2"/>
+    <circle cx="964" cy="146" r="2"/>
+    <circle cx="420" cy="20" r="1.8"/>
+    <circle cx="580" cy="20" r="1.8"/>
+    <circle cx="420" cy="220" r="1.8"/>
+    <circle cx="580" cy="220" r="1.8"/>
+  </g>
+
+  <!-- Soft ambient aura behind name -->
+  <ellipse class="name-fade" cx="500" cy="100" rx="220" ry="42" fill="url(#name-aura)"/>
+
+  <!-- TODO: I may add my surname later — edit the single <text id="hero-name"> element below -->
+  <text id="hero-name" class="name-fade" x="500" y="116" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI', Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="14">CHRIS</text>
+  <!-- Pulsing red neon halo synced to #hero-name -->
+  <use href="#hero-name" xlink:href="#hero-name" class="name-glow" filter="url(#red-neon-pulse)"/>
+
+  <!-- Thin bordered subtitle strip -->
+  <g class="name-fade">
+    <rect x="170" y="146" width="660" height="32" rx="2" fill="#160606" fill-opacity="0.82" stroke="#5a0000" stroke-width="1"/>
+    <line x1="170" y1="146" x2="170" y2="178" stroke="#e10600" stroke-width="2"/>
+    <line x1="830" y1="146" x2="830" y2="178" stroke="#e10600" stroke-width="2"/>
+    <rect x="174" y="150" width="3" height="3" fill="#ffc900"/>
+    <rect x="823" y="171" width="3" height="3" fill="#ffc900"/>
+    <text x="500" y="166" text-anchor="middle" fill="#ffffff" font-family="'Courier New', monospace" font-size="12.5" font-weight="600" letter-spacing="2.2">ECE &#x00B7; EMBEDDED &#x00B7; CREATIVE STUDIO &#x00B7; THE RED STUDIOS</text>
+  </g>
+</svg>
