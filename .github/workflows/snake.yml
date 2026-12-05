@@ -32,10 +32,23 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Preserve existing output branch files
+        run: |
+          mkdir -p out
+          if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
+            git fetch origin output --depth=1
+            git archive FETCH_HEAD | tar -x -C out || true
+          fi
+
       - name: Wrap contribution snake in HUD frame
         run: node scripts/wrap-snake.js dist/github-snake.svg out/github-snake-hud.svg
 
-      - name: Publish github-snake-hud.svg to output branch
+      - name: Generate GitHub stats HUD card
+        run: node scripts/generate-stats.js out/stats-hud.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Publish HUD assets to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output

@@ -68,10 +68,8 @@
 
 ## GitHub Stats
 
-<p>
-  <img src="https://github-readme-stats.vercel.app/api?username=chz07yon&show_icons=true&hide_border=false&bg_color=0a0a0a&title_color=ffc900&text_color=ffffff&icon_color=e10600&border_color=5a0000" alt="GitHub Stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=chz07yon&layout=compact&bg_color=0a0a0a&title_color=ffc900&text_color=ffffff&border_color=5a0000" alt="Top Languages" />
-</p>
+<img src="https://raw.githubusercontent.com/chz07yon/chz07yon/output/stats-hud.svg" width="100%" alt="GitHub stats">
+
 <p>
   <img src="https://streak-stats.demolab.com?user=chz07yon&background=0a0a0a&ring=e10600&fire=ffc900&currStreakNum=ffffff&sideNums=ffffff&currStreakLabel=ffc900&sideLabels=ffffff&dates=aaaaaa&stroke=5a0000&border=5a0000" alt="GitHub Streak Stats" />
 </p>
@@ -80,9 +78,50 @@
 
 ## HACKATHON_LOG
 
-</div>
+<img src="assets/hackathons.svg" width="100%" alt="HACKATHON_LOG / MISSION_HISTORY" />
 
-- **Smart India Hackathon**: Smart Disaster Monitoring System (submission)
-- **Karnataka Hardware Hackathon**: AI Road Health Scanner (entry)
-- **Tech Nova NextGen Build-a-thon (VVCE)**: smart drainage waste collection (entry)
-- **Sustain-IQ 24-hour hackathon**: built the event clock/timer display
+<img src="assets/divider.svg" width="100%" alt="" />
+
+<img src="assets/footer.svg" width="100%" alt="END_OF_TRANSMISSION — Built with hardware, code and a camera · THE RED STUDIOS" />
+
+<p><strong>Let's build something.</strong></p>
+
+<p>
+  <a href="https://www.instagram.com/z__chris_/" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/Instagram-0a0a0a?style=for-the-badge&logo=instagram&logoColor=ffc900" alt="Instagram" />
+  </a>
+  <a href="https://www.linkedin.com/in/chris-zeyon-pinto-21329a397/" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/LinkedIn-0a0a0a?style=for-the-badge&logo=linkedin&logoColor=ffc900" alt="LinkedIn" />
+  </a>
+  <a href="mailto:chz07yon@gmail.com">
+    <img src="https://img.shields.io/badge/Gmail-0a0a0a?style=for-the-badge&logo=gmail&logoColor=ffc900" alt="Gmail" />
+  </a>
+  <a href="https://github.com/Chz07yon" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/GitHub-0a0a0a?style=for-the-badge&logo=github&logoColor=ffc900" alt="GitHub" />
+  </a>
+</p>
+
+<img src="assets/hackathons.svg" width="100%" alt="HACKATHON_LOG / MISSION_HISTORY" />
+
+<img src="assets/divider.svg" width="100%" alt="" />
+
+<img src="assets/footer.svg" width="100%" alt="END_OF_TRANSMISSION — Built with hardware, code and a camera · THE RED STUDIOS" />
+
+<p><strong>Let's build something.</strong></p>
+
+<p>
+  <a href="https://www.instagram.com/z__chris_/" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/Instagram-0a0a0a?style=for-the-badge&logo=instagram&logoColor=ffc900" alt="Instagram" />
+  </a>
+  <a href="https://www.linkedin.com/in/chris-zeyon-pinto-21329a397/" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/LinkedIn-0a0a0a?style=for-the-badge&logo=linkedin&logoColor=ffc900" alt="LinkedIn" />
+  </a>
+  <a href="mailto:chz07yon@gmail.com">
+    <img src="https://img.shields.io/badge/Gmail-0a0a0a?style=for-the-badge&logo=gmail&logoColor=ffc900" alt="Gmail" />
+  </a>
+  <a href="https://github.com/Chz07yon" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/GitHub-0a0a0a?style=for-the-badge&logo=github&logoColor=ffc900" alt="GitHub" />
+  </a>
+</p>
+
+</div>
