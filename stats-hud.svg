@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="220" viewBox="0 0 1000 220" role="img" aria-label="GitHub Stats and Top Languages for chz07yon">
+  <defs>
+    <radialGradient id="stats-aura" cx="50%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#5a0000" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="panel-glass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#170707" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#0d0404" stop-opacity="0.88"/>
+    </linearGradient>
+    <filter id="gold-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="red-glow" x="-15%" y="-60%" width="130%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Self-contained solid background -->
+  <rect width="1000" height="220" fill="#0a0a0a"/>
+  <rect width="1000" height="220" fill="url(#stats-aura)"/>
+
+  <!-- Gold HUD corner brackets -->
+  <g fill="none" stroke="#ffc900" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">
+    <path d="M 16 40 L 16 12 L 44 12"/>
+    <path d="M 956 12 L 984 12 L 984 40"/>
+    <path d="M 16 180 L 16 208 L 44 208"/>
+    <path d="M 956 208 L 984 208 L 984 180"/>
+  </g>
+
+  <!-- Center bridge link -->
+  <line x1="500" y1="24" x2="500" y2="196" stroke="#5a0000" stroke-opacity="0.55" stroke-width="1"/>
+  <circle cx="500" cy="110" r="2.2" fill="#ffc900"/>
+
+  <!-- Left Panel: STATS -->
+  <g>
+    <rect x="32" y="18" width="458" height="184" rx="4" fill="url(#panel-glass)" stroke="#5a0000" stroke-width="1"/>
+    <line x1="46" y1="19" x2="476" y2="19" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="54" y="31" width="4" height="14" rx="1" fill="#ffc900" filter="url(#gold-glow)"/>
+    <text x="66" y="42" fill="#ffffff" font-family="'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="1.6">STATS</text>
+    <text x="468" y="42" text-anchor="end" fill="#8a8a8a" font-family="'Courier New', monospace" font-size="11.5">@chz07yon</text>
+    <line x1="54" y1="53" x2="468" y2="53" stroke="#5a0000" stroke-width="1"/>
+    
+    <text x="54" y="78" fill="#ffc900" font-family="'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="0.6">PUBLIC REPOS</text>
+    <text x="236" y="78" fill="#8a8a8a" font-family="'Courier New', monospace" font-size="12.5">:</text>
+    <text x="468" y="78" text-anchor="end" fill="#ffffff" font-family="'Courier New', monospace" font-size="13" font-weight="700">19</text>
+    <line x1="54" y1="86" x2="468" y2="86" stroke="#5a0000" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="54" y="104" fill="#ffc900" font-family="'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="0.6">TOTAL STARS</text>
+    <text x="236" y="104" fill="#8a8a8a" font-family="'Courier New', monospace" font-size="12.5">:</text>
+    <text x="468" y="104" text-anchor="end" fill="#ffffff" font-family="'Courier New', monospace" font-size="13" font-weight="700">0</text>
+    <line x1="54" y1="112" x2="468" y2="112" stroke="#5a0000" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="54" y="130" fill="#ffc900" font-family="'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="0.6">COMMITS THIS YEAR</text>
+    <text x="236" y="130" fill="#8a8a8a" font-family="'Courier New', monospace" font-size="12.5">:</text>
+    <text x="468" y="130" text-anchor="end" fill="#ffffff" font-family="'Courier New', monospace" font-size="13" font-weight="700">109</text>
+    <line x1="54" y1="138" x2="468" y2="138" stroke="#5a0000" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="54" y="156" fill="#ffc900" font-family="'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="0.6">PULL REQUESTS</text>
+    <text x="236" y="156" fill="#8a8a8a" font-family="'Courier New', monospace" font-size="12.5">:</text>
+    <text x="468" y="156" text-anchor="end" fill="#ffffff" font-family="'Courier New', monospace" font-size="13" font-weight="700">2</text>
+    <line x1="54" y1="164" x2="468" y2="164" stroke="#5a0000" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="54" y="182" fill="#ffc900" font-family="'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="0.6">ISSUES</text>
+    <text x="236" y="182" fill="#8a8a8a" font-family="'Courier New', monospace" font-size="12.5">:</text>
+    <text x="468" y="182" text-anchor="end" fill="#ffffff" font-family="'Courier New', monospace" font-size="13" font-weight="700">0</text>
+    
+  </g>
+
+  <!-- Right Panel: TOP_LANGUAGES -->
+  <g>
+    <rect x="510" y="18" width="458" height="184" rx="4" fill="url(#panel-glass)" stroke="#5a0000" stroke-width="1"/>
+    <line x1="524" y1="19" x2="954" y2="19" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="532" y="31" width="4" height="14" rx="1" fill="#e10600" filter="url(#red-glow)"/>
+    <text x="544" y="42" fill="#ffffff" font-family="'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="1.6">TOP_LANGUAGES</text>
+    <line x1="532" y1="53" x2="946" y2="53" stroke="#5a0000" stroke-width="1"/>
+    
+    <text x="532" y="78" fill="#ffffff" font-family="'Courier New', monospace" font-size="12" font-weight="700">TypeScript</text>
+    <rect x="660" y="69" width="218" height="10" rx="2" fill="#140505" stroke="#5a0000" stroke-width="1"/>
+    <rect x="661" y="70" width="86" height="8" rx="1.5" fill="#ff2a2a" filter="url(#red-glow)"/>
+    <text x="946" y="78" text-anchor="end" fill="#ffffff" font-family="'Courier New', monospace" font-size="12">39.9%</text>
+    <text x="532" y="104" fill="#ffffff" font-family="'Courier New', monospace" font-size="12" font-weight="700">HTML</text>
+    <rect x="660" y="95" width="218" height="10" rx="2" fill="#140505" stroke="#5a0000" stroke-width="1"/>
+    <rect x="661" y="96" width="53" height="8" rx="1.5" fill="#e10600" filter="url(#red-glow)"/>
+    <text x="946" y="104" text-anchor="end" fill="#ffffff" font-family="'Courier New', monospace" font-size="12">24.7%</text>
+    <text x="532" y="130" fill="#ffffff" font-family="'Courier New', monospace" font-size="12" font-weight="700">JavaScript</text>
+    <rect x="660" y="121" width="218" height="10" rx="2" fill="#140505" stroke="#5a0000" stroke-width="1"/>
+    <rect x="661" y="122" width="30" height="8" rx="1.5" fill="#b80000"/>
+    <text x="946" y="130" text-anchor="end" fill="#ffffff" font-family="'Courier New', monospace" font-size="12">13.8%</text>
+    <text x="532" y="156" fill="#ffffff" font-family="'Courier New', monospace" font-size="12" font-weight="700">Python</text>
+    <rect x="660" y="147" width="218" height="10" rx="2" fill="#140505" stroke="#5a0000" stroke-width="1"/>
+    <rect x="661" y="148" width="28" height="8" rx="1.5" fill="#8a0000"/>
+    <text x="946" y="156" text-anchor="end" fill="#ffffff" font-family="'Courier New', monospace" font-size="12">12.9%</text>
+    <text x="532" y="182" fill="#ffffff" font-family="'Courier New', monospace" font-size="12" font-weight="700">CSS</text>
+    <rect x="660" y="173" width="218" height="10" rx="2" fill="#140505" stroke="#5a0000" stroke-width="1"/>
+    <rect x="661" y="174" width="15" height="8" rx="1.5" fill="#5a0000"/>
+    <text x="946" y="182" text-anchor="end" fill="#ffffff" font-family="'Courier New', monospace" font-size="12">6.8%</text>
+  </g>
+</svg>
