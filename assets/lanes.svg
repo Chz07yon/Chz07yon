@@ -1,153 +1,145 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200" viewBox="0 0 1000 200" role="img" aria-label="Lanes — ENGINEER: Embedded systems, C, Python, MATLAB, IoT | STUDIO: RED (photo/video), CYAN (digital design), After Effects, Canva">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="200" viewBox="0 0 1000 200" role="img" aria-label="Lanes — ENGINEER: Embedded systems, C, Python, MATLAB, IoT | STUDIO: RED (photo/video), CYAN (digital design), After Effects, Canva">
   <defs>
-    <!-- Ambient backdrop radial glows -->
     <radialGradient id="gold-aura" cx="25%" cy="50%" r="42%">
-      <stop offset="0%" stop-color="#ffc900" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#D4A62A" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="red-aura" cx="75%" cy="50%" r="42%">
-      <stop offset="0%" stop-color="#e10600" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#C0392B" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
-
-    <!-- Glass panel gradients -->
     <linearGradient id="glass-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#191408" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#0e0b05" stop-opacity="0.82"/>
+      <stop offset="0%" stop-color="#19150E" stop-opacity="0.76"/>
+      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0.86"/>
     </linearGradient>
     <linearGradient id="glass-red" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1c0707" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#0f0404" stop-opacity="0.85"/>
+      <stop offset="0%" stop-color="#1A1110" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0.88"/>
     </linearGradient>
-
-    <!-- Subtle HUD grid -->
     <pattern id="lane-grid" width="20" height="20" patternUnits="userSpaceOnUse">
       <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#8a8a8a" stroke-width="0.4" stroke-opacity="0.10"/>
     </pattern>
-
-    <!-- Soft neon border glows -->
     <filter id="glow-gold" x="-10%" y="-15%" width="120%" height="130%">
       <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <filter id="glow-red" x="-10%" y="-15%" width="120%" height="130%">
       <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+    <path id="lg0" d="M53 0L8 0L8-70L53-70L53-58L23-58L23-42L52-42L52-29L23-29L23-12L53-12L53 0Z"/>
+    <path id="lg1" d="M36 0L20-46L19-46L19 0L6 0L6-70L24-70L40-23L41-23L41-70L54-70L54 0L36 0Z"/>
+    <path id="lg2" d="M41 0L41-10L40-10Q39-8 38-6Q37-4 35-2Q33-1 30 0Q28 1 25 1L25 1Q20 1 16-1Q12-4 9-8Q6-13 5-19Q4-26 4-34L4-34Q4-52 10-62Q17-71 30-71L30-71Q36-71 40-70Q44-68 47-65Q50-63 52-59Q53-55 55-51L55-51L41-48Q40-50 39-52Q38-54 37-55Q36-57 34-58Q32-59 30-59L30-59Q24-59 22-54Q19-50 19-41L19-41L19-30Q19-21 22-16Q25-11 31-11L31-11Q36-11 39-14Q41-17 41-22L41-22L41-27L29-27L29-37L55-37L55 0L41 0Z"/>
+    <path id="lg3" d="M53 0L8 0L8-11L23-11L23-59L8-59L8-70L53-70L53-59L38-59L38-11L53-11L53 0Z"/>
+    <path id="lg4" d="M22-26L22 0L8 0L8-70L35-70Q40-70 44-68Q48-67 50-64Q53-61 55-57Q56-53 56-48L56-48Q56-40 53-35Q50-30 44-28L44-28L57 0L41 0L29-26L22-26ZM22-38L31-38Q36-38 38-40Q40-42 40-46L40-46L40-49Q40-54 38-56Q36-58 31-58L31-58L22-58L22-38Z"/>
+    <path id="lg5" d="M29 1L29 1Q20 1 14-2Q7-5 3-10L3-10L12-19Q16-15 20-13Q25-11 29-11L29-11Q35-11 38-13Q40-16 40-20L40-20Q40-24 38-26Q36-28 31-29L31-29L24-30Q14-31 10-37Q6-42 6-50L6-50Q6-60 13-65Q19-71 31-71L31-71Q39-71 45-69Q51-66 55-62L55-62L46-52Q44-55 40-57Q36-59 31-59L31-59Q21-59 21-51L21-51Q21-47 23-45Q26-43 31-42L31-42L38-41Q46-40 51-35Q56-30 56-22L56-22Q56-17 54-12Q52-8 49-5Q45-2 40-1Q36 1 29 1Z"/>
+    <path id="lg6" d="M58-58L38-58L38 0L23 0L23-58L2-58L2-70L58-70L58-58Z"/>
+    <path id="lg7" d="M6-70L21-70L21-26Q21-22 21-20Q21-17 22-15Q23-13 25-12Q27-11 30-11L30-11Q33-11 35-12Q37-13 38-15Q39-17 39-20Q40-22 40-26L40-26L40-70L55-70L55-28Q55-20 54-15Q53-10 50-6Q47-2 42-1Q38 1 30 1L30 1Q22 1 18-1Q13-2 10-6Q7-10 6-15Q6-20 6-28L6-28L6-70Z"/>
+    <path id="lg8" d="M6 0L6-70L29-70Q43-70 50-61Q57-52 57-35L57-35Q57-18 50-9Q43 0 29 0L29 0L6 0ZM21-12L28-12Q35-12 38-16Q41-20 41-29L41-29L41-41Q41-49 38-54Q35-58 28-58L28-58L21-58L21-12Z"/>
+    <path id="lg9" d="M30 1L30 1Q16 1 9-8Q3-18 3-35L3-35Q3-52 9-62Q16-71 30-71L30-71Q44-71 51-62Q57-52 57-35L57-35Q57-18 51-8Q44 1 30 1ZM30-11L30-11Q36-11 39-16Q41-20 41-29L41-29L41-41Q41-49 39-54Q36-59 30-59L30-59Q24-59 21-54Q19-49 19-41L19-41L19-29Q19-20 21-16Q24-11 30-11Z"/>
+    <path id="lg10" d="M52 0L9 0L9-70L52-70L52-62L18-62L18-39L51-39L51-31L18-31L18-8L52-8L52 0Z"/>
+    <path id="lg11" d="M13 0L5 0L5-50L13-50L13-44L14-44Q15-48 18-49Q20-51 24-51L24-51Q27-51 29-49Q32-47 33-44L33-44L34-44Q37-51 45-51L45-51Q50-51 53-47Q56-44 56-38L56-38L56 0L49 0L49-36Q49-39 47-41Q45-44 42-44L42-44Q39-44 37-41Q35-39 35-34L35-34L35 0L27 0L27-36Q27-39 25-41Q23-44 20-44L20-44Q17-44 15-41Q13-38 13-34L13-34L13 0Z"/>
+    <path id="lg12" d="M33 1L33 1Q28 1 23-1Q19-3 16-8L16-8L15-8L15 0L7 0L7-70L15-70L15-42L16-42Q19-46 23-49Q28-51 33-51L33-51Q39-51 44-48Q50-45 53-39Q56-34 56-26L56-26L56-24Q56-16 53-10Q50-5 44-2Q39 1 33 1ZM31-6L31-6Q38-6 43-11Q48-16 48-24L48-24L48-26Q48-31 46-35Q44-39 40-41Q36-44 31-44L31-44Q27-44 23-41Q19-39 17-35Q15-31 15-25L15-25L15-24Q15-19 17-15Q19-11 23-8Q27-6 31-6Z"/>
+    <path id="lg13" d="M31 1L31 1Q24 1 18-2Q13-5 10-11Q7-17 7-24L7-24L7-27Q7-34 10-39Q13-45 19-48Q24-51 31-51L31-51Q37-51 42-49Q46-47 49-43Q52-40 53-36Q54-32 54-29L54-29L54-22L14-22Q15-15 19-11Q23-6 31-6L31-6Q38-6 42-9Q45-12 46-16L46-16L54-14Q52-7 46-3Q40 1 31 1ZM15-30L15-30L47-30Q46-34 44-37Q42-40 38-42Q35-44 31-44L31-44Q24-44 20-40Q15-36 15-30Z"/>
+    <path id="lg14" d="M30 1L30 1Q23 1 18-2Q12-5 9-10Q6-16 6-24L6-24L6-26Q6-34 9-39Q12-45 18-48Q23-51 30-51L30-51Q35-51 39-49Q44-47 46-42L46-42L47-42L47-70L55-70L55 0L47 0L47-8L46-8Q44-3 39-1Q34 1 30 1ZM31-6L31-6Q35-6 39-8Q43-11 45-15Q47-19 47-24L47-24L47-25Q47-31 45-35Q43-39 39-41Q35-44 31-44L31-44Q26-44 22-41Q18-39 16-35Q14-31 14-26L14-26L14-24Q14-19 16-14Q18-10 22-8Q26-6 31-6Z"/>
+    <path id="lg15" d="M31 1L31 1Q24 1 19-1Q14-4 12-8Q9-12 9-17L9-17L16-18Q17-13 21-9Q25-6 31-6L31-6Q37-6 40-8Q43-10 43-14L43-14Q43-18 40-20Q37-22 29-22L29-22Q21-23 16-26Q11-30 11-36L11-36L11-37Q11-42 14-45Q17-48 21-49Q25-51 29-51L29-51Q36-51 40-49Q45-47 47-43Q49-39 50-36L50-36L42-34Q42-39 39-41Q35-44 30-44L30-44Q26-44 22-42Q19-40 19-37L19-37Q19-33 22-31Q25-29 33-29L33-29Q42-28 46-25Q51-21 51-15L51-15L51-14Q51-7 46-3Q40 1 31 1Z"/>
+    <path id="lg16" d="M45 20L17 20L17 13L42 13Q45 13 45 10L45 10L45-9L44-9Q41-4 37-1Q33 1 27 1L27 1Q19 1 14-4Q9-9 9-20L9-20L9-50L17-50L17-21Q17-13 20-10Q23-6 30-6L30-6Q37-6 41-11Q45-16 45-24L45-24L45-50L53-50L53 12Q53 16 50 18Q48 20 45 20L45 20Z"/>
+    <path id="lg17" d="M47 0L30 0Q27 0 25-2Q23-4 23-8L23-8L23-42L7-42L7-50L23-50L23-70L30-70L30-50L50-50L50-42L30-42L30-10Q30-7 33-7L33-7L47-7L47 0Z"/>
+    <path id="lg18" d="M31 1L31 1Q20 1 13-6Q6-13 6-27L6-27L6-43Q6-56 13-64Q20-71 31-71L31-71Q39-71 45-68Q50-65 53-59Q56-53 56-46L56-46L56-45L47-45L47-46Q47-51 45-55Q44-59 40-61Q37-64 31-64L31-64Q23-64 19-58Q15-52 15-42L15-42L15-28Q15-18 19-12Q23-6 31-6L31-6Q37-6 40-9Q44-11 46-15Q47-19 47-24L47-24L47-25L56-25L56-24Q56-17 53-11Q50-5 45-2Q39 1 31 1Z"/>
+    <path id="lg19" d="M17 0L9 0L9-70L34-70Q41-70 45-67Q50-65 53-60Q55-56 55-51L55-51L55-48Q55-43 53-39Q50-34 45-31Q41-29 34-29L34-29L17-29L17 0ZM17-62L17-37L33-37Q47-37 47-49L47-49L47-50Q47-56 43-59Q40-62 33-62L33-62L17-62Z"/>
+    <path id="lg20" d="M17 0L9 0L9-70L17-70L17-41L18-41Q20-45 24-48Q28-51 34-51L34-51Q42-51 47-46Q53-40 53-30L53-30L53 0L45 0L45-28Q45-36 41-40Q38-44 32-44L32-44Q25-44 21-39Q17-34 17-26L17-26L17 0Z"/>
+    <path id="lg21" d="M31 1L31 1Q24 1 18-2Q13-5 9-10Q6-16 6-24L6-24L6-25Q6-34 9-39Q13-45 18-48Q24-51 31-51L31-51Q37-51 43-48Q49-45 52-39Q56-34 56-25L56-25L56-24Q56-16 52-10Q49-5 43-2Q37 1 31 1ZM31-6L31-6Q35-6 39-8Q43-10 45-15Q48-19 48-24L48-24L48-25Q48-31 45-35Q43-39 39-41Q35-44 31-44L31-44Q26-44 22-41Q18-39 16-35Q14-31 14-25L14-25L14-24Q14-19 16-15Q18-10 22-8Q26-6 31-6Z"/>
+    <path id="lg22" d="M17 0L9 0L9-50L17-50L17-41L18-41Q22-51 34-51L34-51Q42-51 47-46Q53-40 53-30L53-30L53 0L45 0L45-28Q45-36 41-40Q38-44 32-44L32-44Q25-44 21-39Q17-34 17-26L17-26L17 0Z"/>
+    <path id="lg23" d="M12 0L5 0L5-70L21-70L30-4L31-4L41-70L57-70L57 0L49 0L49-66L48-66L38 0L23 0L14-66L12-66L12 0Z"/>
+    <path id="lg24" d="M11 0L2 0L23-70L39-70L60 0L51 0L46-17L16-17L11 0ZM30-66L18-25L43-25L31-66L30-66Z"/>
+    <path id="lg25" d="M35 0L26 0L26-62L6-62L6-70L55-70L55-62L35-62L35 0Z"/>
+    <path id="lg26" d="M54 0L9 0L9-70L17-70L17-8L54-8L54 0Z"/>
+    <path id="lg27" d="M34 0L6 0L6-8L12-8L12-62L6-62L6-70L34-70Q44-70 49-65Q55-60 55-52L55-52L55-51Q55-45 51-41Q48-37 43-36L43-36L43-35Q48-33 51-29Q55-25 55-20L55-20L55-18Q55-10 49-5Q44 0 34 0L34 0ZM20-62L20-39L34-39Q40-39 43-42Q47-45 47-51L47-51L47-51Q47-56 43-59Q39-62 33-62L33-62L20-62ZM20-31L20-8L33-8Q39-8 43-11Q47-14 47-19L47-19L47-20Q47-25 43-28Q40-31 34-31L34-31L20-31Z"/>
+    <path id="lg28" d="M53 0L8 0L8-8L26-8L26-62L8-62L8-70L53-70L53-62L35-62L35-8L53-8L53 0Z"/>
+    <path id="lg29" d="M21 0L7 0L7-70L34-70Q41-70 46-67Q51-65 54-60Q56-56 56-51L56-51L56-48Q56-44 54-40Q51-37 47-35L47-35L47-33Q50-32 52-30Q54-28 54-24L54-24L54 0L41 0L41-21Q41-23 40-25Q39-26 36-26L36-26L21-26L21 0ZM21-57L21-39L33-39Q38-39 40-41Q43-44 43-48L43-48L43-49Q43-52 40-55Q38-57 33-57L33-57L21-57Z"/>
+    <path id="lg30" d="M54 0L8 0L8-70L52-70L52-57L21-57L21-41L51-41L51-29L21-29L21-13L54-13L54 0Z"/>
+    <path id="lg31" d="M30 0L5 0L5-13L11-13L11-57L5-57L5-70L30-70Q43-70 49-64Q56-58 56-45L56-45L56-25Q56-12 49-6Q43 0 30 0L30 0ZM24-57L24-13L30-13Q37-13 40-16Q42-19 42-26L42-26L42-45Q42-51 40-54Q37-57 30-57L30-57L24-57Z"/>
+    <path id="lg32" d="M55 16L51 16Q44 16 38 13Q31 10 26 5Q21 1 19-7Q16-14 16-22L16-22L16-48Q16-57 19-64Q21-71 26-75Q31-80 38-83Q44-86 51-86L51-86L55-86L55-78L51-78Q44-78 38-74Q31-71 27-64Q23-57 23-47L23-47L23-23Q23-13 27-6Q31 1 38 4Q44 8 51 8L51 8L55 8L55 16Z"/>
+    <path id="lg33" d="M15 20L7 20L7-50L15-50L15-42L16-42Q19-46 23-49Q28-51 33-51L33-51Q39-51 44-48Q50-45 53-39Q56-34 56-26L56-26L56-24Q56-16 53-10Q50-5 44-2Q39 1 33 1L33 1Q28 1 23-1Q19-3 16-8L16-8L15-8L15 20ZM31-6L31-6Q38-6 43-11Q48-16 48-24L48-24L48-26Q48-31 46-35Q44-39 40-41Q36-44 31-44L31-44Q27-44 23-41Q19-39 17-35Q15-31 15-25L15-25L15-24Q15-19 17-15Q19-11 23-8Q27-6 31-6Z"/>
+    <path id="lg34" d="M49-78L20 11L13 8L42-81L49-78Z"/>
+    <path id="lg35" d="M38 0L23 0L6-50L15-50L30-4L31-4L46-50L56-50L38 0Z"/>
+    <path id="lg36" d="M31-57L31-57Q28-57 26-60Q24-62 24-64L24-64Q24-67 26-69Q28-71 31-71L31-71Q34-71 36-69Q38-67 38-64L38-64Q38-62 36-60Q34-57 31-57ZM51 0L10 0L10-7L27-7L27-42L12-42L12-50L35-50L35-7L51-7L51 0Z"/>
+    <path id="lg37" d="M10 16L7 16L7 8L10 8Q17 8 24 4Q30 1 34-6Q38-13 38-23L38-23L38-47Q38-57 34-64Q30-71 24-74Q17-78 10-78L10-78L7-78L7-86L10-86Q17-86 24-83Q30-80 35-75Q40-71 43-64Q46-57 46-48L46-48L46-22Q46-14 43-7Q40 1 35 5Q30 10 24 13Q17 16 10 16L10 16Z"/>
+    <path id="lg38" d="M31 1L31 1Q19 1 12-6Q5-13 5-27L5-27L5-43Q5-56 12-64Q19-71 31-71L31-71Q43-71 50-64Q56-57 56-45L56-45L56-44L43-44L43-45Q43-49 42-52Q41-55 38-57Q36-59 31-59L31-59Q26-59 24-57Q21-55 19-52Q18-48 18-44L18-44L18-26Q18-19 21-15Q24-11 31-11L31-11Q36-11 39-13Q41-15 42-18Q43-21 43-25L43-25L43-26L56-26L56-25Q56-12 50-5Q43 1 31 1Z"/>
+    <path id="lg39" d="M37 0L24 0L24-25L21-25L1-70L15-70L30-37L32-37L46-70L60-70L40-25L37-25L37 0Z"/>
+    <path id="lg40" d="M15 0L2 0L18-70L43-70L60 0L46 0L43-15L19-15L15 0ZM30-63L22-28L40-28L32-63L30-63Z"/>
+    <path id="lg41" d="M19 0L6 0L6-70L32-70L40-7L42-7L42-70L55-70L55 0L29 0L21-63L19-63L19 0Z"/>
+    <path id="lg42" d="M47 20L14 20L14 13L44 13Q46 13 46 10L46 10L46-8L45-8Q43-3 39-1Q35 1 30 1L30 1Q23 1 17-2Q12-5 9-10Q5-16 5-24L5-24L5-26Q5-34 9-39Q12-45 18-48Q23-51 29-51L29-51Q35-51 39-49Q43-46 45-42L45-42L46-42L46-50L54-50L54 12Q54 16 52 18Q50 20 47 20L47 20ZM30-6L30-6Q35-6 38-8Q42-11 44-15Q46-19 46-24L46-24L46-25Q46-31 44-35Q42-39 38-41Q34-44 30-44L30-44Q25-44 21-41Q18-39 15-35Q13-31 13-26L13-26L13-24Q13-19 15-14Q18-10 21-8Q25-6 30-6Z"/>
+    <path id="lg43" d="M28 1L28 1Q21 1 16-2Q11-5 8-10Q5-16 5-24L5-24L5-26Q5-34 8-39Q11-45 16-48Q21-51 28-51L28-51Q33-51 37-49Q41-47 44-42L44-42L45-42L45-50L53-50L53-10Q53-7 55-7L55-7L58-7L58 0L52 0Q49 0 47-2Q45-4 45-8L45-8L44-8Q41-4 37-1Q33 1 28 1ZM29-6L29-6Q36-6 40-11Q45-16 45-24L45-24L45-25Q45-31 43-35Q41-39 37-41Q33-44 29-44L29-44Q24-44 21-41Q17-39 15-35Q13-31 13-26L13-26L13-24Q13-16 17-11Q22-6 29-6Z"/>
+    <path id="lg44" d="M53 0L9 0L9-7L27-7L27-63L9-63L9-70L35-70L35-7L53-7L53 0Z"/>
+    <path id="lg45" d="M31 0L24 0L24-42L8-42L8-50L24-50L24-62Q24-66 26-68Q28-70 31-70L31-70L51-70L51-63L34-63Q31-63 31-60L31-60L31-50L52-50L52-42L31-42L31 0Z"/>
+    <path id="lg46" d="M37 0L5 0L5-7L16-7L16-42L6-42L6-50L24-50L24-43L25-43Q27-47 31-49Q34-51 39-51L39-51Q46-51 51-46Q55-41 56-32L56-32L47-31Q47-38 44-41Q41-44 36-44L36-44Q30-44 27-39Q24-35 24-28L24-28L24-7L37-7L37 0Z"/>
+    <path id="lg47" d="M32 1L32 1Q25 1 19-2Q13-5 9-10Q6-16 6-24L6-24L6-25Q6-33 9-39Q13-45 19-48Q25-51 32-51L32-51Q38-51 43-49Q48-46 51-42Q54-38 55-32L55-32L47-30Q47-34 45-37Q43-40 40-42Q36-44 31-44L31-44Q27-44 23-41Q19-39 16-35Q14-31 14-25L14-25L14-24Q14-18 16-14Q19-10 23-8Q27-6 32-6L32-6Q36-6 40-8Q43-10 45-13Q47-16 47-19L47-19L55-18Q54-12 51-8Q48-4 43-1Q38 1 32 1Z"/>
   </defs>
 
-  <!-- Self-contained solid background -->
-  <rect width="1000" height="200" fill="#0a0a0a"/>
+  <rect width="1000" height="200" fill="#0F0D0C"/>
   <rect width="1000" height="200" fill="url(#gold-aura)"/>
   <rect width="1000" height="200" fill="url(#red-aura)"/>
 
-  <!-- Center bridge link between panels -->
-  <line x1="500" y1="24" x2="500" y2="176" stroke="#5a0000" stroke-width="1" stroke-opacity="0.55"/>
+  <line x1="500" y1="24" x2="500" y2="176" stroke="#5A1A1A" stroke-width="1" stroke-opacity="0.55"/>
   <line x1="490" y1="100" x2="510" y2="100" stroke="#8a8a8a" stroke-width="1" stroke-opacity="0.5"/>
-  <circle cx="500" cy="100" r="2.5" fill="#ffc900"/>
+  <circle cx="500" cy="100" r="2.5" fill="#D4A62A"/>
 
-  <!-- ==================== LEFT PANEL: ENGINEER (GOLD ACCENT) ==================== -->
   <g>
-    <!-- Soft glowing outer border -->
-    <rect x="32" y="18" width="458" height="164" rx="4" fill="none" stroke="#ffc900" stroke-opacity="0.28" stroke-width="1.5" filter="url(#glow-gold)"/>
-    <!-- Glass panel fill & crisp 1px border -->
-    <rect x="32" y="18" width="458" height="164" rx="4" fill="url(#glass-gold)" stroke="#ffc900" stroke-opacity="0.55" stroke-width="1"/>
+    <rect x="32" y="18" width="458" height="164" rx="4" fill="none" stroke="#D4A62A" stroke-opacity="0.24" stroke-width="1.5" filter="url(#glow-gold)"/>
+    <rect x="32" y="18" width="458" height="164" rx="4" fill="url(#glass-gold)" stroke="#5A1A1A" stroke-width="1"/>
     <rect x="32" y="18" width="458" height="164" rx="4" fill="url(#lane-grid)"/>
-    <!-- Top specular highlight -->
-    <line x1="46" y1="19" x2="476" y2="19" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
-
-    <!-- Gold HUD corner brackets -->
-    <g fill="none" stroke="#ffc900" stroke-width="2" stroke-linecap="square" filter="url(#glow-gold)">
-      <path d="M 24 40 L 24 12 L 52 12"/>
-      <path d="M 470 12 L 496 12 L 496 40"/>
-      <path d="M 24 160 L 24 188 L 52 188"/>
-      <path d="M 470 188 L 496 188 L 496 160"/>
+    <line x1="46" y1="19" x2="476" y2="19" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
+    <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#glow-gold)">
+      <path d="M 24 40 L 24 12 L 52 12"/><path d="M 470 12 L 496 12 L 496 40"/>
+      <path d="M 24 160 L 24 188 L 52 188"/><path d="M 470 188 L 496 188 L 496 160"/>
     </g>
-
-    <!-- Decorative gold circuit trace -->
-    <g fill="none" stroke="#ffc900" stroke-opacity="0.4" stroke-width="1">
+    <g fill="none" stroke="#D4A62A" stroke-opacity="0.4" stroke-width="1">
       <path d="M 350 166 L 430 166 L 444 152 L 474 152"/>
     </g>
-    <circle cx="350" cy="166" r="1.8" fill="#ffc900" fill-opacity="0.65"/>
-    <circle cx="474" cy="152" r="1.8" fill="#ffc900" fill-opacity="0.65"/>
-
-    <!-- Heading: ENGINEER -->
-    <rect x="56" y="38" width="4" height="22" rx="1" fill="#ffc900" filter="url(#glow-gold)"/>
-    <text x="72" y="56" fill="#ffffff" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3.5">ENGINEER</text>
-    <line x1="56" y1="72" x2="466" y2="72" stroke="#ffc900" stroke-opacity="0.28" stroke-width="1"/>
-
-    <!-- Skill tags: Embedded systems, C, Python, MATLAB, IoT -->
-    <g font-family="'Courier New', monospace" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">
-      <!-- Row 1 -->
-      <rect x="56" y="88" width="158" height="28" rx="3" fill="#ffc900" fill-opacity="0.08" stroke="#ffc900" stroke-opacity="0.48" stroke-width="1"/>
-      <text x="135" y="106">Embedded systems</text>
-
-      <rect x="226" y="88" width="48" height="28" rx="3" fill="#ffc900" fill-opacity="0.08" stroke="#ffc900" stroke-opacity="0.48" stroke-width="1"/>
-      <text x="250" y="106">C</text>
-
-      <rect x="286" y="88" width="80" height="28" rx="3" fill="#ffc900" fill-opacity="0.08" stroke="#ffc900" stroke-opacity="0.48" stroke-width="1"/>
-      <text x="326" y="106">Python</text>
-
-      <!-- Row 2 -->
-      <rect x="56" y="128" width="84" height="28" rx="3" fill="#ffc900" fill-opacity="0.08" stroke="#ffc900" stroke-opacity="0.48" stroke-width="1"/>
-      <text x="98" y="146">MATLAB</text>
-
-      <rect x="152" y="128" width="60" height="28" rx="3" fill="#ffc900" fill-opacity="0.08" stroke="#ffc900" stroke-opacity="0.48" stroke-width="1"/>
-      <text x="182" y="146">IoT</text>
-    </g>
+    <circle cx="350" cy="166" r="1.8" fill="#D4A62A" fill-opacity="0.65"/>
+    <circle cx="474" cy="152" r="1.8" fill="#D4A62A" fill-opacity="0.65"/>
+    <rect x="56" y="38" width="4" height="22" rx="1" fill="#D4A62A" filter="url(#glow-gold)"/>
+    <g fill="#EFE3CC" transform="translate(72,56) scale(0.2)"><use xlink:href="#lg0"/><use xlink:href="#lg1" x="78"/><use xlink:href="#lg2" x="155"/><use xlink:href="#lg3" x="233"/><use xlink:href="#lg1" x="310"/><use xlink:href="#lg0" x="388"/><use xlink:href="#lg0" x="465"/><use xlink:href="#lg4" x="543"/></g>
+    <line x1="56" y1="72" x2="466" y2="72" stroke="#D4A62A" stroke-opacity="0.28" stroke-width="1"/>
+    <rect x="56" y="88" width="158" height="28" rx="3" fill="#D4A62A" fill-opacity="0.08" stroke="#D4A62A" stroke-opacity="0.48" stroke-width="1"/>
+    <g fill="#EFE3CC" transform="translate(76.2,106) scale(0.12)"><use xlink:href="#lg10"/><use xlink:href="#lg11" x="61"/><use xlink:href="#lg12" x="122"/><use xlink:href="#lg13" x="184"/><use xlink:href="#lg14" x="245"/><use xlink:href="#lg14" x="306"/><use xlink:href="#lg13" x="367"/><use xlink:href="#lg14" x="428"/><use xlink:href="#lg15" x="551"/><use xlink:href="#lg16" x="612"/><use xlink:href="#lg15" x="673"/><use xlink:href="#lg17" x="734"/><use xlink:href="#lg13" x="796"/><use xlink:href="#lg11" x="857"/><use xlink:href="#lg15" x="918"/></g>
+    <rect x="226" y="88" width="48" height="28" rx="3" fill="#D4A62A" fill-opacity="0.08" stroke="#D4A62A" stroke-opacity="0.48" stroke-width="1"/>
+    <g fill="#EFE3CC" transform="translate(246.3,106) scale(0.12)"><use xlink:href="#lg18"/></g>
+    <rect x="286" y="88" width="80" height="28" rx="3" fill="#D4A62A" fill-opacity="0.08" stroke="#D4A62A" stroke-opacity="0.48" stroke-width="1"/>
+    <g fill="#EFE3CC" transform="translate(304,106) scale(0.12)"><use xlink:href="#lg19"/><use xlink:href="#lg16" x="61"/><use xlink:href="#lg17" x="122"/><use xlink:href="#lg20" x="184"/><use xlink:href="#lg21" x="245"/><use xlink:href="#lg22" x="306"/></g>
+    <rect x="56" y="128" width="84" height="28" rx="3" fill="#D4A62A" fill-opacity="0.08" stroke="#D4A62A" stroke-opacity="0.48" stroke-width="1"/>
+    <g fill="#EFE3CC" transform="translate(76,146) scale(0.12)"><use xlink:href="#lg23"/><use xlink:href="#lg24" x="61"/><use xlink:href="#lg25" x="122"/><use xlink:href="#lg26" x="184"/><use xlink:href="#lg24" x="245"/><use xlink:href="#lg27" x="306"/></g>
+    <rect x="152" y="128" width="60" height="28" rx="3" fill="#D4A62A" fill-opacity="0.08" stroke="#D4A62A" stroke-opacity="0.48" stroke-width="1"/>
+    <g fill="#EFE3CC" transform="translate(171,146) scale(0.12)"><use xlink:href="#lg28"/><use xlink:href="#lg21" x="61"/><use xlink:href="#lg25" x="122"/></g>
   </g>
 
-  <!-- ==================== RIGHT PANEL: STUDIO (RED ACCENT) ==================== -->
   <g>
-    <!-- Soft glowing outer border -->
-    <rect x="510" y="18" width="458" height="164" rx="4" fill="none" stroke="#e10600" stroke-opacity="0.35" stroke-width="1.5" filter="url(#glow-red)"/>
-    <!-- Glass panel fill & crisp 1px border -->
-    <rect x="510" y="18" width="458" height="164" rx="4" fill="url(#glass-red)" stroke="#e10600" stroke-opacity="0.68" stroke-width="1"/>
+    <rect x="510" y="18" width="458" height="164" rx="4" fill="none" stroke="#C0392B" stroke-opacity="0.30" stroke-width="1.5" filter="url(#glow-red)"/>
+    <rect x="510" y="18" width="458" height="164" rx="4" fill="url(#glass-red)" stroke="#5A1A1A" stroke-width="1"/>
     <rect x="510" y="18" width="458" height="164" rx="4" fill="url(#lane-grid)"/>
-    <!-- Top specular highlight -->
-    <line x1="524" y1="19" x2="954" y2="19" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
-
-    <!-- Red HUD corner brackets -->
-    <g fill="none" stroke="#e10600" stroke-width="2" stroke-linecap="square" filter="url(#glow-red)">
-      <path d="M 504 40 L 504 12 L 530 12"/>
-      <path d="M 948 12 L 976 12 L 976 40"/>
-      <path d="M 504 160 L 504 188 L 530 188"/>
-      <path d="M 948 188 L 976 188 L 976 160"/>
+    <line x1="524" y1="19" x2="954" y2="19" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
+    <g fill="none" stroke="#C0392B" stroke-width="2" stroke-linecap="square" filter="url(#glow-red)">
+      <path d="M 504 40 L 504 12 L 530 12"/><path d="M 948 12 L 976 12 L 976 40"/>
+      <path d="M 504 160 L 504 188 L 530 188"/><path d="M 948 188 L 976 188 L 976 160"/>
     </g>
-
-    <!-- Decorative red circuit trace -->
-    <g fill="none" stroke="#e10600" stroke-opacity="0.5" stroke-width="1">
+    <g fill="none" stroke="#2A7F9E" stroke-opacity="0.65" stroke-width="1">
       <path d="M 828 166 L 908 166 L 922 152 L 952 152"/>
     </g>
-    <circle cx="828" cy="166" r="1.8" fill="#e10600" fill-opacity="0.8"/>
-    <circle cx="952" cy="152" r="1.8" fill="#e10600" fill-opacity="0.8"/>
-
-    <!-- Heading: STUDIO -->
-    <rect x="534" y="38" width="4" height="22" rx="1" fill="#e10600" filter="url(#glow-red)"/>
-    <text x="550" y="56" fill="#ffffff" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3.5">STUDIO</text>
-    <line x1="534" y1="72" x2="944" y2="72" stroke="#e10600" stroke-opacity="0.35" stroke-width="1"/>
-
-    <!-- Skill tags: RED (photo/video), CYAN (digital design), After Effects, Canva -->
-    <g font-family="'Courier New', monospace" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">
-      <!-- Row 1 -->
-      <rect x="534" y="88" width="166" height="28" rx="3" fill="#e10600" fill-opacity="0.12" stroke="#e10600" stroke-opacity="0.58" stroke-width="1"/>
-      <text x="617" y="106">RED (photo/video)</text>
-
-      <rect x="712" y="88" width="198" height="28" rx="3" fill="#e10600" fill-opacity="0.12" stroke="#e10600" stroke-opacity="0.58" stroke-width="1"/>
-      <text x="811" y="106">CYAN (digital design)</text>
-
-      <!-- Row 2 -->
-      <rect x="534" y="128" width="136" height="28" rx="3" fill="#e10600" fill-opacity="0.12" stroke="#e10600" stroke-opacity="0.58" stroke-width="1"/>
-      <text x="602" y="146">After Effects</text>
-
-      <rect x="682" y="128" width="76" height="28" rx="3" fill="#e10600" fill-opacity="0.12" stroke="#e10600" stroke-opacity="0.58" stroke-width="1"/>
-      <text x="720" y="146">Canva</text>
-    </g>
+    <circle cx="828" cy="166" r="1.8" fill="#2A7F9E" fill-opacity="0.85"/>
+    <circle cx="952" cy="152" r="1.8" fill="#2A7F9E" fill-opacity="0.85"/>
+    <rect x="534" y="38" width="4" height="22" rx="1" fill="#C0392B" filter="url(#glow-red)"/>
+    <g fill="#EFE3CC" transform="translate(550,56) scale(0.2)"><use xlink:href="#lg5"/><use xlink:href="#lg6" x="78"/><use xlink:href="#lg7" x="155"/><use xlink:href="#lg8" x="233"/><use xlink:href="#lg3" x="310"/><use xlink:href="#lg9" x="388"/></g>
+    <line x1="534" y1="72" x2="944" y2="72" stroke="#C0392B" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="534" y="88" width="166" height="28" rx="3" fill="#C0392B" fill-opacity="0.14" stroke="#C0392B" stroke-opacity="0.68" stroke-width="1"/>
+    <g fill="#C0392B" transform="translate(557.2,106) scale(0.115)"><use xlink:href="#lg29"/><use xlink:href="#lg30" x="61"/><use xlink:href="#lg31" x="122"/></g>
+  <g fill="#EFE3CC" transform="translate(578.3,106) scale(0.115)"><use xlink:href="#lg32" x="61"/><use xlink:href="#lg33" x="122"/><use xlink:href="#lg20" x="184"/><use xlink:href="#lg21" x="245"/><use xlink:href="#lg17" x="306"/><use xlink:href="#lg21" x="367"/><use xlink:href="#lg34" x="428"/><use xlink:href="#lg35" x="490"/><use xlink:href="#lg36" x="551"/><use xlink:href="#lg14" x="612"/><use xlink:href="#lg13" x="673"/><use xlink:href="#lg21" x="734"/><use xlink:href="#lg37" x="796"/></g>
+    <rect x="712" y="88" width="198" height="28" rx="3" fill="#2A7F9E" fill-opacity="0.16" stroke="#2A7F9E" stroke-opacity="0.72" stroke-width="1"/>
+    <g fill="#2A7F9E" transform="translate(737.1,106) scale(0.115)"><use xlink:href="#lg38"/><use xlink:href="#lg39" x="61"/><use xlink:href="#lg40" x="122"/><use xlink:href="#lg41" x="184"/></g>
+  <g fill="#EFE3CC" transform="translate(765.3,106) scale(0.115)"><use xlink:href="#lg32" x="61"/><use xlink:href="#lg14" x="122"/><use xlink:href="#lg36" x="184"/><use xlink:href="#lg42" x="245"/><use xlink:href="#lg36" x="306"/><use xlink:href="#lg17" x="367"/><use xlink:href="#lg43" x="428"/><use xlink:href="#lg44" x="490"/><use xlink:href="#lg14" x="612"/><use xlink:href="#lg13" x="673"/><use xlink:href="#lg15" x="734"/><use xlink:href="#lg36" x="796"/><use xlink:href="#lg42" x="857"/><use xlink:href="#lg22" x="918"/><use xlink:href="#lg37" x="979"/></g>
+    <rect x="534" y="128" width="136" height="28" rx="3" fill="#C0392B" fill-opacity="0.12" stroke="#C0392B" stroke-opacity="0.58" stroke-width="1"/>
+    <g fill="#EFE3CC" transform="translate(554.3,146) scale(0.12)"><use xlink:href="#lg24"/><use xlink:href="#lg45" x="61"/><use xlink:href="#lg17" x="122"/><use xlink:href="#lg13" x="184"/><use xlink:href="#lg46" x="245"/><use xlink:href="#lg10" x="367"/><use xlink:href="#lg45" x="428"/><use xlink:href="#lg45" x="490"/><use xlink:href="#lg13" x="551"/><use xlink:href="#lg47" x="612"/><use xlink:href="#lg17" x="673"/><use xlink:href="#lg15" x="734"/></g>
+    <rect x="682" y="128" width="76" height="28" rx="3" fill="#2A7F9E" fill-opacity="0.14" stroke="#2A7F9E" stroke-opacity="0.65" stroke-width="1"/>
+    <g fill="#EFE3CC" transform="translate(701.6,146) scale(0.12)"><use xlink:href="#lg18"/><use xlink:href="#lg43" x="61"/><use xlink:href="#lg22" x="122"/><use xlink:href="#lg35" x="184"/><use xlink:href="#lg43" x="245"/></g>
   </g>
 </svg>

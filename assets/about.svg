@@ -1,239 +1,165 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-label="chris@redstudios:~/about — Chris profile terminal">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-label="chris@redstudios:~/about — Chris profile terminal">
   <defs>
-    <!-- Ambient backdrop radial gradient -->
     <radialGradient id="term-aura" cx="50%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="#5a0000" stop-opacity="0.34"/>
-      <stop offset="65%" stop-color="#1a0404" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#5A1A1A" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#1A1110" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
-
-    <!-- Glass-like terminal body gradient -->
     <linearGradient id="term-glass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#180808" stop-opacity="0.78"/>
-      <stop offset="100%" stop-color="#0d0404" stop-opacity="0.86"/>
+      <stop offset="0%" stop-color="#171211" stop-opacity="0.80"/>
+      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0.88"/>
     </linearGradient>
-
-    <!-- Title bar gradient -->
     <linearGradient id="titlebar-fill" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#220b0b" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#140606" stop-opacity="0.9"/>
+      <stop offset="0%" stop-color="#201513" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#15100F" stop-opacity="0.92"/>
     </linearGradient>
-
-    <!-- Subtle terminal grid -->
     <pattern id="term-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#5a0000" stroke-width="0.5" stroke-opacity="0.18"/>
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#5A1A1A" stroke-width="0.5" stroke-opacity="0.18"/>
     </pattern>
-
-    <!-- Gold HUD neon glow -->
     <filter id="gold-glow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-
-    <!-- Green online status glow -->
     <filter id="green-glow" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-
-    <!-- Clip paths for sequential typing reveal -->
-    <clipPath id="clip-r1"><rect class="reveal r1" x="62" y="72" width="0" height="28"/></clipPath>
-    <clipPath id="clip-r2"><rect class="reveal r2" x="62" y="102" width="0" height="28"/></clipPath>
-    <clipPath id="clip-r3"><rect class="reveal r3" x="62" y="132" width="0" height="28"/></clipPath>
-    <clipPath id="clip-r4"><rect class="reveal r4" x="62" y="162" width="0" height="28"/></clipPath>
-    <clipPath id="clip-r5"><rect class="reveal r5" x="62" y="192" width="0" height="28"/></clipPath>
-    <clipPath id="clip-r6"><rect class="reveal r6" x="62" y="222" width="0" height="28"/></clipPath>
-    <clipPath id="clip-r7"><rect class="reveal r7" x="62" y="252" width="0" height="28"/></clipPath>
-    <clipPath id="clip-r8"><rect class="reveal r8" x="62" y="282" width="0" height="28"/></clipPath>
+    <path id="ag0" d="M32 1L32 1Q25 1 19-2Q13-5 9-10Q6-16 6-24L6-24L6-25Q6-33 9-39Q13-45 19-48Q25-51 32-51L32-51Q38-51 43-49Q48-46 51-42Q54-38 55-32L55-32L47-30Q47-34 45-37Q43-40 40-42Q36-44 31-44L31-44Q27-44 23-41Q19-39 16-35Q14-31 14-25L14-25L14-24Q14-18 16-14Q19-10 23-8Q27-6 32-6L32-6Q36-6 40-8Q43-10 45-13Q47-16 47-19L47-19L55-18Q54-12 51-8Q48-4 43-1Q38 1 32 1Z"/>
+    <path id="ag1" d="M17 0L9 0L9-70L17-70L17-41L18-41Q20-45 24-48Q28-51 34-51L34-51Q42-51 47-46Q53-40 53-30L53-30L53 0L45 0L45-28Q45-36 41-40Q38-44 32-44L32-44Q25-44 21-39Q17-34 17-26L17-26L17 0Z"/>
+    <path id="ag2" d="M37 0L5 0L5-7L16-7L16-42L6-42L6-50L24-50L24-43L25-43Q27-47 31-49Q34-51 39-51L39-51Q46-51 51-46Q55-41 56-32L56-32L47-31Q47-38 44-41Q41-44 36-44L36-44Q30-44 27-39Q24-35 24-28L24-28L24-7L37-7L37 0Z"/>
+    <path id="ag3" d="M31-57L31-57Q28-57 26-60Q24-62 24-64L24-64Q24-67 26-69Q28-71 31-71L31-71Q34-71 36-69Q38-67 38-64L38-64Q38-62 36-60Q34-57 31-57ZM51 0L10 0L10-7L27-7L27-42L12-42L12-50L35-50L35-7L51-7L51 0Z"/>
+    <path id="ag4" d="M31 1L31 1Q24 1 19-1Q14-4 12-8Q9-12 9-17L9-17L16-18Q17-13 21-9Q25-6 31-6L31-6Q37-6 40-8Q43-10 43-14L43-14Q43-18 40-20Q37-22 29-22L29-22Q21-23 16-26Q11-30 11-36L11-36L11-37Q11-42 14-45Q17-48 21-49Q25-51 29-51L29-51Q36-51 40-49Q45-47 47-43Q49-39 50-36L50-36L42-34Q42-39 39-41Q35-44 30-44L30-44Q26-44 22-42Q19-40 19-37L19-37Q19-33 22-31Q25-29 33-29L33-29Q42-28 46-25Q51-21 51-15L51-15L51-14Q51-7 46-3Q40 1 31 1Z"/>
+    <path id="ag5" d="M21 1L21 1Q16 1 12-1Q8-4 6-9Q4-14 4-20L4-20L4-22Q4-29 6-34Q8-39 12-41Q16-44 21-44L21-44Q25-44 28-42Q30-40 32-37L32-37L33-37L33-42L41-42L41-10Q41-7 44-7L44-7L46-7Q49-7 49-10L49-10L49-38Q49-44 46-48Q43-51 36-51L36-51L8-51L8-58L37-58Q46-58 51-53Q56-49 56-39L56-39L56-8Q56-4 54-2Q52 0 49 0L49 0L41 0Q37 0 35-2Q34-4 34-7L34-7L32-7Q31-3 28-1Q26 1 21 1ZM22-6L22-6Q26-6 29-8Q31-10 32-13Q33-16 33-20L33-20L33-22Q33-26 32-29Q31-32 29-34Q26-36 22-36L22-36Q17-36 14-32Q12-28 12-22L12-22L12-20Q12-14 14-10Q17-6 22-6Z"/>
+    <path id="ag6" d="M31 1L31 1Q24 1 18-2Q13-5 10-11Q7-17 7-24L7-24L7-27Q7-34 10-39Q13-45 19-48Q24-51 31-51L31-51Q37-51 42-49Q46-47 49-43Q52-40 53-36Q54-32 54-29L54-29L54-22L14-22Q15-15 19-11Q23-6 31-6L31-6Q38-6 42-9Q45-12 46-16L46-16L54-14Q52-7 46-3Q40 1 31 1ZM15-30L15-30L47-30Q46-34 44-37Q42-40 38-42Q35-44 31-44L31-44Q24-44 20-40Q15-36 15-30Z"/>
+    <path id="ag7" d="M30 1L30 1Q23 1 18-2Q12-5 9-10Q6-16 6-24L6-24L6-26Q6-34 9-39Q12-45 18-48Q23-51 30-51L30-51Q35-51 39-49Q44-47 46-42L46-42L47-42L47-70L55-70L55 0L47 0L47-8L46-8Q44-3 39-1Q34 1 30 1ZM31-6L31-6Q35-6 39-8Q43-11 45-15Q47-19 47-24L47-24L47-25Q47-31 45-35Q43-39 39-41Q35-44 31-44L31-44Q26-44 22-41Q18-39 16-35Q14-31 14-26L14-26L14-24Q14-19 16-14Q18-10 22-8Q26-6 31-6Z"/>
+    <path id="ag8" d="M47 0L30 0Q27 0 25-2Q23-4 23-8L23-8L23-42L7-42L7-50L23-50L23-70L30-70L30-50L50-50L50-42L30-42L30-10Q30-7 33-7L33-7L47-7L47 0Z"/>
+    <path id="ag9" d="M27 1L27 1Q19 1 13-4Q8-9 8-20L8-20L8-50L16-50L16-21Q16-13 19-10Q22-6 29-6L29-6Q36-6 40-11Q44-16 44-24L44-24L44-50L52-50L52 0L44 0L44-9L43-9Q41-4 37-1Q33 1 27 1Z"/>
+    <path id="ag10" d="M31 1L31 1Q24 1 18-2Q13-5 9-10Q6-16 6-24L6-24L6-25Q6-34 9-39Q13-45 18-48Q24-51 31-51L31-51Q37-51 43-48Q49-45 52-39Q56-34 56-25L56-25L56-24Q56-16 52-10Q49-5 43-2Q37 1 31 1ZM31-6L31-6Q35-6 39-8Q43-10 45-15Q48-19 48-24L48-24L48-25Q48-31 45-35Q43-39 39-41Q35-44 31-44L31-44Q26-44 22-41Q18-39 16-35Q14-31 14-25L14-25L14-24Q14-19 16-15Q18-10 22-8Q26-6 31-6Z"/>
+    <path id="ag11" d="M31-37L31-37Q28-37 26-39Q24-41 24-44L24-44Q24-47 26-49Q28-51 31-51L31-51Q34-51 36-49Q38-47 38-44L38-44Q38-41 36-39Q34-37 31-37ZM31 1L31 1Q28 1 26-1Q24-3 24-6L24-6Q24-9 26-11Q28-13 31-13L31-13Q34-13 36-11Q38-9 38-6L38-6Q38-3 36-1Q34 1 31 1Z"/>
+    <path id="ag12" d="M23-32L10-22L6-27L19-37Q20-38 22-39Q23-40 25-40L25-40Q29-40 31-37Q33-35 34-32L34-32Q34-31 35-30Q35-29 36-29L36-29Q37-29 38-30L38-30L51-40L55-35L43-25Q41-24 40-23Q38-22 36-22L36-22Q32-22 30-25Q28-27 27-30L27-30Q27-31 27-32Q26-33 25-33L25-33Q24-33 23-32L23-32Z"/>
+    <path id="ag13" d="M49-78L20 11L13 8L42-81L49-78Z"/>
+    <path id="ag14" d="M28 1L28 1Q21 1 16-2Q11-5 8-10Q5-16 5-24L5-24L5-26Q5-34 8-39Q11-45 16-48Q21-51 28-51L28-51Q33-51 37-49Q41-47 44-42L44-42L45-42L45-50L53-50L53-10Q53-7 55-7L55-7L58-7L58 0L52 0Q49 0 47-2Q45-4 45-8L45-8L44-8Q41-4 37-1Q33 1 28 1ZM29-6L29-6Q36-6 40-11Q45-16 45-24L45-24L45-25Q45-31 43-35Q41-39 37-41Q33-44 29-44L29-44Q24-44 21-41Q17-39 15-35Q13-31 13-26L13-26L13-24Q13-16 17-11Q22-6 29-6Z"/>
+    <path id="ag15" d="M33 1L33 1Q28 1 23-1Q19-3 16-8L16-8L15-8L15 0L7 0L7-70L15-70L15-42L16-42Q19-46 23-49Q28-51 33-51L33-51Q39-51 44-48Q50-45 53-39Q56-34 56-26L56-26L56-24Q56-16 53-10Q50-5 44-2Q39 1 33 1ZM31-6L31-6Q38-6 43-11Q48-16 48-24L48-24L48-26Q48-31 46-35Q44-39 40-41Q36-44 31-44L31-44Q27-44 23-41Q19-39 17-35Q15-31 15-25L15-25L15-24Q15-19 17-15Q19-11 23-8Q27-6 31-6Z"/>
+    <path id="ag16" d="M19 0L6 0L6-70L32-70L40-7L42-7L42-70L55-70L55 0L29 0L21-63L19-63L19 0Z"/>
+    <path id="ag17" d="M15 0L2 0L18-70L43-70L60 0L46 0L43-15L19-15L15 0ZM30-63L22-28L40-28L32-63L30-63Z"/>
+    <path id="ag18" d="M14 0L2 0L2-70L25-70L29-17L29-7L32-7L32-17L36-70L59-70L59 0L47 0L47-47L48-63L46-63L41 0L21 0L15-63L13-63L14-47L14 0Z"/>
+    <path id="ag19" d="M54 0L8 0L8-70L52-70L52-57L21-57L21-41L51-41L51-29L21-29L21-13L54-13L54 0Z"/>
+    <path id="ag20" d="M31-32L31-32Q27-32 24-35Q21-38 21-42L21-42Q21-46 24-48Q27-51 31-51L31-51Q35-51 37-48Q40-46 40-42L40-42Q40-38 37-35Q35-32 31-32ZM31 1L31 1Q27 1 24-1Q21-4 21-8L21-8Q21-12 24-15Q27-18 31-18L31-18Q35-18 37-15Q40-12 40-8L40-8Q40-4 37-1Q35 1 31 1Z"/>
+    <path id="ag21" d="M31 1L31 1Q20 1 13-6Q6-13 6-27L6-27L6-43Q6-56 13-64Q20-71 31-71L31-71Q39-71 45-68Q50-65 53-59Q56-53 56-46L56-46L56-45L47-45L47-46Q47-51 45-55Q44-59 40-61Q37-64 31-64L31-64Q23-64 19-58Q15-52 15-42L15-42L15-28Q15-18 19-12Q23-6 31-6L31-6Q37-6 40-9Q44-11 46-15Q47-19 47-24L47-24L47-25L56-25L56-24Q56-17 53-11Q50-5 45-2Q39 1 31 1Z"/>
+    <path id="ag22" d="M21 0L7 0L7-70L34-70Q41-70 46-67Q51-65 54-60Q56-56 56-51L56-51L56-48Q56-44 54-40Q51-37 47-35L47-35L47-33Q50-32 52-30Q54-28 54-24L54-24L54 0L41 0L41-21Q41-23 40-25Q39-26 36-26L36-26L21-26L21 0ZM21-57L21-39L33-39Q38-39 40-41Q43-44 43-48L43-48L43-49Q43-52 40-55Q38-57 33-57L33-57L21-57Z"/>
+    <path id="ag23" d="M31 1L31 1Q19 1 12-6Q5-13 5-27L5-27L5-43Q5-56 12-64Q19-71 31-71L31-71Q43-71 50-64Q56-56 56-43L56-43L56-27Q56-13 50-6Q43 1 31 1ZM31-11L31-11Q38-11 41-15Q43-19 43-26L43-26L43-44Q43-48 42-52Q41-55 38-57Q35-59 31-59L31-59Q26-59 23-57Q21-55 19-52Q18-48 18-44L18-44L18-26Q18-19 21-15Q23-11 31-11Z"/>
+    <path id="ag24" d="M53 0L8 0L8-70L21-70L21-13L53-13L53 0Z"/>
+    <path id="ag25" d="M52 0L9 0L9-70L52-70L52-62L18-62L18-39L51-39L51-31L18-31L18-8L52-8L52 0Z"/>
+    <path id="ag26" d="M31 1L31 1Q20 1 13-5Q7-12 7-24L7-24L7-70L15-70L15-24Q15-15 19-11Q23-6 31-6L31-6Q38-6 42-11Q46-15 46-24L46-24L46-70L55-70L55-24Q55-12 48-5Q42 1 31 1Z"/>
+    <path id="ag27" d="M17 0L9 0L9-50L17-50L17-41L18-41Q22-51 34-51L34-51Q42-51 47-46Q53-40 53-30L53-30L53 0L45 0L45-28Q45-36 41-40Q38-44 32-44L32-44Q25-44 21-39Q17-34 17-26L17-26L17 0Z"/>
+    <path id="ag28" d="M47 20L14 20L14 13L44 13Q46 13 46 10L46 10L46-8L45-8Q43-3 39-1Q35 1 30 1L30 1Q23 1 17-2Q12-5 9-10Q5-16 5-24L5-24L5-26Q5-34 9-39Q12-45 18-48Q23-51 29-51L29-51Q35-51 39-49Q43-46 45-42L45-42L46-42L46-50L54-50L54 12Q54 16 52 18Q50 20 47 20L47 20ZM30-6L30-6Q35-6 38-8Q42-11 44-15Q46-19 46-24L46-24L46-25Q46-31 44-35Q42-39 38-41Q34-44 30-44L30-44Q25-44 21-41Q18-39 15-35Q13-31 13-26L13-26L13-24Q13-19 15-14Q18-10 21-8Q25-6 30-6Z"/>
+    <path id="ag29" d="M34 16L27 16L27-86L34-86L34 16Z"/>
+    <path id="ag30" d="M13 0L5 0L5-50L13-50L13-44L14-44Q15-48 18-49Q20-51 24-51L24-51Q27-51 29-49Q32-47 33-44L33-44L34-44Q37-51 45-51L45-51Q50-51 53-47Q56-44 56-38L56-38L56 0L49 0L49-36Q49-39 47-41Q45-44 42-44L42-44Q39-44 37-41Q35-39 35-34L35-34L35 0L27 0L27-36Q27-39 25-41Q23-44 20-44L20-44Q17-44 15-41Q13-38 13-34L13-34L13 0Z"/>
+    <path id="ag31" d="M34-14L27-14L27-31L10-31L10-39L27-39L27-56L34-56L34-39L52-39L52-31L34-31L34-14Z"/>
+    <path id="ag32" d="M24 0L8 0L1-70L9-70L15-4L17-4L23-70L38-70L45-4L46-4L53-70L60-70L53 0L38 0L31-66L30-66L24 0Z"/>
+    <path id="ag33" d="M38 0L23 0L6-50L15-50L30-4L31-4L46-50L56-50L38 0Z"/>
+    <path id="ag34" d="M32 1L32 1Q23 1 17-2Q11-5 8-11Q5-17 5-24L5-24L5-27L13-27L13-25Q13-16 18-11Q23-6 32-6L32-6Q40-6 44-10Q48-13 48-19L48-19L48-20Q48-25 44-28Q40-31 31-32L31-32Q20-34 14-38Q8-43 8-52L8-52L8-53Q8-58 10-62Q13-67 19-69Q24-71 31-71L31-71Q39-71 44-69Q50-66 53-61Q56-56 56-50L56-50L56-46L47-46L47-50Q47-54 45-57Q43-61 39-62Q35-64 31-64L31-64Q27-64 23-62Q20-61 18-59Q16-56 16-53L16-53L16-52Q16-46 21-43Q25-41 35-39L35-39Q46-38 51-33Q56-28 56-20L56-20L56-19Q56-10 50-4Q44 1 32 1Z"/>
+    <path id="ag35" d="M18 0L10 0L10-70L53-70L53-62L18-62L18-39L52-39L52-31L18-31L18 0Z"/>
+    <path id="ag36" d="M54 0L7 0L7-13L24-13L24-57L7-57L7-70L54-70L54-57L37-57L37-13L54-13L54 0Z"/>
+    <path id="ag37" d="M32 1L32 1Q22 1 16-2Q10-5 7-11Q4-17 4-24L4-24L4-27L17-27L17-25Q17-19 21-15Q24-11 32-11L32-11Q38-11 41-14Q44-16 44-20L44-20Q44-22 43-24Q41-26 39-27Q36-29 30-30L30-30Q23-31 18-33Q12-36 9-40Q6-44 6-51L6-51L6-51Q6-57 9-62Q12-66 17-69Q23-71 30-71L30-71Q39-71 44-68Q50-65 53-60Q56-56 56-50L56-50L56-46L43-46L43-49Q43-53 39-56Q36-59 30-59L30-59Q25-59 22-57Q19-55 19-51L19-51Q19-48 23-46Q26-43 34-42L34-42Q45-40 51-35Q57-30 57-21L57-21L57-20Q57-10 50-4Q43 1 32 1Z"/>
+    <path id="ag38" d="M37 0L24 0L24-57L5-57L5-70L56-70L56-57L37-57L37 0Z"/>
+    <path id="ag39" d="M31 1L31 1Q18 1 12-5Q5-12 5-24L5-24L5-70L19-70L19-24Q19-18 22-15Q25-11 31-11L31-11Q37-11 40-15Q43-18 43-24L43-24L43-70L56-70L56-24Q56-12 49-5Q43 1 31 1Z"/>
+    <path id="ag40" d="M39 0L23 0L3-70L12-70L30-4L31-4L50-70L59-70L39 0Z"/>
+    <path id="ag41" d="M45 20L17 20L17 13L42 13Q45 13 45 10L45 10L45-9L44-9Q41-4 37-1Q33 1 27 1L27 1Q19 1 14-4Q9-9 9-20L9-20L9-50L17-50L17-21Q17-13 20-10Q23-6 30-6L30-6Q37-6 41-11Q45-16 45-24L45-24L45-50L53-50L53 12Q53 16 50 18Q48 20 45 20L45 20Z"/>
+    <path id="ag42" d="M22 0L14 0L14-70L22-70L22-29L23-29L42-50L52-50L52-49L31-26L31-25L54-1L54 0L45 0L23-22L22-22L22 0Z"/>
+    <path id="ag43" d="M53 0L9 0L9-7L27-7L27-63L9-63L9-70L35-70L35-7L53-7L53 0Z"/>
+    <path id="ag44" d="M31 0L24 0L24-42L8-42L8-50L24-50L24-62Q24-66 26-68Q28-70 31-70L31-70L51-70L51-63L34-63Q31-63 31-60L31-60L31-50L52-50L52-42L31-42L31 0Z"/>
+    <path id="ag45" d="M30 12L25 12L25 7L30 7Q32 7 32 4L32 4L32 1Q32 1 31 1L31 1Q28 1 26-1Q24-3 24-6L24-6Q24-9 26-11Q28-13 31-13L31-13Q34-13 36-11Q38-9 38-6L38-6L38 4Q38 8 35 10Q33 12 30 12L30 12Z"/>
+    <path id="ag46" d="M12 0L5 0L5-70L21-70L30-4L31-4L41-70L57-70L57 0L49 0L49-66L48-66L38 0L23 0L14-66L12-66L12 0Z"/>
+    <path id="ag47" d="M44 16L34 16Q31 16 29 13Q26 11 26 8L26 8L26-78Q26-81 29-83Q31-86 34-86L34-86L44-86L44-78L37-78Q34-78 34-75L34-75L34 5Q34 8 37 8L37 8L44 8L44 16Z"/>
+    <path id="ag48" d="M31 1L31 1Q19 1 13-6Q6-13 6-27L6-27L6-43Q6-56 13-64Q19-71 31-71L31-71Q42-71 49-64Q55-56 55-43L55-43L55-27Q55-13 49-6Q42 1 31 1ZM31-6L31-6Q39-6 43-12Q47-18 47-28L47-28L47-42Q47-52 43-58Q39-64 31-64L31-64Q23-64 18-58Q14-52 14-42L14-42L14-28Q14-18 18-12Q23-6 31-6Z"/>
+    <path id="ag49" d="M16 0L7 0L7-70L24-70L44-4L46-4L46-70L54-70L54 0L37 0L17-66L16-66L16 0Z"/>
+    <path id="ag50" d="M54 0L9 0L9-70L17-70L17-8L54-8L54 0Z"/>
+    <path id="ag51" d="M53 0L8 0L8-8L26-8L26-62L8-62L8-70L53-70L53-62L35-62L35-8L53-8L53 0Z"/>
+    <path id="ag52" d="M27 16L17 16L17 8L24 8Q27 8 27 5L27 5L27-75Q27-78 24-78L24-78L17-78L17-86L27-86Q31-86 33-83Q35-81 35-78L35-78L35 8Q35 11 33 13Q31 16 27 16L27 16Z"/>
+    <path id="ag53" d="M19 0L6 0L6-70L19-70L19-41L42-41L42-70L55-70L55 0L42 0L42-29L19-29L19 0Z"/>
+    <path id="ag54" d="M30 0L5 0L5-13L11-13L11-57L5-57L5-70L30-70Q43-70 49-64Q56-58 56-45L56-45L56-25Q56-12 49-6Q43 0 30 0L30 0ZM24-57L24-13L30-13Q37-13 40-16Q42-19 42-26L42-26L42-45Q42-51 40-54Q37-57 30-57L30-57L24-57Z"/>
+    <path id="ag55" d="M26 0L3 0L1-70L13-70L14-17L14-8L17-8L17-17L20-70L41-70L44-17L44-8L47-8L47-17L48-70L60-70L58 0L35 0L32-53L32-63L29-63L29-53L26 0Z"/>
+    <path id="ag56" d="M11 0L2 0L23-70L39-70L60 0L51 0L46-17L16-17L11 0ZM30-66L18-25L43-25L31-66L30-66Z"/>
+    <path id="ag57" d="M31-28L31-28Q28-28 26-30Q24-32 24-35L24-35Q24-38 26-40Q28-42 31-42L31-42Q34-42 36-40Q38-38 38-35L38-35Q38-32 36-30Q34-28 31-28Z"/>
+    <path id="ag58" d="M17 0L9 0L9-70L34-70Q41-70 45-67Q50-65 53-60Q55-56 55-51L55-51L55-48Q55-43 53-39Q50-34 45-31Q41-29 34-29L34-29L17-29L17 0ZM17-62L17-37L33-37Q47-37 47-49L47-49L47-50Q47-56 43-59Q40-62 33-62L33-62L17-62Z"/>
+    <path id="ag59" d="M32 1L32 1Q24 1 18-2Q12-5 9-10Q6-15 6-22L6-22L6-27L15-27L15-22Q15-15 20-11Q24-6 32-6L32-6Q36-6 39-8Q43-10 45-14Q47-17 47-21L47-21L47-21Q47-28 43-31Q39-35 33-35L33-35L24-35L24-46L47-61L47-62L7-62L7-70L54-70L54-57L31-43L31-41L35-41Q40-41 45-39Q50-37 53-32Q56-28 56-22L56-22L56-20Q56-14 52-9Q49-4 44-1Q39 1 32 1Z"/>
+    <path id="ag60" d="M54 0L7 0L7-12Q7-18 10-23Q13-27 18-29Q23-32 30-34L30-34Q39-36 43-39Q47-43 47-48L47-48L47-49Q47-53 45-56Q43-59 40-61Q37-64 31-64L31-64Q23-64 19-59Q15-54 15-46L15-46L15-42L6-42L6-47Q6-53 9-59Q12-65 18-68Q23-71 31-71L31-71Q39-71 44-68Q50-65 52-60Q55-55 55-50L55-50L55-48Q55-40 50-35Q45-29 34-26L34-26Q25-24 20-21Q15-17 15-11L15-11L15-8L54-8L54 0Z"/>
+    <path id="ag61" d="M17 0L9 0L9-70L34-70Q41-70 45-67Q50-65 53-60Q55-56 55-51L55-51L55-48Q55-44 53-40Q51-36 46-34L46-34L46-33Q49-33 51-31Q53-29 53-25L53-25L53 0L44 0L44-23Q44-26 43-27Q42-29 39-29L39-29L17-29L17 0ZM17-62L17-37L33-37Q47-37 47-49L47-49L47-50Q47-56 43-59Q40-62 33-62L33-62L17-62Z"/>
+    <path id="ag62" d="M30 0L7 0L7-8L13-8L13-62L7-62L7-70L30-70Q43-70 49-64Q55-58 55-44L55-44L55-26Q55-13 49-6Q43 0 30 0L30 0ZM22-62L22-8L29-8Q35-8 39-9Q43-11 45-15Q47-19 47-27L47-27L47-43Q47-51 45-55Q43-59 39-61Q35-62 29-62L29-62L22-62Z"/>
+    <path id="ag63" d="M35 0L26 0L26-62L6-62L6-70L55-70L55-62L35-62L35 0Z"/>
+    <path id="ag64" d="M16 0L7 0L7-70L16-70L16-39L46-39L46-70L54-70L54 0L46 0L46-31L16-31L16 0Z"/>
+    <path id="ag65" d="M58-30L42-15L37-20L46-29L51-32L51-33L46-31L4-31L4-39L46-39L51-37L51-38L46-41L37-50L42-55L58-40L58-30Z"/>
+    <path id="ag66" d="M55 16L51 16Q44 16 38 13Q31 10 26 5Q21 1 19-7Q16-14 16-22L16-22L16-48Q16-57 19-64Q21-71 26-75Q31-80 38-83Q44-86 51-86L51-86L55-86L55-78L51-78Q44-78 38-74Q31-71 27-64Q23-57 23-47L23-47L23-23Q23-13 27-6Q31 1 38 4Q44 8 51 8L51 8L55 8L55 16Z"/>
+    <path id="ag67" d="M15 20L7 20L7-50L15-50L15-42L16-42Q19-46 23-49Q28-51 33-51L33-51Q39-51 44-48Q50-45 53-39Q56-34 56-26L56-26L56-24Q56-16 53-10Q50-5 44-2Q39 1 33 1L33 1Q28 1 23-1Q19-3 16-8L16-8L15-8L15 20ZM31-6L31-6Q38-6 43-11Q48-16 48-24L48-24L48-26Q48-31 46-35Q44-39 40-41Q36-44 31-44L31-44Q27-44 23-41Q19-39 17-35Q15-31 15-25L15-25L15-24Q15-19 17-15Q19-11 23-8Q27-6 31-6Z"/>
+    <path id="ag68" d="M10 16L7 16L7 8L10 8Q17 8 24 4Q30 1 34-6Q38-13 38-23L38-23L38-47Q38-57 34-64Q30-71 24-74Q17-78 10-78L10-78L7-78L7-86L10-86Q17-86 24-83Q30-80 35-75Q40-71 43-64Q46-57 46-48L46-48L46-22Q46-14 43-7Q40 1 35 5Q30 10 24 13Q17 16 10 16L10 16Z"/>
+    <path id="ag69" d="M31 1L31 1Q19 1 12-6Q5-13 5-27L5-27L5-43Q5-56 12-64Q19-71 31-71L31-71Q43-71 50-64Q56-57 56-45L56-45L56-44L43-44L43-45Q43-49 42-52Q41-55 38-57Q36-59 31-59L31-59Q26-59 24-57Q21-55 19-52Q18-48 18-44L18-44L18-26Q18-19 21-15Q24-11 31-11L31-11Q36-11 39-13Q41-15 42-18Q43-21 43-25L43-25L43-26L56-26L56-25Q56-12 50-5Q43 1 31 1Z"/>
+    <path id="ag70" d="M37 0L24 0L24-25L21-25L1-70L15-70L30-37L32-37L46-70L60-70L40-25L37-25L37 0Z"/>
+    <path id="ag71" d="M35 0L26 0L26-25L25-25L3-70L12-70L30-32L31-32L49-70L59-70L37-25L35-25L35 0Z"/>
+    <path id="ag72" d="M17 0L9 0L9-70L17-70L17-39L20-39L47-70L57-70L57-69L28-36L28-34L58-1L58 0L48 0L20-31L17-31L17 0Z"/>
+    <path id="ag73" d="M24 0L10 0L2-50L10-50L16-4L18-4L23-50L38-50L44-4L45-4L51-50L59-50L52 0L37 0L31-46L30-46L24 0Z"/>
   </defs>
 
-  <style>
-    .key {
-      fill: #ffc900;
-      font-family: 'Courier New', monospace;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-    }
-    .sep {
-      fill: #8a8a8a;
-      font-family: 'Courier New', monospace;
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .val {
-      fill: #ffffff;
-      font-family: 'Courier New', monospace;
-      font-size: 14px;
-      font-weight: 400;
-    }
-    .r1 { animation: typeShort 0.40s steps(14, end) 0.20s forwards; }
-    .r2 { animation: typeWide  0.65s steps(44, end) 0.65s forwards; }
-    .r3 { animation: typeMed   0.55s steps(34, end) 1.35s forwards; }
-    .r4 { animation: typeShort 0.40s steps(16, end) 1.95s forwards; }
-    .r5 { animation: typeMed   0.55s steps(35, end) 2.40s forwards; }
-    .r6 { animation: typeWide  0.65s steps(44, end) 3.00s forwards; }
-    .r7 { animation: typeMed   0.50s steps(28, end) 3.70s forwards; }
-    .r8 { animation: typeWide  0.60s steps(38, end) 4.25s forwards; }
-
-    .status-dot {
-      animation: pulseGreen 1.8s ease-in-out 2.35s infinite;
-    }
-    .status-ring {
-      transform-origin: 298px 179px;
-      animation: ringPulse 1.8s ease-out 2.35s infinite;
-    }
-    .cursor {
-      fill: #ffc900;
-      opacity: 0;
-      animation: blinkCursor 1s step-end 4.85s infinite;
-    }
-
-    @keyframes typeShort {
-      from { width: 0px; }
-      to   { width: 280px; }
-    }
-    @keyframes typeMed {
-      from { width: 0px; }
-      to   { width: 620px; }
-    }
-    @keyframes typeWide {
-      from { width: 0px; }
-      to   { width: 820px; }
-    }
-    @keyframes pulseGreen {
-      0%, 100% { opacity: 1; }
-      50%      { opacity: 0.45; }
-    }
-    @keyframes ringPulse {
-      0%   { opacity: 0.75; transform: scale(1); }
-      100% { opacity: 0; transform: scale(2.1); }
-    }
-    @keyframes blinkCursor {
-      0%, 49%   { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        animation: none !important;
-        width: 880px !important;
-      }
-      .status-dot,
-      .status-ring {
-        animation: none !important;
-      }
-      .status-dot {
-        opacity: 1 !important;
-      }
-      .status-ring {
-        opacity: 0.35 !important;
-      }
-      .cursor {
-        animation: none !important;
-        opacity: 1 !important;
-      }
-    }
-  </style>
-
-  <!-- Self-contained solid background -->
-  <rect width="1000" height="360" fill="#0a0a0a"/>
+  <rect width="1000" height="360" fill="#0F0D0C"/>
   <rect width="1000" height="360" fill="url(#term-aura)"/>
 
-  <!-- Gold HUD corner brackets -->
-  <g fill="none" stroke="#ffc900" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">
-    <path d="M 16 42 L 16 12 L 46 12"/>
-    <path d="M 954 12 L 984 12 L 984 42"/>
-    <path d="M 16 318 L 16 348 L 46 348"/>
-    <path d="M 954 348 L 984 348 L 984 318"/>
+  <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">
+    <path d="M 16 42 L 16 12 L 46 12"/><path d="M 954 12 L 984 12 L 984 42"/>
+    <path d="M 16 318 L 16 348 L 46 348"/><path d="M 954 348 L 984 348 L 984 318"/>
+  </g>
+  <g fill="none" stroke="#D4A62A" stroke-width="1" stroke-opacity="0.35">
+    <path d="M 22 120 L 22 165 L 36 179"/><path d="M 978 120 L 978 165 L 964 179"/>
+  </g>
+  <g fill="#D4A62A" fill-opacity="0.5">
+    <circle cx="22" cy="120" r="1.8"/><circle cx="978" cy="120" r="1.8"/>
   </g>
 
-  <!-- Subtle static circuitry side accents -->
-  <g fill="none" stroke="#ffc900" stroke-width="1" stroke-opacity="0.35">
-    <path d="M 22 120 L 22 165 L 36 179"/>
-    <path d="M 978 120 L 978 165 L 964 179"/>
-  </g>
-  <g fill="#ffc900" fill-opacity="0.5">
-    <circle cx="22" cy="120" r="1.8"/>
-    <circle cx="978" cy="120" r="1.8"/>
-  </g>
-
-  <!-- Glass-like terminal panel -->
-  <rect x="36" y="20" width="928" height="320" rx="6" fill="url(#term-glass)" stroke="#5a0000" stroke-width="1"/>
+  <rect x="36" y="20" width="928" height="320" rx="6" fill="url(#term-glass)" stroke="#5A1A1A" stroke-width="1"/>
   <rect x="36" y="20" width="928" height="320" rx="6" fill="url(#term-grid)" opacity="0.55"/>
 
-  <!-- macOS-style window bar -->
   <path d="M 36 26 Q 36 20 42 20 L 958 20 Q 964 20 964 26 L 964 56 L 36 56 Z" fill="url(#titlebar-fill)"/>
-  <line x1="36" y1="56" x2="964" y2="56" stroke="#5a0000" stroke-width="1"/>
-  <line x1="48" y1="21" x2="952" y2="21" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="36" y1="56" x2="964" y2="56" stroke="#5A1A1A" stroke-width="1"/>
+  <line x1="48" y1="21" x2="952" y2="21" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
 
-  <!-- Three window control dots -->
-  <circle cx="60" cy="38" r="5.5" fill="#e10600"/>
-  <circle cx="80" cy="38" r="5.5" fill="#ffc900"/>
-  <circle cx="100" cy="38" r="5.5" fill="#27c93f"/>
+  <circle cx="60" cy="38" r="5.5" fill="#C0392B"/>
+  <circle cx="80" cy="38" r="5.5" fill="#D4A62A"/>
+  <circle cx="100" cy="38" r="5.5" fill="#5FB36B"/>
+  <g fill="#8a8a8a" transform="translate(405,42) scale(0.12)"><use xlink:href="#ag0"/><use xlink:href="#ag1" x="66"/><use xlink:href="#ag2" x="132"/><use xlink:href="#ag3" x="199"/><use xlink:href="#ag4" x="265"/><use xlink:href="#ag5" x="331"/><use xlink:href="#ag2" x="397"/><use xlink:href="#ag6" x="463"/><use xlink:href="#ag7" x="530"/><use xlink:href="#ag4" x="596"/><use xlink:href="#ag8" x="662"/><use xlink:href="#ag9" x="728"/><use xlink:href="#ag7" x="794"/><use xlink:href="#ag3" x="861"/><use xlink:href="#ag10" x="927"/><use xlink:href="#ag4" x="993"/><use xlink:href="#ag11" x="1059"/><use xlink:href="#ag12" x="1125"/><use xlink:href="#ag13" x="1192"/><use xlink:href="#ag14" x="1258"/><use xlink:href="#ag15" x="1324"/><use xlink:href="#ag10" x="1390"/><use xlink:href="#ag9" x="1456"/><use xlink:href="#ag8" x="1523"/></g>
 
-  <!-- Terminal window title -->
-  <text x="500" y="42" text-anchor="middle" fill="#8a8a8a" font-family="'Courier New', monospace" font-size="13" letter-spacing="0.8">chris@redstudios:~/about</text>
+  <g fill="#D4A62A" transform="translate(68,94) scale(0.125)"><use xlink:href="#ag16"/><use xlink:href="#ag17" x="64"/><use xlink:href="#ag18" x="129"/><use xlink:href="#ag19" x="193"/></g>
+  <g fill="#8a8a8a" transform="translate(176,94) scale(0.125)"><use xlink:href="#ag20"/></g>
+  <g fill="#EFE3CC" transform="translate(198,94) scale(0.125)"><use xlink:href="#ag21"/><use xlink:href="#ag1" x="61"/><use xlink:href="#ag2" x="122"/><use xlink:href="#ag3" x="184"/><use xlink:href="#ag4" x="245"/></g>
+  <g fill="#D4A62A" transform="translate(68,124) scale(0.125)"><use xlink:href="#ag22"/><use xlink:href="#ag23" x="64"/><use xlink:href="#ag24" x="129"/><use xlink:href="#ag19" x="193"/></g>
+  <g fill="#8a8a8a" transform="translate(176,124) scale(0.125)"><use xlink:href="#ag20"/></g>
+  <g fill="#EFE3CC" transform="translate(198,124) scale(0.125)"><use xlink:href="#ag25"/><use xlink:href="#ag21" x="61"/><use xlink:href="#ag25" x="122"/><use xlink:href="#ag26" x="245"/><use xlink:href="#ag27" x="306"/><use xlink:href="#ag7" x="367"/><use xlink:href="#ag6" x="428"/><use xlink:href="#ag2" x="490"/><use xlink:href="#ag28" x="551"/><use xlink:href="#ag2" x="612"/><use xlink:href="#ag14" x="673"/><use xlink:href="#ag7" x="734"/><use xlink:href="#ag9" x="796"/><use xlink:href="#ag14" x="857"/><use xlink:href="#ag8" x="918"/><use xlink:href="#ag6" x="979"/><use xlink:href="#ag29" x="1102"/><use xlink:href="#ag25" x="1224"/><use xlink:href="#ag30" x="1285"/><use xlink:href="#ag15" x="1346"/><use xlink:href="#ag6" x="1408"/><use xlink:href="#ag7" x="1469"/><use xlink:href="#ag7" x="1530"/><use xlink:href="#ag6" x="1591"/><use xlink:href="#ag7" x="1652"/><use xlink:href="#ag31" x="1775"/><use xlink:href="#ag32" x="1897"/><use xlink:href="#ag6" x="1958"/><use xlink:href="#ag15" x="2020"/><use xlink:href="#ag29" x="2142"/><use xlink:href="#ag21" x="2264"/><use xlink:href="#ag2" x="2326"/><use xlink:href="#ag6" x="2387"/><use xlink:href="#ag14" x="2448"/><use xlink:href="#ag8" x="2509"/><use xlink:href="#ag3" x="2570"/><use xlink:href="#ag33" x="2632"/><use xlink:href="#ag6" x="2693"/><use xlink:href="#ag34" x="2815"/><use xlink:href="#ag8" x="2876"/><use xlink:href="#ag9" x="2938"/><use xlink:href="#ag7" x="2999"/><use xlink:href="#ag3" x="3060"/><use xlink:href="#ag10" x="3121"/><use xlink:href="#ag35" x="3244"/><use xlink:href="#ag10" x="3305"/><use xlink:href="#ag9" x="3366"/><use xlink:href="#ag27" x="3427"/><use xlink:href="#ag7" x="3488"/><use xlink:href="#ag6" x="3550"/><use xlink:href="#ag2" x="3611"/></g>
+  <g fill="#D4A62A" transform="translate(68,154) scale(0.125)"><use xlink:href="#ag36"/><use xlink:href="#ag16" x="64"/><use xlink:href="#ag37" x="129"/><use xlink:href="#ag38" x="193"/><use xlink:href="#ag36" x="258"/><use xlink:href="#ag38" x="322"/><use xlink:href="#ag39" x="386"/><use xlink:href="#ag38" x="451"/><use xlink:href="#ag36" x="515"/><use xlink:href="#ag23" x="580"/><use xlink:href="#ag16" x="644"/></g>
+  <g fill="#8a8a8a" transform="translate(176,154) scale(0.125)"><use xlink:href="#ag20"/></g>
+  <g fill="#EFE3CC" transform="translate(198,154) scale(0.125)"><use xlink:href="#ag40"/><use xlink:href="#ag3" x="61"/><use xlink:href="#ag7" x="122"/><use xlink:href="#ag41" x="184"/><use xlink:href="#ag14" x="245"/><use xlink:href="#ag33" x="306"/><use xlink:href="#ag14" x="367"/><use xlink:href="#ag2" x="428"/><use xlink:href="#ag7" x="490"/><use xlink:href="#ag1" x="551"/><use xlink:href="#ag14" x="612"/><use xlink:href="#ag42" x="673"/><use xlink:href="#ag14" x="734"/><use xlink:href="#ag21" x="857"/><use xlink:href="#ag10" x="918"/><use xlink:href="#ag43" x="979"/><use xlink:href="#ag43" x="1040"/><use xlink:href="#ag6" x="1102"/><use xlink:href="#ag28" x="1163"/><use xlink:href="#ag6" x="1224"/><use xlink:href="#ag10" x="1346"/><use xlink:href="#ag44" x="1408"/><use xlink:href="#ag25" x="1530"/><use xlink:href="#ag27" x="1591"/><use xlink:href="#ag28" x="1652"/><use xlink:href="#ag3" x="1714"/><use xlink:href="#ag27" x="1775"/><use xlink:href="#ag6" x="1836"/><use xlink:href="#ag6" x="1897"/><use xlink:href="#ag2" x="1958"/><use xlink:href="#ag3" x="2020"/><use xlink:href="#ag27" x="2081"/><use xlink:href="#ag28" x="2142"/><use xlink:href="#ag45" x="2203"/><use xlink:href="#ag46" x="2326"/><use xlink:href="#ag41" x="2387"/><use xlink:href="#ag4" x="2448"/><use xlink:href="#ag9" x="2509"/><use xlink:href="#ag2" x="2570"/><use xlink:href="#ag9" x="2632"/></g>
+  <g fill="#D4A62A" transform="translate(68,184) scale(0.125)"><use xlink:href="#ag37"/><use xlink:href="#ag38" x="64"/><use xlink:href="#ag17" x="129"/><use xlink:href="#ag38" x="193"/><use xlink:href="#ag39" x="258"/><use xlink:href="#ag37" x="322"/></g>
+  <g fill="#8a8a8a" transform="translate(176,184) scale(0.125)"><use xlink:href="#ag20"/></g>
+  <g fill="#EFE3CC" transform="translate(198,184) scale(0.125)"><use xlink:href="#ag47"/><use xlink:href="#ag48" x="122"/><use xlink:href="#ag49" x="184"/><use xlink:href="#ag50" x="245"/><use xlink:href="#ag51" x="306"/><use xlink:href="#ag49" x="367"/><use xlink:href="#ag25" x="428"/><use xlink:href="#ag52" x="551"/></g>
+  <circle cx="294" cy="180" r="4.5" fill="#5FB36B" fill-opacity="0.25" filter="url(#green-glow)"/>
+  <circle cx="294" cy="180" r="3.6" fill="#5FB36B" filter="url(#green-glow)"/>
+  <g fill="#D4A62A" transform="translate(68,214) scale(0.125)"><use xlink:href="#ag53"/><use xlink:href="#ag17" x="64"/><use xlink:href="#ag22" x="129"/><use xlink:href="#ag54" x="193"/><use xlink:href="#ag55" x="258"/><use xlink:href="#ag17" x="322"/><use xlink:href="#ag22" x="386"/><use xlink:href="#ag19" x="451"/></g>
+  <g fill="#8a8a8a" transform="translate(176,214) scale(0.125)"><use xlink:href="#ag20"/></g>
+  <g fill="#EFE3CC" transform="translate(198,214) scale(0.125)"><use xlink:href="#ag56"/><use xlink:href="#ag2" x="61"/><use xlink:href="#ag7" x="122"/><use xlink:href="#ag9" x="184"/><use xlink:href="#ag3" x="245"/><use xlink:href="#ag27" x="306"/><use xlink:href="#ag10" x="367"/><use xlink:href="#ag57" x="490"/><use xlink:href="#ag25" x="612"/><use xlink:href="#ag34" x="673"/><use xlink:href="#ag58" x="734"/><use xlink:href="#ag59" x="796"/><use xlink:href="#ag60" x="857"/><use xlink:href="#ag57" x="979"/><use xlink:href="#ag51" x="1102"/><use xlink:href="#ag61" x="1163"/><use xlink:href="#ag13" x="1285"/><use xlink:href="#ag50" x="1408"/><use xlink:href="#ag62" x="1469"/><use xlink:href="#ag61" x="1530"/><use xlink:href="#ag13" x="1652"/><use xlink:href="#ag26" x="1775"/><use xlink:href="#ag43" x="1836"/><use xlink:href="#ag8" x="1897"/><use xlink:href="#ag2" x="1958"/><use xlink:href="#ag14" x="2020"/><use xlink:href="#ag4" x="2081"/><use xlink:href="#ag10" x="2142"/><use xlink:href="#ag27" x="2203"/><use xlink:href="#ag3" x="2264"/><use xlink:href="#ag0" x="2326"/><use xlink:href="#ag4" x="2448"/><use xlink:href="#ag6" x="2509"/><use xlink:href="#ag27" x="2570"/><use xlink:href="#ag4" x="2632"/><use xlink:href="#ag10" x="2693"/><use xlink:href="#ag2" x="2754"/><use xlink:href="#ag4" x="2815"/></g>
+  <g fill="#D4A62A" transform="translate(68,244) scale(0.125)"><use xlink:href="#ag37"/><use xlink:href="#ag38" x="64"/><use xlink:href="#ag39" x="129"/><use xlink:href="#ag54" x="193"/><use xlink:href="#ag36" x="258"/><use xlink:href="#ag23" x="322"/></g>
+  <g fill="#8a8a8a" transform="translate(176,244) scale(0.125)"><use xlink:href="#ag20"/></g>
+  <g fill="#EFE3CC" transform="translate(198,244) scale(0.125)"><use xlink:href="#ag63"/><use xlink:href="#ag64" x="61"/><use xlink:href="#ag25" x="122"/></g>
+  <g fill="#C0392B" transform="translate(228.6,244) scale(0.125)"><use xlink:href="#ag22"/><use xlink:href="#ag19" x="61"/><use xlink:href="#ag54" x="122"/></g>
+  <g fill="#EFE3CC" transform="translate(251.6,244) scale(0.125)"><use xlink:href="#ag34" x="61"/><use xlink:href="#ag63" x="122"/><use xlink:href="#ag26" x="184"/><use xlink:href="#ag62" x="245"/><use xlink:href="#ag51" x="306"/><use xlink:href="#ag48" x="367"/><use xlink:href="#ag34" x="428"/><use xlink:href="#ag65" x="551"/></g>
+  <g fill="#C0392B" transform="translate(335.7,244) scale(0.125)"><use xlink:href="#ag22"/><use xlink:href="#ag19" x="61"/><use xlink:href="#ag54" x="122"/></g>
+  <g fill="#EFE3CC" transform="translate(358.7,244) scale(0.125)"><use xlink:href="#ag66" x="61"/><use xlink:href="#ag67" x="122"/><use xlink:href="#ag1" x="184"/><use xlink:href="#ag10" x="245"/><use xlink:href="#ag8" x="306"/><use xlink:href="#ag10" x="367"/><use xlink:href="#ag13" x="428"/><use xlink:href="#ag33" x="490"/><use xlink:href="#ag3" x="551"/><use xlink:href="#ag7" x="612"/><use xlink:href="#ag6" x="673"/><use xlink:href="#ag10" x="734"/><use xlink:href="#ag68" x="796"/><use xlink:href="#ag31" x="918"/></g>
+  <g fill="#2A7F9E" transform="translate(488.7,244) scale(0.125)"><use xlink:href="#ag69"/><use xlink:href="#ag70" x="61"/><use xlink:href="#ag17" x="122"/><use xlink:href="#ag16" x="184"/></g>
+  <g fill="#EFE3CC" transform="translate(519.3,244) scale(0.125)"><use xlink:href="#ag66" x="61"/><use xlink:href="#ag7" x="122"/><use xlink:href="#ag3" x="184"/><use xlink:href="#ag28" x="245"/><use xlink:href="#ag3" x="306"/><use xlink:href="#ag8" x="367"/><use xlink:href="#ag14" x="428"/><use xlink:href="#ag43" x="490"/><use xlink:href="#ag7" x="612"/><use xlink:href="#ag6" x="673"/><use xlink:href="#ag4" x="734"/><use xlink:href="#ag3" x="796"/><use xlink:href="#ag28" x="857"/><use xlink:href="#ag27" x="918"/><use xlink:href="#ag68" x="979"/></g>
+  <g fill="#D4A62A" transform="translate(68,274) scale(0.125)"><use xlink:href="#ag69"/><use xlink:href="#ag23" x="64"/><use xlink:href="#ag18" x="129"/><use xlink:href="#ag18" x="193"/><use xlink:href="#ag39" x="258"/><use xlink:href="#ag16" x="322"/><use xlink:href="#ag36" x="386"/><use xlink:href="#ag38" x="451"/><use xlink:href="#ag70" x="515"/></g>
+  <g fill="#8a8a8a" transform="translate(176,274) scale(0.125)"><use xlink:href="#ag20"/></g>
+  <g fill="#EFE3CC" transform="translate(198,274) scale(0.125)"><use xlink:href="#ag46"/><use xlink:href="#ag6" x="61"/><use xlink:href="#ag7" x="122"/><use xlink:href="#ag3" x="184"/><use xlink:href="#ag14" x="245"/><use xlink:href="#ag21" x="367"/><use xlink:href="#ag10" x="428"/><use xlink:href="#ag30" x="490"/><use xlink:href="#ag30" x="551"/><use xlink:href="#ag3" x="612"/><use xlink:href="#ag8" x="673"/><use xlink:href="#ag8" x="734"/><use xlink:href="#ag6" x="796"/><use xlink:href="#ag6" x="857"/><use xlink:href="#ag45" x="918"/><use xlink:href="#ag51" x="1040"/><use xlink:href="#ag21" x="1102"/><use xlink:href="#ag71" x="1163"/><use xlink:href="#ag46" x="1224"/><use xlink:href="#ag72" x="1346"/><use xlink:href="#ag10" x="1408"/><use xlink:href="#ag42" x="1469"/><use xlink:href="#ag42" x="1530"/><use xlink:href="#ag14" x="1591"/><use xlink:href="#ag7" x="1652"/><use xlink:href="#ag14" x="1714"/><use xlink:href="#ag58" x="1836"/><use xlink:href="#ag14" x="1897"/><use xlink:href="#ag2" x="1958"/><use xlink:href="#ag3" x="2020"/><use xlink:href="#ag4" x="2081"/><use xlink:href="#ag1" x="2142"/></g>
+  <g fill="#D4A62A" transform="translate(68,304) scale(0.125)"><use xlink:href="#ag18"/><use xlink:href="#ag36" x="64"/><use xlink:href="#ag37" x="129"/><use xlink:href="#ag37" x="193"/><use xlink:href="#ag36" x="258"/><use xlink:href="#ag23" x="322"/><use xlink:href="#ag16" x="386"/></g>
+  <g fill="#8a8a8a" transform="translate(176,304) scale(0.125)"><use xlink:href="#ag20"/></g>
+  <g fill="#EFE3CC" transform="translate(198,304) scale(0.125)"><use xlink:href="#ag46"/><use xlink:href="#ag6" x="61"/><use xlink:href="#ag2" x="122"/><use xlink:href="#ag28" x="184"/><use xlink:href="#ag3" x="245"/><use xlink:href="#ag27" x="306"/><use xlink:href="#ag28" x="367"/><use xlink:href="#ag1" x="490"/><use xlink:href="#ag14" x="551"/><use xlink:href="#ag2" x="612"/><use xlink:href="#ag7" x="673"/><use xlink:href="#ag73" x="734"/><use xlink:href="#ag14" x="796"/><use xlink:href="#ag2" x="857"/><use xlink:href="#ag6" x="918"/><use xlink:href="#ag45" x="979"/><use xlink:href="#ag4" x="1102"/><use xlink:href="#ag10" x="1163"/><use xlink:href="#ag44" x="1224"/><use xlink:href="#ag8" x="1285"/><use xlink:href="#ag73" x="1346"/><use xlink:href="#ag14" x="1408"/><use xlink:href="#ag2" x="1469"/><use xlink:href="#ag6" x="1530"/><use xlink:href="#ag14" x="1652"/><use xlink:href="#ag27" x="1714"/><use xlink:href="#ag7" x="1775"/><use xlink:href="#ag33" x="1897"/><use xlink:href="#ag3" x="1958"/><use xlink:href="#ag4" x="2020"/><use xlink:href="#ag9" x="2081"/><use xlink:href="#ag14" x="2142"/><use xlink:href="#ag43" x="2203"/><use xlink:href="#ag4" x="2326"/><use xlink:href="#ag8" x="2387"/><use xlink:href="#ag10" x="2448"/><use xlink:href="#ag2" x="2509"/><use xlink:href="#ag41" x="2570"/><use xlink:href="#ag8" x="2632"/><use xlink:href="#ag6" x="2693"/><use xlink:href="#ag43" x="2754"/><use xlink:href="#ag43" x="2815"/><use xlink:href="#ag3" x="2876"/><use xlink:href="#ag27" x="2938"/><use xlink:href="#ag28" x="2999"/></g>
 
-  <!-- Terminal rows: KEY : value -->
-  <g clip-path="url(#clip-r1)">
-    <text x="68" y="94" class="key">NAME</text>
-    <text x="176" y="94" class="sep">:</text>
-    <text x="198" y="94" class="val">Chris</text>
-  </g>
-
-  <g clip-path="url(#clip-r2)">
-    <text x="68" y="124" class="key">ROLE</text>
-    <text x="176" y="124" class="sep">:</text>
-    <text x="198" y="124" class="val">ECE Undergraduate | Embedded + Web | Creative Studio Founder</text>
-  </g>
-
-  <g clip-path="url(#clip-r3)">
-    <text x="68" y="154" class="key">INSTITUTION</text>
-    <text x="176" y="154" class="sep">:</text>
-    <text x="198" y="154" class="val">Vidyavardhaka College of Engineering, Mysuru</text>
-  </g>
-
-  <g clip-path="url(#clip-r4)">
-    <text x="68" y="184" class="key">STATUS</text>
-    <text x="176" y="184" class="sep">:</text>
-    <text x="198" y="184" class="val">[ ONLINE ]</text>
-    <circle class="status-ring" cx="298" cy="179" r="4" fill="none" stroke="#27c93f" stroke-width="1.2"/>
-    <circle class="status-dot" cx="298" cy="179" r="4" fill="#27c93f" filter="url(#green-glow)"/>
-  </g>
-
-  <g clip-path="url(#clip-r5)">
-    <text x="68" y="214" class="key">HARDWARE</text>
-    <text x="176" y="214" class="sep">:</text>
-    <text x="198" y="214" class="val">Arduino &#x00B7; ESP32 &#x00B7; IR / LDR / Ultrasonic sensors</text>
-  </g>
-
-  <g clip-path="url(#clip-r6)">
-    <text x="68" y="244" class="key">STUDIO</text>
-    <text x="176" y="244" class="sep">:</text>
-    <text x="198" y="244" class="val">THE RED STUDIOS &#x2192; RED (photo/video) + CYAN (digital design)</text>
-  </g>
-
-  <g clip-path="url(#clip-r7)">
-    <text x="68" y="274" class="key">COMMUNITY</text>
-    <text x="176" y="274" class="sep">:</text>
-    <text x="198" y="274" class="val">Media Committee, ICYM Kokkada Parish</text>
-  </g>
-
-  <g clip-path="url(#clip-r8)">
-    <text x="68" y="304" class="key">MISSION</text>
-    <text x="176" y="304" class="sep">:</text>
-    <text x="198" y="304" class="val">Merging hardware, software and visual storytelling <tspan class="cursor">&#x258C;</tspan></text>
-  </g>
-
-  <!-- Subtle bottom HUD accent bar inside terminal -->
-  <line x1="68" y1="324" x2="932" y2="324" stroke="#5a0000" stroke-width="1" stroke-opacity="0.55"/>
-  <rect x="68" y="323" width="36" height="2" fill="#e10600"/>
-  <rect x="914" y="323" width="18" height="2" fill="#ffc900"/>
+  <line x1="68" y1="324" x2="932" y2="324" stroke="#5A1A1A" stroke-width="1" stroke-opacity="0.55"/>
+  <rect x="68" y="323" width="36" height="2" fill="#C0392B"/>
+  <rect x="914" y="323" width="18" height="2" fill="#D4A62A"/>
 </svg>

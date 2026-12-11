@@ -6,6 +6,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { createGlyphBank } = require("./text-to-path");
 
 const USERNAME = process.env.GITHUB_USERNAME || "chz07yon";
 const OUTPUT_PATH = process.argv[2] || "out/stats-hud.svg";
@@ -161,6 +162,8 @@ function formatNumber(n) {
 }
 
 function renderSvg(stats) {
+  const bank = createGlyphBank("sg");
+
   const statRows = [
     ["PUBLIC REPOS", formatNumber(stats.publicRepos)],
     ["TOTAL STARS", formatNumber(stats.totalStars)],
@@ -174,24 +177,43 @@ function renderSvg(stats) {
       const y = 78 + i * 26;
       const lineSvg =
         i < statRows.length - 1
-          ? `<line x1="54" y1="${y + 8}" x2="468" y2="${y + 8}" stroke="#5a0000" stroke-opacity="0.35" stroke-width="1"/>`
+          ? `<line x1="54" y1="${y + 8}" x2="468" y2="${y + 8}" stroke="#5A1A1A" stroke-opacity="0.38" stroke-width="1"/>`
           : "";
+      const labelPath = bank.addText(
+        label,
+        { font: "space-bold", x: 54, y, fontSize: 12, letterSpacing: 0.5, anchor: "start" },
+        { fill: "#D4A62A" },
+      );
+      const colonPath = bank.addText(
+        ":",
+        { font: "space-regular", x: 236, y, fontSize: 12, anchor: "start" },
+        { fill: "#8a8a8a" },
+      );
+      const valPath = bank.addText(
+        value,
+        { font: "space-bold", x: 468, y, fontSize: 12.5, anchor: "end" },
+        { fill: "#EFE3CC" },
+      );
       return `
-    <text x="54" y="${y}" fill="#ffc900" font-family="'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="0.6">${escapeXml(label)}</text>
-    <text x="236" y="${y}" fill="#8a8a8a" font-family="'Courier New', monospace" font-size="12.5">:</text>
-    <text x="468" y="${y}" text-anchor="end" fill="#ffffff" font-family="'Courier New', monospace" font-size="13" font-weight="700">${escapeXml(value)}</text>
+    ${labelPath}
+    ${colonPath}
+    ${valPath}
     ${lineSvg}`;
     })
     .join("");
 
-  // Maroon-to-neon-red rank ramp (rank 0 = brightest neon red, rank 4 = deep maroon)
-  const rampColors = ["#ff2a2a", "#e10600", "#b80000", "#8a0000", "#5a0000"];
+  // Maroon-to-safelight-red rank ramp (rank 0 = brightest safelight red, rank 4 = deep maroon)
+  const rampColors = ["#C0392B", "#A63127", "#8D2923", "#73211E", "#5A1A1A"];
   const trackX = 660;
   const trackW = 218;
 
   let langsSvg = "";
   if (stats.topLanguages.length === 0) {
-    langsSvg = `<text x="739" y="130" text-anchor="middle" fill="#8a8a8a" font-family="'Courier New', monospace" font-size="12.5">No public language data available</text>`;
+    langsSvg = bank.addText(
+      "No public language data available",
+      { font: "space-regular", x: 739, y: 130, fontSize: 12, anchor: "middle" },
+      { fill: "#8a8a8a" },
+    );
   } else {
     langsSvg = stats.topLanguages
       .map((lang, i) => {
@@ -199,26 +221,52 @@ function renderSvg(stats) {
         const barY = y - 9;
         const fillW = Math.max(4, Math.round((lang.pct / 100) * (trackW - 2)));
         const pctLabel = `${lang.pct.toFixed(1)}%`;
-        const barColor = rampColors[i] || "#5a0000";
+        const barColor = rampColors[i] || "#5A1A1A";
         const glowAttr = i <= 1 ? ' filter="url(#red-glow)"' : "";
+        const langPath = bank.addText(
+          truncateLabel(lang.name, 14),
+          { font: "space-bold", x: 532, y, fontSize: 11.5, anchor: "start" },
+          { fill: "#EFE3CC" },
+        );
+        const pctPath = bank.addText(
+          pctLabel,
+          { font: "space-regular", x: 946, y, fontSize: 11.5, anchor: "end" },
+          { fill: "#EFE3CC" },
+        );
         return `
-    <text x="532" y="${y}" fill="#ffffff" font-family="'Courier New', monospace" font-size="12" font-weight="700">${escapeXml(truncateLabel(lang.name, 14))}</text>
-    <rect x="${trackX}" y="${barY}" width="${trackW}" height="10" rx="2" fill="#140505" stroke="#5a0000" stroke-width="1"/>
+    ${langPath}
+    <rect x="${trackX}" y="${barY}" width="${trackW}" height="10" rx="2" fill="#15100F" stroke="#5A1A1A" stroke-width="1"/>
     <rect x="${trackX + 1}" y="${barY + 1}" width="${fillW}" height="8" rx="1.5" fill="${barColor}"${glowAttr}/>
-    <text x="946" y="${y}" text-anchor="end" fill="#ffffff" font-family="'Courier New', monospace" font-size="12">${escapeXml(pctLabel)}</text>`;
+    ${pctPath}`;
       })
       .join("");
   }
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="220" viewBox="0 0 1000 220" role="img" aria-label="GitHub Stats and Top Languages for ${escapeXml(USERNAME)}">
+  const statsHeading = bank.addText(
+    "STATS",
+    { font: "ibm-bold", x: 66, y: 42, fontSize: 13, letterSpacing: 1.4, anchor: "start" },
+    { fill: "#EFE3CC" },
+  );
+  const handlePath = bank.addText(
+    `@${USERNAME}`,
+    { font: "space-regular", x: 468, y: 42, fontSize: 11, anchor: "end" },
+    { fill: "#D4A62A" },
+  );
+  const langsHeading = bank.addText(
+    "TOP_LANGUAGES",
+    { font: "ibm-bold", x: 544, y: 42, fontSize: 13, letterSpacing: 1.4, anchor: "start" },
+    { fill: "#EFE3CC" },
+  );
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="220" viewBox="0 0 1000 220" role="img" aria-label="GitHub Stats and Top Languages for ${escapeXml(USERNAME)}">
   <defs>
     <radialGradient id="stats-aura" cx="50%" cy="50%" r="58%">
-      <stop offset="0%" stop-color="#5a0000" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#5A1A1A" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="panel-glass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#170707" stop-opacity="0.78"/>
-      <stop offset="100%" stop-color="#0d0404" stop-opacity="0.88"/>
+      <stop offset="0%" stop-color="#171211" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0.88"/>
     </linearGradient>
     <filter id="gold-glow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
@@ -234,14 +282,15 @@ function renderSvg(stats) {
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
+    ${bank.renderDefs()}
   </defs>
 
   <!-- Self-contained solid background -->
-  <rect width="1000" height="220" fill="#0a0a0a"/>
+  <rect width="1000" height="220" fill="#0F0D0C"/>
   <rect width="1000" height="220" fill="url(#stats-aura)"/>
 
-  <!-- Gold HUD corner brackets -->
-  <g fill="none" stroke="#ffc900" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">
+  <!-- Brass HUD corner brackets -->
+  <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">
     <path d="M 16 40 L 16 12 L 44 12"/>
     <path d="M 956 12 L 984 12 L 984 40"/>
     <path d="M 16 180 L 16 208 L 44 208"/>
@@ -249,27 +298,27 @@ function renderSvg(stats) {
   </g>
 
   <!-- Center bridge link -->
-  <line x1="500" y1="24" x2="500" y2="196" stroke="#5a0000" stroke-opacity="0.55" stroke-width="1"/>
-  <circle cx="500" cy="110" r="2.2" fill="#ffc900"/>
+  <line x1="500" y1="24" x2="500" y2="196" stroke="#5A1A1A" stroke-opacity="0.55" stroke-width="1"/>
+  <circle cx="500" cy="110" r="2.2" fill="#D4A62A"/>
 
   <!-- Left Panel: STATS -->
   <g>
-    <rect x="32" y="18" width="458" height="184" rx="4" fill="url(#panel-glass)" stroke="#5a0000" stroke-width="1"/>
-    <line x1="46" y1="19" x2="476" y2="19" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
-    <rect x="54" y="31" width="4" height="14" rx="1" fill="#ffc900" filter="url(#gold-glow)"/>
-    <text x="66" y="42" fill="#ffffff" font-family="'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="1.6">STATS</text>
-    <text x="468" y="42" text-anchor="end" fill="#8a8a8a" font-family="'Courier New', monospace" font-size="11.5">@${escapeXml(USERNAME)}</text>
-    <line x1="54" y1="53" x2="468" y2="53" stroke="#5a0000" stroke-width="1"/>
+    <rect x="32" y="18" width="458" height="184" rx="4" fill="url(#panel-glass)" stroke="#5A1A1A" stroke-width="1"/>
+    <line x1="46" y1="19" x2="476" y2="19" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="54" y="31" width="4" height="14" rx="1" fill="#D4A62A" filter="url(#gold-glow)"/>
+    ${statsHeading}
+    ${handlePath}
+    <line x1="54" y1="53" x2="468" y2="53" stroke="#5A1A1A" stroke-width="1"/>
     ${statRowsSvg}
   </g>
 
   <!-- Right Panel: TOP_LANGUAGES -->
   <g>
-    <rect x="510" y="18" width="458" height="184" rx="4" fill="url(#panel-glass)" stroke="#5a0000" stroke-width="1"/>
-    <line x1="524" y1="19" x2="954" y2="19" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
-    <rect x="532" y="31" width="4" height="14" rx="1" fill="#e10600" filter="url(#red-glow)"/>
-    <text x="544" y="42" fill="#ffffff" font-family="'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="1.6">TOP_LANGUAGES</text>
-    <line x1="532" y1="53" x2="946" y2="53" stroke="#5a0000" stroke-width="1"/>
+    <rect x="510" y="18" width="458" height="184" rx="4" fill="url(#panel-glass)" stroke="#5A1A1A" stroke-width="1"/>
+    <line x1="524" y1="19" x2="954" y2="19" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="532" y="31" width="4" height="14" rx="1" fill="#C0392B" filter="url(#red-glow)"/>
+    ${langsHeading}
+    <line x1="532" y1="53" x2="946" y2="53" stroke="#5A1A1A" stroke-width="1"/>
     ${langsSvg}
   </g>
 </svg>
@@ -285,8 +334,8 @@ async function main() {
   const stats = await fetchUserStats(USERNAME, token);
   const svg = renderSvg(stats);
 
-  if (/<script\b|<foreignObject\b/i.test(svg)) {
-    throw new Error("Disallowed <script> or <foreignObject> detected in stats-hud.svg");
+  if (/<text\b|<script\b|<foreignObject\b/i.test(svg)) {
+    throw new Error("Disallowed <text>, <script>, or <foreignObject> detected in stats-hud.svg");
   }
 
   fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });

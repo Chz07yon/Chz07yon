@@ -1,251 +1,182 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-label="CHRIS — ECE · EMBEDDED · CREATIVE STUDIO · THE RED STUDIOS">
   <defs>
-    <!-- Ambient backdrop radial gradient -->
     <radialGradient id="bg-aura" cx="50%" cy="48%" r="55%">
-      <stop offset="0%" stop-color="#5a0000" stop-opacity="0.42"/>
-      <stop offset="55%" stop-color="#220000" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#5A1A1A" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#261110" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
-
-    <!-- Soft red radial glow behind hero name -->
     <radialGradient id="name-aura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#e10600" stop-opacity="0.34"/>
-      <stop offset="55%" stop-color="#5a0000" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#C0392B" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#5A1A1A" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
-
-    <!-- Glass panel subtle top-to-bottom sheen -->
     <linearGradient id="glass-fill" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1e0a0a" stop-opacity="0.72"/>
-      <stop offset="45%" stop-color="#110606" stop-opacity="0.64"/>
-      <stop offset="100%" stop-color="#0d0404" stop-opacity="0.74"/>
+      <stop offset="0%" stop-color="#1E1513" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#14100E" stop-opacity="0.64"/>
+      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0.78"/>
     </linearGradient>
-
-    <!-- Subtle HUD micro-grid -->
     <pattern id="hud-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#5a0000" stroke-width="0.5" stroke-opacity="0.22"/>
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#5A1A1A" stroke-width="0.5" stroke-opacity="0.24"/>
     </pattern>
-
-    <!-- Gold HUD neon glow -->
     <filter id="gold-glow" x="-15%" y="-15%" width="130%" height="130%">
       <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-
-    <!-- Soft red neon halo (outer glow only, keeps white text crisp) -->
     <filter id="red-neon-pulse" x="-20%" y="-40%" width="140%" height="180%">
-      <feFlood flood-color="#e10600" flood-opacity="1" result="red"/>
+      <feFlood flood-color="#C0392B" flood-opacity="1" result="red"/>
       <feComposite in="red" in2="SourceAlpha" operator="in" result="redMask"/>
       <feGaussianBlur in="redMask" stdDeviation="11" result="outerBlur"/>
       <feGaussianBlur in="redMask" stdDeviation="3.5" result="innerBlur"/>
-      <feMerge result="combinedBlur">
-        <feMergeNode in="outerBlur"/>
-        <feMergeNode in="innerBlur"/>
-      </feMerge>
+      <feMerge result="combinedBlur"><feMergeNode in="outerBlur"/><feMergeNode in="innerBlur"/></feMerge>
       <feComposite in="combinedBlur" in2="SourceAlpha" operator="out"/>
     </filter>
+    <path id="hg0" d="M52 0L9 0L9-70L52-70L52-62L18-62L18-39L51-39L51-31L18-31L18-8L52-8L52 0Z"/>
+    <path id="hg1" d="M31 1L31 1Q20 1 13-6Q6-13 6-27L6-27L6-43Q6-56 13-64Q20-71 31-71L31-71Q39-71 45-68Q50-65 53-59Q56-53 56-46L56-46L56-45L47-45L47-46Q47-51 45-55Q44-59 40-61Q37-64 31-64L31-64Q23-64 19-58Q15-52 15-42L15-42L15-28Q15-18 19-12Q23-6 31-6L31-6Q37-6 40-9Q44-11 46-15Q47-19 47-24L47-24L47-25L56-25L56-24Q56-17 53-11Q50-5 45-2Q39 1 31 1Z"/>
+    <path id="hg2" d="M31-28L31-28Q28-28 26-30Q24-32 24-35L24-35Q24-38 26-40Q28-42 31-42L31-42Q34-42 36-40Q38-38 38-35L38-35Q38-32 36-30Q34-28 31-28Z"/>
+    <path id="hg3" d="M12 0L5 0L5-70L21-70L30-4L31-4L41-70L57-70L57 0L49 0L49-66L48-66L38 0L23 0L14-66L12-66L12 0Z"/>
+    <path id="hg4" d="M34 0L6 0L6-8L12-8L12-62L6-62L6-70L34-70Q44-70 49-65Q55-60 55-52L55-52L55-51Q55-45 51-41Q48-37 43-36L43-36L43-35Q48-33 51-29Q55-25 55-20L55-20L55-18Q55-10 49-5Q44 0 34 0L34 0ZM20-62L20-39L34-39Q40-39 43-42Q47-45 47-51L47-51L47-51Q47-56 43-59Q39-62 33-62L33-62L20-62ZM20-31L20-8L33-8Q39-8 43-11Q47-14 47-19L47-19L47-20Q47-25 43-28Q40-31 34-31L34-31L20-31Z"/>
+    <path id="hg5" d="M30 0L7 0L7-8L13-8L13-62L7-62L7-70L30-70Q43-70 49-64Q55-58 55-44L55-44L55-26Q55-13 49-6Q43 0 30 0L30 0ZM22-62L22-8L29-8Q35-8 39-9Q43-11 45-15Q47-19 47-27L47-27L47-43Q47-51 45-55Q43-59 39-61Q35-62 29-62L29-62L22-62Z"/>
+    <path id="hg6" d="M17 0L9 0L9-70L34-70Q41-70 45-67Q50-65 53-60Q55-56 55-51L55-51L55-48Q55-44 53-40Q51-36 46-34L46-34L46-33Q49-33 51-31Q53-29 53-25L53-25L53 0L44 0L44-23Q44-26 43-27Q42-29 39-29L39-29L17-29L17 0ZM17-62L17-37L33-37Q47-37 47-49L47-49L47-50Q47-56 43-59Q40-62 33-62L33-62L17-62Z"/>
+    <path id="hg7" d="M11 0L2 0L23-70L39-70L60 0L51 0L46-17L16-17L11 0ZM30-66L18-25L43-25L31-66L30-66Z"/>
+    <path id="hg8" d="M35 0L26 0L26-62L6-62L6-70L55-70L55-62L35-62L35 0Z"/>
+    <path id="hg9" d="M53 0L8 0L8-8L26-8L26-62L8-62L8-70L53-70L53-62L35-62L35-8L53-8L53 0Z"/>
+    <path id="hg10" d="M39 0L23 0L3-70L12-70L30-4L31-4L50-70L59-70L39 0Z"/>
+    <path id="hg11" d="M32 1L32 1Q23 1 17-2Q11-5 8-11Q5-17 5-24L5-24L5-27L13-27L13-25Q13-16 18-11Q23-6 32-6L32-6Q40-6 44-10Q48-13 48-19L48-19L48-20Q48-25 44-28Q40-31 31-32L31-32Q20-34 14-38Q8-43 8-52L8-52L8-53Q8-58 10-62Q13-67 19-69Q24-71 31-71L31-71Q39-71 44-69Q50-66 53-61Q56-56 56-50L56-50L56-46L47-46L47-50Q47-54 45-57Q43-61 39-62Q35-64 31-64L31-64Q27-64 23-62Q20-61 18-59Q16-56 16-53L16-53L16-52Q16-46 21-43Q25-41 35-39L35-39Q46-38 51-33Q56-28 56-20L56-20L56-19Q56-10 50-4Q44 1 32 1Z"/>
+    <path id="hg12" d="M31 1L31 1Q20 1 13-5Q7-12 7-24L7-24L7-70L15-70L15-24Q15-15 19-11Q23-6 31-6L31-6Q38-6 42-11Q46-15 46-24L46-24L46-70L55-70L55-24Q55-12 48-5Q42 1 31 1Z"/>
+    <path id="hg13" d="M31 1L31 1Q19 1 13-6Q6-13 6-27L6-27L6-43Q6-56 13-64Q19-71 31-71L31-71Q42-71 49-64Q55-56 55-43L55-43L55-27Q55-13 49-6Q42 1 31 1ZM31-6L31-6Q39-6 43-12Q47-18 47-28L47-28L47-42Q47-52 43-58Q39-64 31-64L31-64Q23-64 18-58Q14-52 14-42L14-42L14-28Q14-18 18-12Q23-6 31-6Z"/>
+    <path id="hg14" d="M16 0L7 0L7-70L16-70L16-39L46-39L46-70L54-70L54 0L46 0L46-31L16-31L16 0Z"/>
+    <path id="hg15" d="M21 0L7 0L7-70L34-70Q41-70 46-67Q51-65 54-60Q56-56 56-51L56-51L56-48Q56-44 54-40Q51-37 47-35L47-35L47-33Q50-32 52-30Q54-28 54-24L54-24L54 0L41 0L41-21Q41-23 40-25Q39-26 36-26L36-26L21-26L21 0ZM21-57L21-39L33-39Q38-39 40-41Q43-44 43-48L43-48L43-49Q43-52 40-55Q38-57 33-57L33-57L21-57Z"/>
+    <path id="hg16" d="M54 0L8 0L8-70L52-70L52-57L21-57L21-41L51-41L51-29L21-29L21-13L54-13L54 0Z"/>
+    <path id="hg17" d="M30 0L5 0L5-13L11-13L11-57L5-57L5-70L30-70Q43-70 49-64Q56-58 56-45L56-45L56-25Q56-12 49-6Q43 0 30 0L30 0ZM24-57L24-13L30-13Q37-13 40-16Q42-19 42-26L42-26L42-45Q42-51 40-54Q37-57 30-57L30-57L24-57Z"/>
   </defs>
 
   <style>
-    .trace-long {
-      stroke-dasharray: 334;
-      stroke-dashoffset: 334;
-      animation: drawLong 9s ease-in-out infinite;
-    }
-    .trace-mid {
-      stroke-dasharray: 178;
-      stroke-dashoffset: 178;
-      animation: drawMid 9s ease-in-out infinite;
-    }
-    .trace-short {
-      stroke-dasharray: 104;
-      stroke-dashoffset: 104;
-      animation: drawShort 9s ease-in-out infinite;
-    }
-    .trace-center {
-      stroke-dasharray: 170;
-      stroke-dashoffset: 170;
-      animation: drawCenter 9s ease-in-out infinite;
-    }
-    .trace-nodes {
-      opacity: 0;
-      animation: nodesPulse 9s ease-in-out infinite;
-    }
-    .name-fade {
-      opacity: 0;
-      animation: nameReveal 9s ease-in-out infinite;
-    }
-    .name-glow {
-      opacity: 0;
-      animation: redNeonPulse 9s ease-in-out infinite;
-    }
+    .trace-long { stroke-dasharray: 334; stroke-dashoffset: 334; animation: drawLong 9s ease-in-out infinite; }
+    .trace-mid { stroke-dasharray: 178; stroke-dashoffset: 178; animation: drawMid 9s ease-in-out infinite; }
+    .trace-short { stroke-dasharray: 104; stroke-dashoffset: 104; animation: drawShort 9s ease-in-out infinite; }
+    .trace-center { stroke-dasharray: 170; stroke-dashoffset: 170; animation: drawCenter 9s ease-in-out infinite; }
+    .trace-nodes { opacity: 0.25; animation: nodesPulse 9s ease-in-out infinite; }
+    .name-fade { opacity: 0.2; animation: nameReveal 9s ease-in-out infinite; }
+    .name-glow { opacity: 0.15; animation: redNeonPulse 9s ease-in-out infinite; }
 
     @keyframes drawLong {
-      0%   { stroke-dashoffset: 334; opacity: 0.25; }
-      26%  { stroke-dashoffset: 0;   opacity: 1; }
-      84%  { stroke-dashoffset: 0;   opacity: 1; }
-      93%  { stroke-dashoffset: 0;   opacity: 0.15; }
-      100% { stroke-dashoffset: 334; opacity: 0.15; }
+      0%   { stroke-dashoffset: 334; opacity: 0.35; }
+      20%  { stroke-dashoffset: 0;   opacity: 1; }
+      86%  { stroke-dashoffset: 0;   opacity: 1; }
+      94%  { stroke-dashoffset: 0;   opacity: 0.25; }
+      100% { stroke-dashoffset: 334; opacity: 0.25; }
     }
     @keyframes drawMid {
-      0%, 6% { stroke-dashoffset: 178; opacity: 0.2; }
-      30%    { stroke-dashoffset: 0;   opacity: 1; }
-      84%    { stroke-dashoffset: 0;   opacity: 1; }
-      93%    { stroke-dashoffset: 0;   opacity: 0.15; }
-      100%   { stroke-dashoffset: 178; opacity: 0.15; }
+      0%, 4% { stroke-dashoffset: 178; opacity: 0.25; }
+      22%    { stroke-dashoffset: 0;   opacity: 1; }
+      86%    { stroke-dashoffset: 0;   opacity: 1; }
+      94%    { stroke-dashoffset: 0;   opacity: 0.2; }
+      100%   { stroke-dashoffset: 178; opacity: 0.2; }
     }
     @keyframes drawShort {
-      0%, 4% { stroke-dashoffset: 104; opacity: 0.2; }
-      22%    { stroke-dashoffset: 0;   opacity: 1; }
-      84%    { stroke-dashoffset: 0;   opacity: 1; }
-      93%    { stroke-dashoffset: 0;   opacity: 0.15; }
-      100%   { stroke-dashoffset: 104; opacity: 0.15; }
+      0%, 2% { stroke-dashoffset: 104; opacity: 0.25; }
+      18%    { stroke-dashoffset: 0;   opacity: 1; }
+      86%    { stroke-dashoffset: 0;   opacity: 1; }
+      94%    { stroke-dashoffset: 0;   opacity: 0.2; }
+      100%   { stroke-dashoffset: 104; opacity: 0.2; }
     }
     @keyframes drawCenter {
-      0%, 12% { stroke-dashoffset: 170; opacity: 0.2; }
-      34%     { stroke-dashoffset: 0;   opacity: 1; }
-      84%     { stroke-dashoffset: 0;   opacity: 1; }
-      93%     { stroke-dashoffset: 0;   opacity: 0.15; }
-      100%    { stroke-dashoffset: 170; opacity: 0.15; }
+      0%, 6% { stroke-dashoffset: 170; opacity: 0.25; }
+      24%    { stroke-dashoffset: 0;   opacity: 1; }
+      86%    { stroke-dashoffset: 0;   opacity: 1; }
+      94%    { stroke-dashoffset: 0;   opacity: 0.2; }
+      100%   { stroke-dashoffset: 170; opacity: 0.2; }
     }
     @keyframes nodesPulse {
-      0%, 24%   { opacity: 0; }
-      34%, 84%  { opacity: 1; }
-      93%, 100% { opacity: 0; }
+      0%, 16%   { opacity: 0.25; }
+      26%, 86%  { opacity: 1; }
+      94%, 100% { opacity: 0.2; }
     }
     @keyframes nameReveal {
-      0%, 28%   { opacity: 0; }
-      44%, 84%  { opacity: 1; }
-      93%, 100% { opacity: 0; }
+      0%        { opacity: 0.2; }
+      20%, 86%  { opacity: 1; }
+      94%, 100% { opacity: 0.2; }
     }
     @keyframes redNeonPulse {
-      0%, 30%   { opacity: 0; }
-      44%       { opacity: 0.6; }
-      55%       { opacity: 1; }
-      65%       { opacity: 0.42; }
-      75%       { opacity: 0.95; }
-      84%       { opacity: 0.55; }
-      93%, 100% { opacity: 0; }
+      0%        { opacity: 0.15; }
+      22%       { opacity: 0.65; }
+      42%       { opacity: 1; }
+      58%       { opacity: 0.45; }
+      74%       { opacity: 0.95; }
+      86%       { opacity: 0.6; }
+      94%, 100% { opacity: 0.15; }
     }
-
     @media (prefers-reduced-motion: reduce) {
-      .trace-long,
-      .trace-mid,
-      .trace-short,
-      .trace-center,
-      .trace-nodes,
-      .name-fade,
-      .name-glow {
+      .trace-long, .trace-mid, .trace-short, .trace-center, .trace-nodes, .name-fade, .name-glow {
         animation: none !important;
         stroke-dashoffset: 0 !important;
       }
-      .trace-long,
-      .trace-mid,
-      .trace-short,
-      .trace-center,
-      .trace-nodes,
-      .name-fade {
-        opacity: 1 !important;
-      }
-      .name-glow {
-        opacity: 0.8 !important;
-      }
+      .trace-long, .trace-mid, .trace-short, .trace-center, .trace-nodes, .name-fade { opacity: 1 !important; }
+      .name-glow { opacity: 0.8 !important; }
     }
   </style>
 
-  <!-- Self-contained solid background for both GitHub light & dark mode -->
-  <rect width="1000" height="240" fill="#0a0a0a"/>
+  <rect width="1000" height="240" fill="#0F0D0C"/>
   <rect width="1000" height="240" fill="url(#bg-aura)"/>
 
-  <!-- Glass-like semi-transparent inner HUD panel -->
-  <rect x="36" y="24" width="928" height="192" rx="3" fill="url(#glass-fill)" stroke="#5a0000" stroke-width="1"/>
+  <rect x="36" y="24" width="928" height="192" rx="3" fill="url(#glass-fill)" stroke="#5A1A1A" stroke-width="1"/>
   <rect x="36" y="24" width="928" height="192" rx="3" fill="url(#hud-grid)" opacity="0.65"/>
-
-  <!-- Subtle inner border & specular highlight -->
   <rect x="44" y="32" width="912" height="176" rx="2" fill="none" stroke="#8a8a8a" stroke-opacity="0.14" stroke-width="1"/>
-  <line x1="56" y1="25" x2="944" y2="25" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
+  <line x1="56" y1="25" x2="944" y2="25" stroke="#EFE3CC" stroke-opacity="0.09" stroke-width="1"/>
 
-  <!-- Side reticle ticks -->
   <g stroke="#8a8a8a" stroke-opacity="0.35" stroke-width="1">
-    <line x1="48" y1="120" x2="64" y2="120"/>
-    <line x1="936" y1="120" x2="952" y2="120"/>
-    <line x1="500" y1="24" x2="500" y2="31"/>
-    <line x1="500" y1="209" x2="500" y2="216"/>
+    <line x1="48" y1="120" x2="64" y2="120"/><line x1="936" y1="120" x2="952" y2="120"/>
+    <line x1="500" y1="24" x2="500" y2="31"/><line x1="500" y1="209" x2="500" y2="216"/>
   </g>
 
-  <!-- Gold HUD corner brackets -->
-  <g fill="none" stroke="#ffc900" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">
-    <path d="M 16 44 L 16 12 L 48 12"/>
-    <path d="M 952 12 L 984 12 L 984 44"/>
-    <path d="M 16 196 L 16 228 L 48 228"/>
-    <path d="M 952 228 L 984 228 L 984 196"/>
+  <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">
+    <path d="M 16 44 L 16 12 L 48 12"/><path d="M 952 12 L 984 12 L 984 44"/>
+    <path d="M 16 196 L 16 228 L 48 228"/><path d="M 952 228 L 984 228 L 984 196"/>
   </g>
-  <g fill="none" stroke="#ffc900" stroke-width="1" stroke-opacity="0.55">
-    <path d="M 24 36 L 24 20 L 40 20"/>
-    <path d="M 960 20 L 976 20 L 976 36"/>
-    <path d="M 24 204 L 24 220 L 40 220"/>
-    <path d="M 960 220 L 976 220 L 976 204"/>
+  <g fill="none" stroke="#D4A62A" stroke-width="1" stroke-opacity="0.55">
+    <path d="M 24 36 L 24 20 L 40 20"/><path d="M 960 20 L 976 20 L 976 36"/>
+    <path d="M 24 204 L 24 220 L 40 220"/><path d="M 960 220 L 976 220 L 976 204"/>
   </g>
 
-  <!-- Animated gold circuit traces around the frame -->
-  <g fill="none" stroke="#ffc900" stroke-linecap="round" stroke-linejoin="round" filter="url(#gold-glow)">
-    <!-- Perimeter main traces (length 332.63 -> 334) -->
+  <g fill="none" stroke="#D4A62A" stroke-linecap="round" stroke-linejoin="round" filter="url(#gold-glow)">
     <path class="trace-long" stroke-width="1.3" d="M 54 16 L 220 16 L 236 32 L 380 32"/>
     <path class="trace-long" stroke-width="1.3" d="M 946 16 L 780 16 L 764 32 L 620 32"/>
     <path class="trace-long" stroke-width="1.3" d="M 54 224 L 220 224 L 236 208 L 380 208"/>
     <path class="trace-long" stroke-width="1.3" d="M 946 224 L 780 224 L 764 208 L 620 208"/>
-
-    <!-- Inner branch traces (length 176.97 -> 178) -->
     <path class="trace-mid" stroke-width="1" stroke-opacity="0.75" d="M 88 24 L 160 24 L 172 36 L 260 36"/>
     <path class="trace-mid" stroke-width="1" stroke-opacity="0.75" d="M 912 24 L 840 24 L 828 36 L 740 36"/>
     <path class="trace-mid" stroke-width="1" stroke-opacity="0.75" d="M 88 216 L 160 216 L 172 204 L 260 204"/>
     <path class="trace-mid" stroke-width="1" stroke-opacity="0.75" d="M 912 216 L 840 216 L 828 204 L 740 204"/>
-
-    <!-- Side vertical traces (length 102.63 -> 104) -->
     <path class="trace-short" stroke-width="1.2" d="M 20 50 L 20 96 L 36 112 L 36 146"/>
     <path class="trace-short" stroke-width="1.2" d="M 980 50 L 980 96 L 964 112 L 964 146"/>
-
-    <!-- Top & bottom center bridge traces (length 168.28 -> 170) -->
     <path class="trace-center" stroke-width="1.1" d="M 420 20 L 456 20 L 466 30 L 534 30 L 544 20 L 580 20"/>
     <path class="trace-center" stroke-width="1.1" d="M 420 220 L 456 220 L 466 210 L 534 210 L 544 220 L 580 220"/>
   </g>
 
-  <!-- Circuit terminal solder pads -->
-  <g class="trace-nodes" fill="#ffc900" filter="url(#gold-glow)">
-    <circle cx="380" cy="32" r="2.3"/>
-    <circle cx="620" cy="32" r="2.3"/>
-    <circle cx="380" cy="208" r="2.3"/>
-    <circle cx="620" cy="208" r="2.3"/>
-    <circle cx="260" cy="36" r="1.8"/>
-    <circle cx="740" cy="36" r="1.8"/>
-    <circle cx="260" cy="204" r="1.8"/>
-    <circle cx="740" cy="204" r="1.8"/>
-    <circle cx="36" cy="146" r="2"/>
-    <circle cx="964" cy="146" r="2"/>
-    <circle cx="420" cy="20" r="1.8"/>
-    <circle cx="580" cy="20" r="1.8"/>
-    <circle cx="420" cy="220" r="1.8"/>
-    <circle cx="580" cy="220" r="1.8"/>
+  <g class="trace-nodes" fill="#D4A62A" filter="url(#gold-glow)">
+    <circle cx="380" cy="32" r="2.3"/><circle cx="620" cy="32" r="2.3"/>
+    <circle cx="380" cy="208" r="2.3"/><circle cx="620" cy="208" r="2.3"/>
+    <circle cx="260" cy="36" r="1.8"/><circle cx="740" cy="36" r="1.8"/>
+    <circle cx="260" cy="204" r="1.8"/><circle cx="740" cy="204" r="1.8"/>
+    <circle cx="36" cy="146" r="2"/><circle cx="964" cy="146" r="2"/>
+    <circle cx="420" cy="20" r="1.8"/><circle cx="580" cy="20" r="1.8"/>
+    <circle cx="420" cy="220" r="1.8"/><circle cx="580" cy="220" r="1.8"/>
   </g>
 
-  <!-- Soft ambient aura behind name -->
   <ellipse class="name-fade" cx="500" cy="100" rx="220" ry="42" fill="url(#name-aura)"/>
 
-  <!-- TODO: I may add my surname later — edit the single <text id="hero-name"> element below -->
-  <text id="hero-name" class="name-fade" x="500" y="116" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI', Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="14">CHRIS</text>
-  <!-- Pulsing red neon halo synced to #hero-name -->
+  <!-- TODO: I may add my surname later (re-run npm run outline after editing scripts/outline-assets.js) -->
+  <path id="hero-name" class="name-fade" fill="#EFE3CC" d="M396.22 116.77L396.22 116.77Q387.26 116.77 382.94 110.72Q378.62 104.67 378.62 93.66L378.62 93.66Q378.62 82.66 382.94 76.61Q387.26 70.56 396.22 70.56L396.22 70.56Q399.68 70.56 402.34 71.49Q404.99 72.42 406.91 74.08Q408.83 75.74 410.08 78.11Q411.33 80.48 412.03 83.42L412.03 83.42L403.07 85.60Q402.69 84 402.18 82.66Q401.66 81.31 400.86 80.35Q400.06 79.39 398.88 78.85Q397.70 78.30 396.03 78.30L396.03 78.30Q392.13 78.30 390.50 81.34Q388.86 84.38 388.86 89.76L388.86 89.76L388.86 97.57Q388.86 102.94 390.50 105.98Q392.13 109.02 396.03 109.02L396.03 109.02Q399.36 109.02 400.86 106.98Q402.37 104.93 403.07 101.73L403.07 101.73L412.03 103.90Q411.33 106.85 410.08 109.22Q408.83 111.58 406.91 113.28Q404.99 114.98 402.34 115.87Q399.68 116.77 396.22 116.77ZM453.23 116L453.23 97.31L441.97 97.31L441.97 116L432.30 116L432.30 71.33L441.97 71.33L441.97 89.44L453.23 89.44L453.23 71.33L462.90 71.33L462.90 116L453.23 116ZM495.14 99.42L495.14 116L485.66 116L485.66 71.33L502.94 71.33Q506.21 71.33 508.77 72.32Q511.33 73.31 513.09 75.17Q514.85 77.02 515.74 79.65Q516.64 82.27 516.64 85.54L516.64 85.54Q516.64 90.27 514.59 93.66Q512.54 97.06 508.77 98.14L508.77 98.14L517.54 116L507.04 116L499.55 99.42L495.14 99.42ZM495.14 92L500.64 92Q504.03 92 505.34 90.72Q506.66 89.44 506.66 86.50L506.66 86.50L506.66 84.58Q506.66 81.63 505.34 80.35Q504.03 79.07 500.64 79.07L500.64 79.07L495.14 79.07L495.14 92ZM566.80 116L538.00 116L538.00 108.90L547.60 108.90L547.60 78.43L538.00 78.43L538.00 71.33L566.80 71.33L566.80 78.43L557.20 78.43L557.20 108.90L566.80 108.90L566.80 116ZM604.10 116.77L604.10 116.77Q598.46 116.77 594.30 114.91Q590.14 113.06 587.58 109.86L587.58 109.86L593.15 103.71Q595.58 106.40 598.50 107.68Q601.41 108.96 604.42 108.96L604.42 108.96Q607.87 108.96 609.66 107.42Q611.46 105.89 611.46 103.01L611.46 103.01Q611.46 100.64 610.08 99.42Q608.70 98.21 605.44 97.70L605.44 97.70L600.77 96.93Q594.75 95.90 592.06 92.48Q589.38 89.06 589.38 84.13L589.38 84.13Q589.38 77.66 593.60 74.11Q597.82 70.56 605.44 70.56L605.44 70.56Q610.62 70.56 614.46 72.16Q618.30 73.76 620.67 76.51L620.67 76.51L615.23 82.59Q613.44 80.61 611.01 79.49Q608.58 78.37 605.50 78.37L605.50 78.37Q599.04 78.37 599.04 83.68L599.04 83.68Q599.04 85.98 600.48 87.14Q601.92 88.29 605.18 88.86L605.18 88.86L609.86 89.70Q615.30 90.66 618.24 93.79Q621.18 96.93 621.18 102.24L621.18 102.24Q621.18 105.38 620.10 108.03Q619.01 110.69 616.83 112.64Q614.66 114.59 611.49 115.68Q608.32 116.77 604.10 116.77Z"/>
   <use href="#hero-name" xlink:href="#hero-name" class="name-glow" filter="url(#red-neon-pulse)"/>
 
-  <!-- Thin bordered subtitle strip -->
   <g class="name-fade">
-    <rect x="170" y="146" width="660" height="32" rx="2" fill="#160606" fill-opacity="0.82" stroke="#5a0000" stroke-width="1"/>
-    <line x1="170" y1="146" x2="170" y2="178" stroke="#e10600" stroke-width="2"/>
-    <line x1="830" y1="146" x2="830" y2="178" stroke="#e10600" stroke-width="2"/>
-    <rect x="174" y="150" width="3" height="3" fill="#ffc900"/>
-    <rect x="823" y="171" width="3" height="3" fill="#ffc900"/>
-    <text x="500" y="166" text-anchor="middle" fill="#ffffff" font-family="'Courier New', monospace" font-size="12.5" font-weight="600" letter-spacing="2.2">ECE &#x00B7; EMBEDDED &#x00B7; CREATIVE STUDIO &#x00B7; THE RED STUDIOS</text>
+    <rect x="170" y="146" width="660" height="32" rx="2" fill="#161110" fill-opacity="0.86" stroke="#5A1A1A" stroke-width="1"/>
+    <line x1="170" y1="146" x2="170" y2="178" stroke="#C0392B" stroke-width="2"/>
+    <line x1="830" y1="146" x2="830" y2="178" stroke="#2A7F9E" stroke-width="2"/>
+    <rect x="174" y="150" width="3" height="3" fill="#D4A62A"/>
+    <rect x="823" y="171" width="3" height="3" fill="#D4A62A"/>
+    <g fill="#EFE3CC" transform="translate(281.7,166) scale(0.115)"><use xlink:href="#hg0"/><use xlink:href="#hg1" x="77"/><use xlink:href="#hg0" x="154"/><use xlink:href="#hg2" x="307"/><use xlink:href="#hg0" x="461"/><use xlink:href="#hg3" x="538"/><use xlink:href="#hg4" x="615"/><use xlink:href="#hg0" x="692"/><use xlink:href="#hg5" x="769"/><use xlink:href="#hg5" x="845"/><use xlink:href="#hg0" x="922"/><use xlink:href="#hg5" x="999"/><use xlink:href="#hg2" x="1153"/><use xlink:href="#hg1" x="1306"/><use xlink:href="#hg6" x="1383"/><use xlink:href="#hg0" x="1460"/><use xlink:href="#hg7" x="1537"/><use xlink:href="#hg8" x="1614"/><use xlink:href="#hg9" x="1691"/><use xlink:href="#hg10" x="1768"/><use xlink:href="#hg0" x="1844"/><use xlink:href="#hg11" x="1998"/><use xlink:href="#hg8" x="2075"/><use xlink:href="#hg12" x="2152"/><use xlink:href="#hg5" x="2229"/><use xlink:href="#hg9" x="2306"/><use xlink:href="#hg13" x="2382"/><use xlink:href="#hg2" x="2536"/><use xlink:href="#hg8" x="2690"/><use xlink:href="#hg14" x="2767"/><use xlink:href="#hg0" x="2844"/></g>
+  <g fill="#C0392B" transform="translate(624.6,166) scale(0.115)"><use xlink:href="#hg15"/><use xlink:href="#hg16" x="77"/><use xlink:href="#hg17" x="154"/></g>
+  <g fill="#EFE3CC" transform="translate(649.3,166) scale(0.115)"><use xlink:href="#hg11" x="77"/><use xlink:href="#hg8" x="154"/><use xlink:href="#hg12" x="231"/><use xlink:href="#hg5" x="307"/><use xlink:href="#hg9" x="384"/><use xlink:href="#hg13" x="461"/><use xlink:href="#hg11" x="538"/></g>
   </g>
 </svg>

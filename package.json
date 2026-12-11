@@ -1,0 +1,12 @@
+{
+  "name": "chz07yon-profile-readme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SVG outliner and HUD generators for Chz07yon GitHub profile README",
+  "scripts": {
+    "outline": "node scripts/outline-assets.js"
+  },
+  "dependencies": {
+    "opentype.js": "^1.3.4"
+  }
+}

@@ -25,12 +25,16 @@ jobs:
         with:
           github_user_name: chz07yon
           outputs: |
-            dist/github-snake.svg?color_snake=#ffc900&color_dots=#161616,#5a0000,#8a0000,#c40000,#ff2a2a
+            dist/github-snake.svg?color_snake=#D4A62A&color_dots=#161311,#5A1A1A,#7D2620,#9E3026,#C0392B
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Preserve existing output branch files
         run: |

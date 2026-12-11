@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="66" viewBox="0 0 1000 66" role="img" aria-label="HACKATHON_LOG — EVENTS">
+  <defs>
+    <path id="bn0" d="M39 0L39-29L21-29L21 0L6 0L6-70L21-70L21-42L39-42L39-70L54-70L54 0L39 0Z"/>
+    <path id="bn1" d="M60 0L44 0L39-17L20-17L16 0L1 0L19-70L41-70L60 0ZM37-29L30-55L29-55L22-29L37-29Z"/>
+    <path id="bn2" d="M32 1L32 1Q18 1 11-8Q4-18 4-35L4-35Q4-52 11-62Q18-71 32-71L32-71Q37-71 41-70Q45-68 48-66Q51-63 53-59Q55-56 56-51L56-51L42-48Q42-50 41-52Q40-54 39-56Q38-57 36-58Q34-59 31-59L31-59Q25-59 23-54Q20-49 20-41L20-41L20-29Q20-20 23-16Q25-11 31-11L31-11Q37-11 39-14Q41-17 42-22L42-22L56-19Q55-14 53-11Q51-7 48-4Q45-2 41-0Q37 1 32 1Z"/>
+    <path id="bn3" d="M43 0L28-29L22-20L22 0L7 0L7-70L22-70L22-41L23-41L30-52L43-70L59-70L38-40L60 0L43 0Z"/>
+    <path id="bn4" d="M58-58L38-58L38 0L23 0L23-58L2-58L2-70L58-70L58-58Z"/>
+    <path id="bn5" d="M30 1L30 1Q16 1 9-8Q3-18 3-35L3-35Q3-52 9-62Q16-71 30-71L30-71Q44-71 51-62Q57-52 57-35L57-35Q57-18 51-8Q44 1 30 1ZM30-11L30-11Q36-11 39-16Q41-20 41-29L41-29L41-41Q41-49 39-54Q36-59 30-59L30-59Q24-59 21-54Q19-49 19-41L19-41L19-29Q19-20 21-16Q24-11 30-11Z"/>
+    <path id="bn6" d="M36 0L20-46L19-46L19 0L6 0L6-70L24-70L40-23L41-23L41-70L54-70L54 0L36 0Z"/>
+    <path id="bn7" d="M54 19L6 19L6 7L54 7L54 19Z"/>
+    <path id="bn8" d="M54 0L9 0L9-70L24-70L24-12L54-12L54 0Z"/>
+    <path id="bn9" d="M41 0L41-10L40-10Q39-8 38-6Q37-4 35-2Q33-1 30 0Q28 1 25 1L25 1Q20 1 16-1Q12-4 9-8Q6-13 5-19Q4-26 4-34L4-34Q4-52 10-62Q17-71 30-71L30-71Q36-71 40-70Q44-68 47-65Q50-63 52-59Q53-55 55-51L55-51L41-48Q40-50 39-52Q38-54 37-55Q36-57 34-58Q32-59 30-59L30-59Q24-59 22-54Q19-50 19-41L19-41L19-30Q19-21 22-16Q25-11 31-11L31-11Q36-11 39-14Q41-17 41-22L41-22L41-27L29-27L29-37L55-37L55 0L41 0Z"/>
+    <path id="bn10" d="M54 0L8 0L8-70L52-70L52-57L21-57L21-41L51-41L51-29L21-29L21-13L54-13L54 0Z"/>
+    <path id="bn11" d="M43 0L18 0L2-70L16-70L30-7L32-7L45-70L59-70L43 0Z"/>
+    <path id="bn12" d="M19 0L6 0L6-70L32-70L40-7L42-7L42-70L55-70L55 0L29 0L21-63L19-63L19 0Z"/>
+    <path id="bn13" d="M37 0L24 0L24-57L5-57L5-70L56-70L56-57L37-57L37 0Z"/>
+    <path id="bn14" d="M32 1L32 1Q22 1 16-2Q10-5 7-11Q4-17 4-24L4-24L4-27L17-27L17-25Q17-19 21-15Q24-11 32-11L32-11Q38-11 41-14Q44-16 44-20L44-20Q44-22 43-24Q41-26 39-27Q36-29 30-30L30-30Q23-31 18-33Q12-36 9-40Q6-44 6-51L6-51L6-51Q6-57 9-62Q12-66 17-69Q23-71 30-71L30-71Q39-71 44-68Q50-65 53-60Q56-56 56-50L56-50L56-46L43-46L43-49Q43-53 39-56Q36-59 30-59L30-59Q25-59 22-57Q19-55 19-51L19-51Q19-48 23-46Q26-43 34-42L34-42Q45-40 51-35Q57-30 57-21L57-21L57-20Q57-10 50-4Q43 1 32 1Z"/>
+  </defs>
+  <rect width="1000" height="66" fill="#0F0D0C"/>
+  <line x1="32" y1="6" x2="968" y2="6" stroke="#5A1A1A" stroke-width="1"/>
+  <line x1="32" y1="60" x2="968" y2="60" stroke="#5A1A1A" stroke-width="1"/>
+  <rect x="32" y="19" width="4" height="28" rx="1" fill="#D4A62A"/>
+  <g fill="#EFE3CC" transform="translate(52,42) scale(0.25)"><use xlink:href="#bn0"/><use xlink:href="#bn1" x="71"/><use xlink:href="#bn2" x="142"/><use xlink:href="#bn3" x="214"/><use xlink:href="#bn1" x="285"/><use xlink:href="#bn4" x="356"/><use xlink:href="#bn0" x="427"/><use xlink:href="#bn5" x="498"/><use xlink:href="#bn6" x="570"/><use xlink:href="#bn7" x="641"/><use xlink:href="#bn8" x="712"/><use xlink:href="#bn5" x="783"/><use xlink:href="#bn9" x="854"/></g>
+  <rect x="876" y="19" width="88" height="26" rx="2" fill="#171211" stroke="#5A1A1A" stroke-width="1"/>
+  <g fill="#D4A62A" transform="translate(899.4,37) scale(0.12)"><use xlink:href="#bn10"/><use xlink:href="#bn11" x="72"/><use xlink:href="#bn10" x="144"/><use xlink:href="#bn12" x="216"/><use xlink:href="#bn13" x="288"/><use xlink:href="#bn14" x="360"/></g>
+  <circle cx="964" cy="6" r="1.8" fill="#D4A62A"/>
+  <circle cx="32" cy="60" r="1.8" fill="#D4A62A"/>
+</svg>

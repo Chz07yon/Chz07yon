@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="66" viewBox="0 0 1000 66" role="img" aria-label="TELEGRAM — CONTACT">
+  <defs>
+    <path id="bn0" d="M58-58L38-58L38 0L23 0L23-58L2-58L2-70L58-70L58-58Z"/>
+    <path id="bn1" d="M53 0L8 0L8-70L53-70L53-58L23-58L23-42L52-42L52-29L23-29L23-12L53-12L53 0Z"/>
+    <path id="bn2" d="M54 0L9 0L9-70L24-70L24-12L54-12L54 0Z"/>
+    <path id="bn3" d="M41 0L41-10L40-10Q39-8 38-6Q37-4 35-2Q33-1 30 0Q28 1 25 1L25 1Q20 1 16-1Q12-4 9-8Q6-13 5-19Q4-26 4-34L4-34Q4-52 10-62Q17-71 30-71L30-71Q36-71 40-70Q44-68 47-65Q50-63 52-59Q53-55 55-51L55-51L41-48Q40-50 39-52Q38-54 37-55Q36-57 34-58Q32-59 30-59L30-59Q24-59 22-54Q19-50 19-41L19-41L19-30Q19-21 22-16Q25-11 31-11L31-11Q36-11 39-14Q41-17 41-22L41-22L41-27L29-27L29-37L55-37L55 0L41 0Z"/>
+    <path id="bn4" d="M22-26L22 0L8 0L8-70L35-70Q40-70 44-68Q48-67 50-64Q53-61 55-57Q56-53 56-48L56-48Q56-40 53-35Q50-30 44-28L44-28L57 0L41 0L29-26L22-26ZM22-38L31-38Q36-38 38-40Q40-42 40-46L40-46L40-49Q40-54 38-56Q36-58 31-58L31-58L22-58L22-38Z"/>
+    <path id="bn5" d="M60 0L44 0L39-17L20-17L16 0L1 0L19-70L41-70L60 0ZM37-29L30-55L29-55L22-29L37-29Z"/>
+    <path id="bn6" d="M43 0L43-31L44-51L43-51L30-15L17-51L16-51L17-31L17 0L4 0L4-70L22-70L30-46L31-46L40-70L56-70L56 0L43 0Z"/>
+    <path id="bn7" d="M31 1L31 1Q19 1 12-6Q5-13 5-27L5-27L5-43Q5-56 12-64Q19-71 31-71L31-71Q43-71 50-64Q56-57 56-45L56-45L56-44L43-44L43-45Q43-49 42-52Q41-55 38-57Q36-59 31-59L31-59Q26-59 24-57Q21-55 19-52Q18-48 18-44L18-44L18-26Q18-19 21-15Q24-11 31-11L31-11Q36-11 39-13Q41-15 42-18Q43-21 43-25L43-25L43-26L56-26L56-25Q56-12 50-5Q43 1 31 1Z"/>
+    <path id="bn8" d="M31 1L31 1Q19 1 12-6Q5-13 5-27L5-27L5-43Q5-56 12-64Q19-71 31-71L31-71Q43-71 50-64Q56-56 56-43L56-43L56-27Q56-13 50-6Q43 1 31 1ZM31-11L31-11Q38-11 41-15Q43-19 43-26L43-26L43-44Q43-48 42-52Q41-55 38-57Q35-59 31-59L31-59Q26-59 23-57Q21-55 19-52Q18-48 18-44L18-44L18-26Q18-19 21-15Q23-11 31-11Z"/>
+    <path id="bn9" d="M19 0L6 0L6-70L32-70L40-7L42-7L42-70L55-70L55 0L29 0L21-63L19-63L19 0Z"/>
+    <path id="bn10" d="M37 0L24 0L24-57L5-57L5-70L56-70L56-57L37-57L37 0Z"/>
+    <path id="bn11" d="M15 0L2 0L18-70L43-70L60 0L46 0L43-15L19-15L15 0ZM30-63L22-28L40-28L32-63L30-63Z"/>
+  </defs>
+  <rect width="1000" height="66" fill="#0F0D0C"/>
+  <line x1="32" y1="6" x2="968" y2="6" stroke="#5A1A1A" stroke-width="1"/>
+  <line x1="32" y1="60" x2="968" y2="60" stroke="#5A1A1A" stroke-width="1"/>
+  <rect x="32" y="19" width="4" height="28" rx="1" fill="#D4A62A"/>
+  <g fill="#EFE3CC" transform="translate(52,42) scale(0.25)"><use xlink:href="#bn0"/><use xlink:href="#bn1" x="71"/><use xlink:href="#bn2" x="142"/><use xlink:href="#bn1" x="214"/><use xlink:href="#bn3" x="285"/><use xlink:href="#bn4" x="356"/><use xlink:href="#bn5" x="427"/><use xlink:href="#bn6" x="498"/></g>
+  <rect x="870" y="19" width="94" height="26" rx="2" fill="#171211" stroke="#5A1A1A" stroke-width="1"/>
+  <g fill="#D4A62A" transform="translate(890.8,37) scale(0.12)"><use xlink:href="#bn7"/><use xlink:href="#bn8" x="72"/><use xlink:href="#bn9" x="144"/><use xlink:href="#bn10" x="216"/><use xlink:href="#bn11" x="288"/><use xlink:href="#bn7" x="360"/><use xlink:href="#bn10" x="432"/></g>
+  <circle cx="964" cy="6" r="1.8" fill="#D4A62A"/>
+  <circle cx="32" cy="60" r="1.8" fill="#D4A62A"/>
+</svg>
