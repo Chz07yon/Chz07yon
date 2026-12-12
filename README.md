@@ -46,7 +46,7 @@
 
 <img src="assets/heading-contrib.svg" width="100%" alt="CONTRIBUTION_GRAPH" />
 
-<img src="https://raw.githubusercontent.com/chz07yon/chz07yon/output/github-snake-hud.svg" width="100%" alt="Contribution snake">
+<img src="https://raw.githubusercontent.com/Chz07yon/Chz07yon/output/github-snake-hud.svg" width="100%" alt="Contribution snake">
 
 <!-- ==================== TECH STACK ==================== -->
 
@@ -70,11 +70,7 @@
 
 <img src="assets/heading-stats.svg" width="100%" alt="GITHUB_STATS" />
 
-<img src="https://raw.githubusercontent.com/chz07yon/chz07yon/output/stats-hud.svg" width="100%" alt="GitHub stats">
-
-<p>
-  <img src="https://streak-stats.demolab.com?user=chz07yon&background=0F0D0C&ring=C0392B&fire=D4A62A&currStreakNum=EFE3CC&sideNums=EFE3CC&currStreakLabel=D4A62A&sideLabels=EFE3CC&dates=aaaaaa&stroke=5A1A1A&border=5A1A1A" alt="GitHub Streak Stats" />
-</p>
+<img src="https://raw.githubusercontent.com/Chz07yon/Chz07yon/output/stats-hud.svg" width="100%" alt="GitHub stats">
 
 <!-- ==================== HACKATHON LOG ==================== -->
 
