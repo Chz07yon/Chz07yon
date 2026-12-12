@@ -69,6 +69,8 @@
 
 <img src="https://raw.githubusercontent.com/Chz07yon/Chz07yon/output/stats-hud.svg" width="100%" alt="GitHub stats">
 
+<img src="https://raw.githubusercontent.com/Chz07yon/Chz07yon/output/streak-hud.svg" width="100%" alt="GitHub streak">
+
 <!-- ==================== HACKATHON LOG ==================== -->
 
 <img src="assets/theme/heading-hackathons.svg" width="100%" alt="HACKATHON_LOG" />

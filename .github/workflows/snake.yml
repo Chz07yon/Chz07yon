@@ -89,6 +89,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           THEME: ${{ steps.theme.outputs.theme }}
 
+      - name: Generate GitHub streak HUD strip
+        run: node scripts/generate-streak.js out/streak-hud.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          THEME: ${{ steps.theme.outputs.theme }}
+
       - name: Publish HUD assets to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
