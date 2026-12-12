@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/header.svg" width="100%" alt="CHRIS — ECE · EMBEDDED · CREATIVE STUDIO · THE RED STUDIOS" />
+<img src="assets/theme/header.svg" width="100%" alt="CHRIS — ECE · EMBEDDED · CREATIVE STUDIO · THE RED STUDIOS" />
 
-<img src="assets/tagline.svg" width="100%" alt="WELCOME TO THE WORKSPACE" />
+<img src="assets/theme/tagline.svg" width="100%" alt="WELCOME TO THE WORKSPACE" />
 
 <p>
   <a href="https://www.instagram.com/z__chris_/" target="_blank" rel="noopener noreferrer">
@@ -22,37 +22,37 @@
   </a>
 </p>
 
-<img src="assets/divider.svg" width="100%" alt="" />
+<img src="assets/theme/divider.svg" width="100%" alt="" />
 
 <!-- ==================== ABOUT ==================== -->
 
-<img src="assets/heading-about.svg" width="100%" alt="ABOUT_ME" />
+<img src="assets/theme/heading-about.svg" width="100%" alt="ABOUT_ME" />
 
-<img src="assets/about.svg" width="100%" alt="chris@redstudios:~/about — About Chris" />
+<img src="assets/theme/about.svg" width="100%" alt="chris@redstudios:~/about — About Chris" />
 
 <!-- ==================== LANES ==================== -->
 
-<img src="assets/lanes.svg" width="100%" alt="ENGINEER and STUDIO lanes" />
+<img src="assets/theme/lanes.svg" width="100%" alt="ENGINEER and STUDIO lanes" />
 
-<img src="assets/divider.svg" width="100%" alt="" />
+<img src="assets/theme/divider.svg" width="100%" alt="" />
 
 <!-- ==================== PROJECTS ==================== -->
 
-<img src="assets/heading-projects.svg" width="100%" alt="PROJECTS" />
+<img src="assets/theme/heading-projects.svg" width="100%" alt="PROJECTS" />
 
-<img src="assets/projects.svg" width="100%" alt="Projects — 01 Smart Disaster Monitoring System, 02 VVCE Connect, 03 THE RED STUDIOS website (RDX 3.0)" />
+<img src="assets/theme/projects.svg" width="100%" alt="Projects — 01 Smart Disaster Monitoring System, 02 VVCE Connect, 03 THE RED STUDIOS website (RDX 3.0)" />
 
-<img src="assets/divider.svg" width="100%" alt="" />
+<img src="assets/theme/divider.svg" width="100%" alt="" />
 
 <!-- ==================== CONTRIBUTION GRAPH ==================== -->
 
-<img src="assets/heading-contrib.svg" width="100%" alt="CONTRIBUTION_GRAPH" />
+<img src="assets/theme/heading-contrib.svg" width="100%" alt="CONTRIBUTION_GRAPH" />
 
 <img src="https://raw.githubusercontent.com/Chz07yon/Chz07yon/output/github-snake-hud.svg" width="100%" alt="Contribution snake">
 
 <!-- ==================== TECH STACK ==================== -->
 
-<img src="assets/heading-stack.svg" width="100%" alt="TECH_STACK" />
+<img src="assets/theme/heading-stack.svg" width="100%" alt="TECH_STACK" />
 
 <p>
   <img src="https://img.shields.io/badge/Arduino-0F0D0C?style=for-the-badge&logo=arduino&logoColor=D4A62A" alt="Arduino" />
@@ -69,21 +69,21 @@
 
 <!-- ==================== GITHUB STATS ==================== -->
 
-<img src="assets/heading-stats.svg" width="100%" alt="GITHUB_STATS" />
+<img src="assets/theme/heading-stats.svg" width="100%" alt="GITHUB_STATS" />
 
 <img src="https://raw.githubusercontent.com/Chz07yon/Chz07yon/output/stats-hud.svg" width="100%" alt="GitHub stats">
 
 <!-- ==================== HACKATHON LOG ==================== -->
 
-<img src="assets/heading-hackathons.svg" width="100%" alt="HACKATHON_LOG" />
+<img src="assets/theme/heading-hackathons.svg" width="100%" alt="HACKATHON_LOG" />
 
-<img src="assets/hackathons.svg" width="100%" alt="HACKATHON_LOG / MISSION_HISTORY" />
+<img src="assets/theme/hackathons.svg" width="100%" alt="HACKATHON_LOG / MISSION_HISTORY" />
 
-<img src="assets/divider.svg" width="100%" alt="" />
+<img src="assets/theme/divider.svg" width="100%" alt="" />
 
 <!-- ==================== TELEGRAM ==================== -->
 
-<img src="assets/heading-telegram.svg" width="100%" alt="TELEGRAM — CONTACT" />
+<img src="assets/theme/heading-telegram.svg" width="100%" alt="TELEGRAM — CONTACT" />
 
 <p><strong>Let's build something.</strong></p>
 
@@ -105,6 +105,6 @@
   </a>
 </p>
 
-<img src="assets/footer.svg" width="100%" alt="END_OF_TRANSMISSION — Built with hardware, code and a camera · THE RED STUDIOS" />
+<img src="assets/theme/footer.svg" width="100%" alt="END_OF_TRANSMISSION — Built with hardware, code and a camera · THE RED STUDIOS" />
 
 </div>
