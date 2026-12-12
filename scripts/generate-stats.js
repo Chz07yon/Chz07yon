@@ -11,6 +11,9 @@ const themesConfig = require("./themes.json");
 
 const USERNAME = process.env.GITHUB_USERNAME || "Chz07yon";
 const OUTPUT_PATH = process.argv[2] || "out/stats-hud.svg";
+// Matches entries listed in assets/templates/hackathons.svg (4) and projects.svg (3)
+const HACKATHONS_ENTERED = 4;
+const LIVE_PROJECTS = 3;
 
 function resolveActiveTheme(explicitTheme) {
   const candidate = (explicitTheme || process.env.THEME || "").toLowerCase();
@@ -40,7 +43,6 @@ query($login: String!, $from: DateTime!, $to: DateTime!, $after: String) {
       }
       nodes {
         isFork
-        stargazerCount
         languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
           edges {
             size
@@ -56,9 +58,6 @@ query($login: String!, $from: DateTime!, $to: DateTime!, $after: String) {
       restrictedContributionsCount
     }
     pullRequests {
-      totalCount
-    }
-    issues {
       totalCount
     }
   }
@@ -98,10 +97,8 @@ async function fetchUserStats(login, token) {
   let hasNextPage = true;
 
   let publicRepos = 0;
-  let totalStars = 0;
   let commitsThisYear = 0;
   let pullRequests = 0;
-  let issues = 0;
   const languageBytes = new Map();
 
   while (hasNextPage) {
@@ -117,11 +114,9 @@ async function fetchUserStats(login, token) {
         (user.contributionsCollection.totalCommitContributions || 0) +
         (user.contributionsCollection.restrictedContributionsCount || 0);
       pullRequests = user.pullRequests.totalCount;
-      issues = user.issues.totalCount;
     }
 
     for (const repo of user.repositories.nodes) {
-      totalStars += repo.stargazerCount || 0;
       if (!repo.isFork && repo.languages && repo.languages.edges) {
         for (const edge of repo.languages.edges) {
           const name = edge.node && edge.node.name;
@@ -149,10 +144,10 @@ async function fetchUserStats(login, token) {
 
   return {
     publicRepos,
-    totalStars,
+    hackathonsEntered: HACKATHONS_ENTERED,
     commitsThisYear,
     pullRequests,
-    issues,
+    liveProjects: LIVE_PROJECTS,
     topLanguages,
   };
 }
@@ -185,10 +180,10 @@ function renderSvg(stats, explicitTheme) {
 
   const statRows = [
     ["PUBLIC REPOS", formatNumber(stats.publicRepos)],
-    ["TOTAL STARS", formatNumber(stats.totalStars)],
+    ["HACKATHONS ENTERED", formatNumber(stats.hackathonsEntered ?? HACKATHONS_ENTERED)],
     ["COMMITS THIS YEAR", formatNumber(stats.commitsThisYear)],
     ["PULL REQUESTS", formatNumber(stats.pullRequests)],
-    ["ISSUES", formatNumber(stats.issues)],
+    ["LIVE PROJECTS", formatNumber(stats.liveProjects ?? LIVE_PROJECTS)],
   ];
 
   const statRowsSvg = statRows

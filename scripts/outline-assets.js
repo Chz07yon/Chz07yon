@@ -109,8 +109,8 @@ function buildHeaderSvg() {
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="name-aura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{{ACCENT}}" stop-opacity="0.34"/>
-      <stop offset="55%" stop-color="{{BORDER}}" stop-opacity="0.16"/>
+      <stop offset="0%" stop-color="{{ACCENT}}" stop-opacity="0.17"/>
+      <stop offset="55%" stop-color="{{BORDER}}" stop-opacity="0.08"/>
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="glass-fill" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -128,8 +128,8 @@ function buildHeaderSvg() {
     <filter id="red-neon-pulse" x="-20%" y="-40%" width="140%" height="180%">
       <feFlood flood-color="{{ACCENT}}" flood-opacity="1" result="red"/>
       <feComposite in="red" in2="SourceAlpha" operator="in" result="redMask"/>
-      <feGaussianBlur in="redMask" stdDeviation="11" result="outerBlur"/>
-      <feGaussianBlur in="redMask" stdDeviation="3.5" result="innerBlur"/>
+      <feGaussianBlur in="redMask" stdDeviation="5.5" result="outerBlur"/>
+      <feGaussianBlur in="redMask" stdDeviation="1.8" result="innerBlur"/>
       <feMerge result="combinedBlur"><feMergeNode in="outerBlur"/><feMergeNode in="innerBlur"/></feMerge>
       <feComposite in="combinedBlur" in2="SourceAlpha" operator="out"/>
     </filter>
@@ -143,7 +143,7 @@ function buildHeaderSvg() {
     .trace-center { stroke-dasharray: 170; stroke-dashoffset: 170; animation: drawCenter 9s ease-in-out infinite; }
     .trace-nodes { opacity: 0.25; animation: nodesPulse 9s ease-in-out infinite; }
     .name-fade { opacity: 0.2; animation: nameReveal 9s ease-in-out infinite; }
-    .name-glow { opacity: 0.15; animation: redNeonPulse 9s ease-in-out infinite; }
+    .name-glow { opacity: 0.08; animation: redNeonPulse 9s ease-in-out infinite; }
 
     @keyframes drawLong {
       0%   { stroke-dashoffset: 334; opacity: 0.35; }
@@ -184,13 +184,13 @@ function buildHeaderSvg() {
       94%, 100% { opacity: 0.2; }
     }
     @keyframes redNeonPulse {
-      0%        { opacity: 0.15; }
-      22%       { opacity: 0.65; }
-      42%       { opacity: 1; }
-      58%       { opacity: 0.45; }
-      74%       { opacity: 0.95; }
-      86%       { opacity: 0.6; }
-      94%, 100% { opacity: 0.15; }
+      0%        { opacity: 0.08; }
+      22%       { opacity: 0.32; }
+      42%       { opacity: 0.5; }
+      58%       { opacity: 0.22; }
+      74%       { opacity: 0.48; }
+      86%       { opacity: 0.3; }
+      94%, 100% { opacity: 0.08; }
     }
     @media (prefers-reduced-motion: reduce) {
       .trace-long, .trace-mid, .trace-short, .trace-center, .trace-nodes, .name-fade, .name-glow {
@@ -198,7 +198,7 @@ function buildHeaderSvg() {
         stroke-dashoffset: 0 !important;
       }
       .trace-long, .trace-mid, .trace-short, .trace-center, .trace-nodes, .name-fade { opacity: 1 !important; }
-      .name-glow { opacity: 0.8 !important; }
+      .name-glow { opacity: 0.4 !important; }
     }
   </style>
 
