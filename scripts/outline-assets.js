@@ -872,8 +872,31 @@ function buildTaglineSvg() {
 `;
 }
 
+function buildLetsBuildSvg() {
+  const bank = createGlyphBank("lb");
+  const linePath = bank.addText(
+    "Let's build something.",
+    { font: "ibm-bold", x: 500, y: 33, fontSize: 18, letterSpacing: 1.8, anchor: "middle" },
+    { fill: "#EFE3CC" },
+  );
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="52" viewBox="0 0 1000 52" role="img" aria-label="Let's build something.">
+  <defs>
+    ${bank.renderDefs()}
+  </defs>
+  <rect width="1000" height="52" fill="#0F0D0C"/>
+  <line x1="150" y1="26" x2="324" y2="26" stroke="{{BORDER}}" stroke-width="1"/>
+  <line x1="676" y1="26" x2="850" y2="26" stroke="{{BORDER}}" stroke-width="1"/>
+  <rect x="335" y="23" width="6" height="6" transform="rotate(45 338 26)" fill="{{ACCENT}}"/>
+  <rect x="659" y="23" width="6" height="6" transform="rotate(45 662 26)" fill="{{ACCENT}}"/>
+  ${linePath}
+</svg>
+`;
+}
+
 writeSvg("header.svg", buildHeaderSvg());
 writeSvg("tagline.svg", buildTaglineSvg());
+writeSvg("lets-build.svg", buildLetsBuildSvg());
 writeSvg("divider.svg", buildDividerSvg());
 writeSvg("about.svg", buildAboutSvg());
 writeSvg("lanes.svg", buildLanesSvg());

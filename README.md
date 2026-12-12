@@ -75,7 +75,7 @@
 
 <img src="assets/theme/heading-telegram.svg" width="100%" alt="TELEGRAM — CONTACT" />
 
-<p><strong>Let's build something.</strong></p>
+<img src="assets/theme/lets-build.svg" width="100%" alt="Let's build something." />
 
 <p>
   <a href="https://www.instagram.com/z__chris_/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Instagram-0F0D0C?style=for-the-badge&logo=instagram&logoColor=D4A62A" alt="Instagram" /></a>
