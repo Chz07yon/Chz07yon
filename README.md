@@ -4,10 +4,12 @@
 
 <img src="assets/tagline.svg" width="100%" alt="WELCOME TO THE WORKSPACE" />
 
-<!-- TODO: Verify social badge URLs below (e.g. GitHub profile vs repo link) -->
 <p>
   <a href="https://www.instagram.com/z__chris_/" target="_blank" rel="noopener noreferrer">
     <img src="https://img.shields.io/badge/Instagram-0F0D0C?style=for-the-badge&logo=instagram&logoColor=D4A62A" alt="Instagram" />
+  </a>
+  <a href="https://www.instagram.com/rdx._.red/" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/THE%20RED%20STUDIOS-0F0D0C?style=for-the-badge&logo=instagram&logoColor=D4A62A" alt="THE RED STUDIOS Instagram" />
   </a>
   <a href="https://www.linkedin.com/in/chris-zeyon-pinto-21329a397/" target="_blank" rel="noopener noreferrer">
     <img src="https://img.shields.io/badge/LinkedIn-0F0D0C?style=for-the-badge&logo=linkedin&logoColor=D4A62A" alt="LinkedIn" />
@@ -20,7 +22,7 @@
   </a>
 </p>
 
-<img src="assets/divider.svg" width="100%" alt="Section divider" />
+<img src="assets/divider.svg" width="100%" alt="" />
 
 <!-- ==================== ABOUT ==================== -->
 
@@ -32,7 +34,7 @@
 
 <img src="assets/lanes.svg" width="100%" alt="ENGINEER and STUDIO lanes" />
 
-<img src="assets/divider.svg" width="100%" alt="Section divider" />
+<img src="assets/divider.svg" width="100%" alt="" />
 
 <!-- ==================== PROJECTS ==================== -->
 
@@ -40,7 +42,7 @@
 
 <img src="assets/projects.svg" width="100%" alt="Projects — 01 Smart Disaster Monitoring System, 02 VVCE Connect, 03 THE RED STUDIOS website (RDX 3.0)" />
 
-<img src="assets/divider.svg" width="100%" alt="Section divider" />
+<img src="assets/divider.svg" width="100%" alt="" />
 
 <!-- ==================== CONTRIBUTION GRAPH ==================== -->
 
@@ -63,7 +65,6 @@
   <img src="https://img.shields.io/badge/GitHub-0F0D0C?style=for-the-badge&logo=github&logoColor=D4A62A" alt="GitHub" />
   <img src="https://img.shields.io/badge/Canva-0F0D0C?style=for-the-badge" alt="Canva" />
   <img src="https://img.shields.io/badge/After%20Effects-0F0D0C?style=for-the-badge" alt="After Effects" />
-  <!-- TODO: Add more Tech Stack badges here -->
 </p>
 
 <!-- ==================== GITHUB STATS ==================== -->
@@ -78,7 +79,7 @@
 
 <img src="assets/hackathons.svg" width="100%" alt="HACKATHON_LOG / MISSION_HISTORY" />
 
-<img src="assets/divider.svg" width="100%" alt="Section divider" />
+<img src="assets/divider.svg" width="100%" alt="" />
 
 <!-- ==================== TELEGRAM ==================== -->
 
@@ -89,6 +90,9 @@
 <p>
   <a href="https://www.instagram.com/z__chris_/" target="_blank" rel="noopener noreferrer">
     <img src="https://img.shields.io/badge/Instagram-0F0D0C?style=for-the-badge&logo=instagram&logoColor=D4A62A" alt="Instagram" />
+  </a>
+  <a href="https://www.instagram.com/rdx._.red/" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/THE%20RED%20STUDIOS-0F0D0C?style=for-the-badge&logo=instagram&logoColor=D4A62A" alt="THE RED STUDIOS Instagram" />
   </a>
   <a href="https://www.linkedin.com/in/chris-zeyon-pinto-21329a397/" target="_blank" rel="noopener noreferrer">
     <img src="https://img.shields.io/badge/LinkedIn-0F0D0C?style=for-the-badge&logo=linkedin&logoColor=D4A62A" alt="LinkedIn" />

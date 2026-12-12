@@ -250,7 +250,7 @@ function buildHeaderSvg() {
 
   <ellipse class="name-fade" cx="500" cy="100" rx="220" ry="42" fill="url(#name-aura)"/>
 
-  <!-- TODO: I may add my surname later (re-run npm run outline after editing scripts/outline-assets.js) -->
+  <!-- Hero name path (re-run npm run outline after editing scripts/outline-assets.js) -->
   ${heroPath}
   <use href="#hero-name" xlink:href="#hero-name" class="name-glow" filter="url(#red-neon-pulse)"/>
 
