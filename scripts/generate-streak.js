@@ -370,15 +370,32 @@ function renderSvg(metrics, explicitTheme) {
 `;
 }
 
+const FALLBACK_METRICS = {
+  currentStreak: 0,
+  longestStreak: 0,
+  contributionsThisYear: 0,
+  last7Days: [false, false, false, false, false, false, false],
+};
+
 async function main() {
+  const todayIst = getIstTodayString();
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+  let metrics = FALLBACK_METRICS;
+  let usedFallback = false;
+
   if (!token) {
-    throw new Error("GITHUB_TOKEN (or GH_TOKEN) environment variable is required.");
+    console.warn("GITHUB_TOKEN (or GH_TOKEN) is not set; writing fallback 0-streak SVG.");
+    usedFallback = true;
+  } else {
+    try {
+      const dayMap = await fetchContributionDays(USERNAME, token, todayIst);
+      metrics = computeStreakMetrics(dayMap, todayIst);
+    } catch (err) {
+      console.warn(`GitHub API fetch failed (${err.message}); writing fallback 0-streak SVG.`);
+      usedFallback = true;
+    }
   }
 
-  const todayIst = getIstTodayString();
-  const dayMap = await fetchContributionDays(USERNAME, token, todayIst);
-  const metrics = computeStreakMetrics(dayMap, todayIst);
   const svg = renderSvg(metrics);
 
   if (/<text\b|<script\b|<foreignObject\b|<linearGradient\b|<radialGradient\b|<filter\b/i.test(svg)) {
@@ -390,7 +407,7 @@ async function main() {
   fs.writeFileSync(OUTPUT_PATH, svg, "utf8");
 
   console.log(
-    `Generated ${OUTPUT_PATH} (${Buffer.byteLength(svg, "utf8")} bytes) — IST=${todayIst}, streak=${metrics.currentStreak}, longest=${metrics.longestStreak}, year=${metrics.contributionsThisYear}, last7=${metrics.last7Days.map((b) => (b ? "1" : "0")).join("")}`,
+    `Generated ${OUTPUT_PATH} (${Buffer.byteLength(svg, "utf8")} bytes${usedFallback ? ", FALLBACK" : ""}) — IST=${todayIst}, streak=${metrics.currentStreak}, longest=${metrics.longestStreak}, year=${metrics.contributionsThisYear}, last7=${metrics.last7Days.map((b) => (b ? "1" : "0")).join("")}`,
   );
 }
 
@@ -402,6 +419,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  FALLBACK_METRICS,
   getIstTodayString,
   addDays,
   computeStreakMetrics,
