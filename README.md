@@ -42,14 +42,6 @@
 
 <img src="assets/divider.svg" width="100%" alt="Section divider" />
 
-<!-- ==================== PROJECTS ==================== -->
-
-<img src="assets/heading-projects.svg" width="100%" alt="PROJECTS" />
-
-<img src="assets/projects.svg" width="100%" alt="Projects — 01 Smart Disaster Monitoring System, 02 VVCE Connect, 03 THE RED STUDIOS website (RDX 3.0)" />
-
-<img src="assets/divider.svg" width="100%" alt="Section divider" />
-
 <!-- ==================== CONTRIBUTION GRAPH ==================== -->
 
 <img src="assets/heading-contrib.svg" width="100%" alt="CONTRIBUTION_GRAPH" />
@@ -92,8 +84,6 @@
 
 <img src="assets/divider.svg" width="100%" alt="Section divider" />
 
-<img src="assets/footer.svg" width="100%" alt="END_OF_TRANSMISSION — Built with hardware, code and a camera · THE RED STUDIOS" />
-
 <!-- ==================== TELEGRAM ==================== -->
 
 <img src="assets/heading-telegram.svg" width="100%" alt="TELEGRAM — CONTACT" />
@@ -114,5 +104,7 @@
     <img src="https://img.shields.io/badge/GitHub-0F0D0C?style=for-the-badge&logo=github&logoColor=D4A62A" alt="GitHub" />
   </a>
 </p>
+
+<img src="assets/footer.svg" width="100%" alt="END_OF_TRANSMISSION — Built with hardware, code and a camera · THE RED STUDIOS" />
 
 </div>
