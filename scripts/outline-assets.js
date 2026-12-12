@@ -11,7 +11,8 @@ const fs = require("fs");
 const path = require("path");
 const { textToPathElement, createGlyphBank } = require("./text-to-path");
 
-const ASSETS_DIR = path.resolve(__dirname, "..", "assets");
+const ASSETS_DIR = path.resolve(__dirname, "..", "assets", "templates");
+fs.mkdirSync(ASSETS_DIR, { recursive: true });
 
 function writeSvg(filename, content) {
   if (/<text\b/i.test(content)) {
@@ -51,11 +52,11 @@ function buildSectionBannerSvg(headingText, tagText) {
     ${bank.renderDefs()}
   </defs>
   <rect width="1000" height="66" fill="#0F0D0C"/>
-  <line x1="32" y1="6" x2="968" y2="6" stroke="#5A1A1A" stroke-width="1"/>
-  <line x1="32" y1="60" x2="968" y2="60" stroke="#5A1A1A" stroke-width="1"/>
+  <line x1="32" y1="6" x2="968" y2="6" stroke="{{BORDER}}" stroke-width="1"/>
+  <line x1="32" y1="60" x2="968" y2="60" stroke="{{BORDER}}" stroke-width="1"/>
   <rect x="32" y="19" width="4" height="28" rx="1" fill="#D4A62A"/>
   ${headingPath}
-  <rect x="${pillX}" y="19" width="${tagW}" height="26" rx="2" fill="#171211" stroke="#5A1A1A" stroke-width="1"/>
+  <rect x="${pillX}" y="19" width="${tagW}" height="26" rx="2" fill="#171211" stroke="{{BORDER}}" stroke-width="1"/>
   ${tagPath}
   <circle cx="964" cy="6" r="1.8" fill="#D4A62A"/>
   <circle cx="32" cy="60" r="1.8" fill="#D4A62A"/>
@@ -68,9 +69,9 @@ function buildDividerSvg() {
   <!-- Self-contained Ink black background -->
   <rect width="1000" height="28" fill="#0F0D0C"/>
 
-  <!-- Thin maroon ruled lines -->
-  <line x1="32" y1="14" x2="484" y2="14" stroke="#5A1A1A" stroke-width="1"/>
-  <line x1="516" y1="14" x2="968" y2="14" stroke="#5A1A1A" stroke-width="1"/>
+  <!-- Thin ruled lines -->
+  <line x1="32" y1="14" x2="484" y2="14" stroke="{{BORDER}}" stroke-width="1"/>
+  <line x1="516" y1="14" x2="968" y2="14" stroke="{{BORDER}}" stroke-width="1"/>
   <line x1="32" y1="11" x2="32" y2="17" stroke="#D4A62A" stroke-width="1"/>
   <line x1="968" y1="11" x2="968" y2="17" stroke="#D4A62A" stroke-width="1"/>
 
@@ -103,13 +104,13 @@ function buildHeaderSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-label="CHRIS — ECE · EMBEDDED · CREATIVE STUDIO · THE RED STUDIOS">
   <defs>
     <radialGradient id="bg-aura" cx="50%" cy="48%" r="55%">
-      <stop offset="0%" stop-color="#5A1A1A" stop-opacity="0.42"/>
+      <stop offset="0%" stop-color="{{BORDER}}" stop-opacity="0.42"/>
       <stop offset="55%" stop-color="#261110" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="name-aura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#C0392B" stop-opacity="0.34"/>
-      <stop offset="55%" stop-color="#5A1A1A" stop-opacity="0.16"/>
+      <stop offset="0%" stop-color="{{ACCENT}}" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="{{BORDER}}" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="glass-fill" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -118,14 +119,14 @@ function buildHeaderSvg() {
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0.78"/>
     </linearGradient>
     <pattern id="hud-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#5A1A1A" stroke-width="0.5" stroke-opacity="0.24"/>
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="{{BORDER}}" stroke-width="0.5" stroke-opacity="0.24"/>
     </pattern>
     <filter id="gold-glow" x="-15%" y="-15%" width="130%" height="130%">
       <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <filter id="red-neon-pulse" x="-20%" y="-40%" width="140%" height="180%">
-      <feFlood flood-color="#C0392B" flood-opacity="1" result="red"/>
+      <feFlood flood-color="{{ACCENT}}" flood-opacity="1" result="red"/>
       <feComposite in="red" in2="SourceAlpha" operator="in" result="redMask"/>
       <feGaussianBlur in="redMask" stdDeviation="11" result="outerBlur"/>
       <feGaussianBlur in="redMask" stdDeviation="3.5" result="innerBlur"/>
@@ -204,7 +205,7 @@ function buildHeaderSvg() {
   <rect width="1000" height="240" fill="#0F0D0C"/>
   <rect width="1000" height="240" fill="url(#bg-aura)"/>
 
-  <rect x="36" y="24" width="928" height="192" rx="3" fill="url(#glass-fill)" stroke="#5A1A1A" stroke-width="1"/>
+  <rect x="36" y="24" width="928" height="192" rx="3" fill="url(#glass-fill)" stroke="{{BORDER}}" stroke-width="1"/>
   <rect x="36" y="24" width="928" height="192" rx="3" fill="url(#hud-grid)" opacity="0.65"/>
   <rect x="44" y="32" width="912" height="176" rx="2" fill="none" stroke="#8a8a8a" stroke-opacity="0.14" stroke-width="1"/>
   <line x1="56" y1="25" x2="944" y2="25" stroke="#EFE3CC" stroke-opacity="0.09" stroke-width="1"/>
@@ -255,8 +256,8 @@ function buildHeaderSvg() {
   <use href="#hero-name" xlink:href="#hero-name" class="name-glow" filter="url(#red-neon-pulse)"/>
 
   <g class="name-fade">
-    <rect x="170" y="146" width="660" height="32" rx="2" fill="#161110" fill-opacity="0.86" stroke="#5A1A1A" stroke-width="1"/>
-    <line x1="170" y1="146" x2="170" y2="178" stroke="#C0392B" stroke-width="2"/>
+    <rect x="170" y="146" width="660" height="32" rx="2" fill="#161110" fill-opacity="0.86" stroke="{{BORDER}}" stroke-width="1"/>
+    <line x1="170" y1="146" x2="170" y2="178" stroke="{{ACCENT}}" stroke-width="2"/>
     <line x1="830" y1="146" x2="830" y2="178" stroke="#2A7F9E" stroke-width="2"/>
     <rect x="174" y="150" width="3" height="3" fill="#D4A62A"/>
     <rect x="823" y="171" width="3" height="3" fill="#D4A62A"/>
@@ -327,7 +328,7 @@ function buildAboutSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-label="chris@redstudios:~/about — Chris profile terminal">
   <defs>
     <radialGradient id="term-aura" cx="50%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="#5A1A1A" stop-opacity="0.34"/>
+      <stop offset="0%" stop-color="{{BORDER}}" stop-opacity="0.34"/>
       <stop offset="65%" stop-color="#1A1110" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
@@ -340,7 +341,7 @@ function buildAboutSvg() {
       <stop offset="100%" stop-color="#15100F" stop-opacity="0.92"/>
     </linearGradient>
     <pattern id="term-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#5A1A1A" stroke-width="0.5" stroke-opacity="0.18"/>
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="{{BORDER}}" stroke-width="0.5" stroke-opacity="0.18"/>
     </pattern>
     <filter id="gold-glow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
@@ -367,22 +368,22 @@ function buildAboutSvg() {
     <circle cx="22" cy="120" r="1.8"/><circle cx="978" cy="120" r="1.8"/>
   </g>
 
-  <rect x="36" y="20" width="928" height="320" rx="6" fill="url(#term-glass)" stroke="#5A1A1A" stroke-width="1"/>
+  <rect x="36" y="20" width="928" height="320" rx="6" fill="url(#term-glass)" stroke="{{BORDER}}" stroke-width="1"/>
   <rect x="36" y="20" width="928" height="320" rx="6" fill="url(#term-grid)" opacity="0.55"/>
 
   <path d="M 36 26 Q 36 20 42 20 L 958 20 Q 964 20 964 26 L 964 56 L 36 56 Z" fill="url(#titlebar-fill)"/>
-  <line x1="36" y1="56" x2="964" y2="56" stroke="#5A1A1A" stroke-width="1"/>
+  <line x1="36" y1="56" x2="964" y2="56" stroke="{{BORDER}}" stroke-width="1"/>
   <line x1="48" y1="21" x2="952" y2="21" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
 
-  <circle cx="60" cy="38" r="5.5" fill="#C0392B"/>
+  <circle cx="60" cy="38" r="5.5" fill="{{ACCENT}}"/>
   <circle cx="80" cy="38" r="5.5" fill="#D4A62A"/>
   <circle cx="100" cy="38" r="5.5" fill="#5FB36B"/>
   ${titleBar}
 
 ${rowsSvg}
 
-  <line x1="68" y1="324" x2="932" y2="324" stroke="#5A1A1A" stroke-width="1" stroke-opacity="0.55"/>
-  <rect x="68" y="323" width="36" height="2" fill="#C0392B"/>
+  <line x1="68" y1="324" x2="932" y2="324" stroke="{{BORDER}}" stroke-width="1" stroke-opacity="0.55"/>
+  <rect x="68" y="323" width="36" height="2" fill="{{ACCENT}}"/>
   <rect x="914" y="323" width="18" height="2" fill="#D4A62A"/>
 </svg>
 `;
@@ -457,7 +458,7 @@ function buildLanesSvg() {
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="red-aura" cx="75%" cy="50%" r="42%">
-      <stop offset="0%" stop-color="#C0392B" stop-opacity="0.14"/>
+      <stop offset="0%" stop-color="{{ACCENT}}" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="glass-gold" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -486,13 +487,13 @@ function buildLanesSvg() {
   <rect width="1000" height="200" fill="url(#gold-aura)"/>
   <rect width="1000" height="200" fill="url(#red-aura)"/>
 
-  <line x1="500" y1="24" x2="500" y2="176" stroke="#5A1A1A" stroke-width="1" stroke-opacity="0.55"/>
+  <line x1="500" y1="24" x2="500" y2="176" stroke="{{BORDER}}" stroke-width="1" stroke-opacity="0.55"/>
   <line x1="490" y1="100" x2="510" y2="100" stroke="#8a8a8a" stroke-width="1" stroke-opacity="0.5"/>
   <circle cx="500" cy="100" r="2.5" fill="#D4A62A"/>
 
   <g>
     <rect x="32" y="18" width="458" height="164" rx="4" fill="none" stroke="#D4A62A" stroke-opacity="0.24" stroke-width="1.5" filter="url(#glow-gold)"/>
-    <rect x="32" y="18" width="458" height="164" rx="4" fill="url(#glass-gold)" stroke="#5A1A1A" stroke-width="1"/>
+    <rect x="32" y="18" width="458" height="164" rx="4" fill="url(#glass-gold)" stroke="{{BORDER}}" stroke-width="1"/>
     <rect x="32" y="18" width="458" height="164" rx="4" fill="url(#lane-grid)"/>
     <line x1="46" y1="19" x2="476" y2="19" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
     <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#glow-gold)">
@@ -511,11 +512,11 @@ ${engPills}
   </g>
 
   <g>
-    <rect x="510" y="18" width="458" height="164" rx="4" fill="none" stroke="#C0392B" stroke-opacity="0.30" stroke-width="1.5" filter="url(#glow-red)"/>
-    <rect x="510" y="18" width="458" height="164" rx="4" fill="url(#glass-red)" stroke="#5A1A1A" stroke-width="1"/>
+    <rect x="510" y="18" width="458" height="164" rx="4" fill="none" stroke="{{ACCENT}}" stroke-opacity="0.30" stroke-width="1.5" filter="url(#glow-red)"/>
+    <rect x="510" y="18" width="458" height="164" rx="4" fill="url(#glass-red)" stroke="{{BORDER}}" stroke-width="1"/>
     <rect x="510" y="18" width="458" height="164" rx="4" fill="url(#lane-grid)"/>
     <line x1="524" y1="19" x2="954" y2="19" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
-    <g fill="none" stroke="#C0392B" stroke-width="2" stroke-linecap="square" filter="url(#glow-red)">
+    <g fill="none" stroke="{{ACCENT}}" stroke-width="2" stroke-linecap="square" filter="url(#glow-red)">
       <path d="M 504 40 L 504 12 L 530 12"/><path d="M 948 12 L 976 12 L 976 40"/>
       <path d="M 504 160 L 504 188 L 530 188"/><path d="M 948 188 L 976 188 L 976 160"/>
     </g>
@@ -524,9 +525,9 @@ ${engPills}
     </g>
     <circle cx="828" cy="166" r="1.8" fill="#2A7F9E" fill-opacity="0.85"/>
     <circle cx="952" cy="152" r="1.8" fill="#2A7F9E" fill-opacity="0.85"/>
-    <rect x="534" y="38" width="4" height="22" rx="1" fill="#C0392B" filter="url(#glow-red)"/>
+    <rect x="534" y="38" width="4" height="22" rx="1" fill="{{ACCENT}}" filter="url(#glow-red)"/>
     ${studioHeading}
-    <line x1="534" y1="72" x2="944" y2="72" stroke="#C0392B" stroke-opacity="0.35" stroke-width="1"/>
+    <line x1="534" y1="72" x2="944" y2="72" stroke="{{ACCENT}}" stroke-opacity="0.35" stroke-width="1"/>
 ${redPill}
 ${cyanPill}
 ${aePill}
@@ -542,8 +543,8 @@ function buildProjectsFilmStripSvg() {
   // Top & bottom 35mm sprocket holes
   const sprockets = [];
   for (let x = 44; x <= 942; x += 34) {
-    sprockets.push(`<rect x="${x}" y="20" width="14" height="10" rx="2" fill="#0F0D0C" stroke="#5A1A1A" stroke-width="1"/>`);
-    sprockets.push(`<rect x="${x}" y="200" width="14" height="10" rx="2" fill="#0F0D0C" stroke="#5A1A1A" stroke-width="1"/>`);
+    sprockets.push(`<rect x="${x}" y="20" width="14" height="10" rx="2" fill="#0F0D0C" stroke="{{BORDER}}" stroke-width="1"/>`);
+    sprockets.push(`<rect x="${x}" y="200" width="14" height="10" rx="2" fill="#0F0D0C" stroke="{{BORDER}}" stroke-width="1"/>`);
   }
 
   const frames = [
@@ -610,11 +611,11 @@ function buildProjectsFilmStripSvg() {
 
       const dividerLine =
         idx < frames.length - 1
-          ? `\n  <line x1="${fx + fw + 8}" y1="40" x2="${fx + fw + 8}" y2="190" stroke="#5A1A1A" stroke-width="1"/>`
+          ? `\n  <line x1="${fx + fw + 8}" y1="40" x2="${fx + fw + 8}" y2="190" stroke="{{BORDER}}" stroke-width="1"/>`
           : "";
 
       return `  <g>
-    <rect x="${fx}" y="46" width="${fw}" height="138" rx="2" fill="#15110F" stroke="#5A1A1A" stroke-width="1"/>
+    <rect x="${fx}" y="46" width="${fw}" height="138" rx="2" fill="#15110F" stroke="{{BORDER}}" stroke-width="1"/>
     ${numBadge}
     ${titleSvg}
     ${descSvg}
@@ -625,7 +626,7 @@ function buildProjectsFilmStripSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="230" viewBox="0 0 1000 230" role="img" aria-label="PROJECTS — 01 Smart Disaster Monitoring System, 02 VVCE Connect, 03 THE RED STUDIOS website (RDX 3.0)">
   <defs>
     <radialGradient id="film-aura" cx="50%" cy="50%" r="58%">
-      <stop offset="0%" stop-color="#5A1A1A" stop-opacity="0.28"/>
+      <stop offset="0%" stop-color="{{BORDER}}" stop-opacity="0.28"/>
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
     <filter id="gold-glow" x="-25%" y="-25%" width="150%" height="150%">
@@ -645,9 +646,9 @@ function buildProjectsFilmStripSvg() {
   </g>
 
   <!-- Film strip body -->
-  <rect x="32" y="14" width="936" height="202" rx="3" fill="#120F0E" stroke="#5A1A1A" stroke-width="1"/>
-  <line x1="32" y1="38" x2="968" y2="38" stroke="#5A1A1A" stroke-width="1"/>
-  <line x1="32" y1="192" x2="968" y2="192" stroke="#5A1A1A" stroke-width="1"/>
+  <rect x="32" y="14" width="936" height="202" rx="3" fill="#120F0E" stroke="{{BORDER}}" stroke-width="1"/>
+  <line x1="32" y1="38" x2="968" y2="38" stroke="{{BORDER}}" stroke-width="1"/>
+  <line x1="32" y1="192" x2="968" y2="192" stroke="{{BORDER}}" stroke-width="1"/>
 
   <!-- Sprocket perforations -->
   <g>
@@ -705,14 +706,14 @@ function buildHackathonsSvg() {
       );
       const sepLine =
         i < items.length - 1
-          ? `\n  <line x1="50" y1="${sepY}" x2="950" y2="${sepY}" stroke="#5A1A1A" stroke-opacity="0.7" stroke-width="1"/>`
+          ? `\n  <line x1="50" y1="${sepY}" x2="950" y2="${sepY}" stroke="{{BORDER}}" stroke-opacity="0.7" stroke-width="1"/>`
           : "";
       return `  <g>
     <circle cx="54" cy="${cy}" r="2.2" fill="#D4A62A"/>
     ${evPath}
     ${colonPath}
     ${descPath}
-    <rect x="828" y="${cy - 12}" width="118" height="24" rx="3" fill="#C0392B" fill-opacity="0.14" stroke="#C0392B" stroke-width="1"/>
+    <rect x="828" y="${cy - 12}" width="118" height="24" rx="3" fill="{{ACCENT}}" fill-opacity="0.14" stroke="{{ACCENT}}" stroke-width="1"/>
     ${chipPath}
   </g>${sepLine}`;
     })
@@ -721,7 +722,7 @@ function buildHackathonsSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-label="HACKATHON_LOG / MISSION_HISTORY">
   <defs>
     <radialGradient id="hack-aura" cx="50%" cy="52%" r="56%">
-      <stop offset="0%" stop-color="#5A1A1A" stop-opacity="0.32"/>
+      <stop offset="0%" stop-color="{{BORDER}}" stop-opacity="0.32"/>
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="hack-glass" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -729,7 +730,7 @@ function buildHackathonsSvg() {
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0.88"/>
     </linearGradient>
     <pattern id="hack-grid" width="22" height="22" patternUnits="userSpaceOnUse">
-      <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#5A1A1A" stroke-width="0.5" stroke-opacity="0.16"/>
+      <path d="M 22 0 L 0 0 0 22" fill="none" stroke="{{BORDER}}" stroke-width="0.5" stroke-opacity="0.16"/>
     </pattern>
     <filter id="gold-glow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
@@ -750,13 +751,13 @@ function buildHackathonsSvg() {
     <path d="M 16 260 L 16 288 L 44 288"/><path d="M 956 288 L 984 288 L 984 260"/>
   </g>
 
-  <rect x="32" y="18" width="936" height="264" rx="4" fill="url(#hack-glass)" stroke="#5A1A1A" stroke-width="1"/>
+  <rect x="32" y="18" width="936" height="264" rx="4" fill="url(#hack-glass)" stroke="{{BORDER}}" stroke-width="1"/>
   <rect x="32" y="18" width="936" height="264" rx="4" fill="url(#hack-grid)" opacity="0.55"/>
   <line x1="46" y1="19" x2="954" y2="19" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
 
   <path d="M 32 22 Q 32 18 36 18 L 964 18 Q 968 18 968 22 L 968 54 L 32 54 Z" fill="#181211" fill-opacity="0.92"/>
-  <line x1="32" y1="54" x2="968" y2="54" stroke="#5A1A1A" stroke-width="1"/>
-  <rect x="50" y="32" width="8" height="8" rx="1" fill="#C0392B" filter="url(#red-glow)"/>
+  <line x1="32" y1="54" x2="968" y2="54" stroke="{{BORDER}}" stroke-width="1"/>
+  <rect x="50" y="32" width="8" height="8" rx="1" fill="{{ACCENT}}" filter="url(#red-glow)"/>
   ${headerPaths}
   <g fill="none" stroke="#D4A62A" stroke-opacity="0.55" stroke-width="1">
     <path d="M 852 36 L 916 36 L 926 28 L 950 28"/>
@@ -788,7 +789,7 @@ function buildFooterSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="160" viewBox="0 0 1000 160" role="img" aria-label="END_OF_TRANSMISSION — Built with hardware, code and a camera · THE RED STUDIOS">
   <defs>
     <radialGradient id="footer-aura" cx="50%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="#5A1A1A" stop-opacity="0.34"/>
+      <stop offset="0%" stop-color="{{BORDER}}" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="footer-glass" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -797,21 +798,21 @@ function buildFooterSvg() {
     </linearGradient>
     <linearGradient id="footer-line" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#0F0D0C" stop-opacity="0"/>
-      <stop offset="15%" stop-color="#5A1A1A" stop-opacity="0.8"/>
-      <stop offset="35%" stop-color="#C0392B" stop-opacity="1"/>
+      <stop offset="15%" stop-color="{{BORDER}}" stop-opacity="0.8"/>
+      <stop offset="35%" stop-color="{{ACCENT}}" stop-opacity="1"/>
       <stop offset="50%" stop-color="#D4A62A" stop-opacity="1"/>
-      <stop offset="65%" stop-color="#C0392B" stop-opacity="1"/>
-      <stop offset="85%" stop-color="#5A1A1A" stop-opacity="0.8"/>
+      <stop offset="65%" stop-color="{{ACCENT}}" stop-opacity="1"/>
+      <stop offset="85%" stop-color="{{BORDER}}" stop-opacity="0.8"/>
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </linearGradient>
     <pattern id="maroon-circuit" width="120" height="80" patternUnits="userSpaceOnUse">
-      <g fill="none" stroke="#5A1A1A" stroke-opacity="0.32" stroke-width="1" stroke-linecap="round">
+      <g fill="none" stroke="{{BORDER}}" stroke-opacity="0.32" stroke-width="1" stroke-linecap="round">
         <path d="M 0 20 L 32 20 L 44 32 L 82 32"/>
         <path d="M 60 0 L 60 16 L 72 28 L 120 28"/>
         <path d="M 18 80 L 18 56 L 30 44 L 68 44 L 80 56 L 104 56"/>
         <path d="M 96 0 L 96 14 L 108 26"/>
       </g>
-      <g fill="#5A1A1A" fill-opacity="0.4">
+      <g fill="{{BORDER}}" fill-opacity="0.4">
         <circle cx="82" cy="32" r="2"/><circle cx="18" cy="56" r="1.8"/>
         <circle cx="104" cy="56" r="2"/><circle cx="108" cy="26" r="1.8"/>
       </g>
@@ -831,7 +832,7 @@ function buildFooterSvg() {
   <rect width="1000" height="160" fill="url(#maroon-circuit)"/>
   <rect width="1000" height="160" fill="url(#footer-aura)"/>
 
-  <rect x="36" y="18" width="928" height="124" rx="4" fill="url(#footer-glass)" stroke="#5A1A1A" stroke-width="1"/>
+  <rect x="36" y="18" width="928" height="124" rx="4" fill="url(#footer-glass)" stroke="{{BORDER}}" stroke-width="1"/>
   <line x1="50" y1="19" x2="950" y2="19" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
 
   <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">
@@ -862,8 +863,8 @@ function buildTaglineSvg() {
     ${bank.renderDefs()}
   </defs>
   <rect width="1000" height="52" fill="#0F0D0C"/>
-  <line x1="120" y1="26" x2="294" y2="26" stroke="#5A1A1A" stroke-width="1"/>
-  <line x1="706" y1="26" x2="880" y2="26" stroke="#5A1A1A" stroke-width="1"/>
+  <line x1="120" y1="26" x2="294" y2="26" stroke="{{BORDER}}" stroke-width="1"/>
+  <line x1="706" y1="26" x2="880" y2="26" stroke="{{BORDER}}" stroke-width="1"/>
   <rect x="305" y="23" width="6" height="6" transform="rotate(45 308 26)" fill="#D4A62A"/>
   <rect x="689" y="23" width="6" height="6" transform="rotate(45 692 26)" fill="#D4A62A"/>
   ${taglinePath}
