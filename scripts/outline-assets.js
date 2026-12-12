@@ -849,7 +849,30 @@ function buildFooterSvg() {
 `;
 }
 
+function buildTaglineSvg() {
+  const bank = createGlyphBank("tg");
+  const taglinePath = bank.addText(
+    "WELCOME TO THE WORKSPACE",
+    { font: "ibm-bold", x: 500, y: 33, fontSize: 18, letterSpacing: 3.2, anchor: "middle" },
+    { fill: "#EFE3CC" },
+  );
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="52" viewBox="0 0 1000 52" role="img" aria-label="WELCOME TO THE WORKSPACE">
+  <defs>
+    ${bank.renderDefs()}
+  </defs>
+  <rect width="1000" height="52" fill="#0F0D0C"/>
+  <line x1="120" y1="26" x2="294" y2="26" stroke="#5A1A1A" stroke-width="1"/>
+  <line x1="706" y1="26" x2="880" y2="26" stroke="#5A1A1A" stroke-width="1"/>
+  <rect x="305" y="23" width="6" height="6" transform="rotate(45 308 26)" fill="#D4A62A"/>
+  <rect x="689" y="23" width="6" height="6" transform="rotate(45 692 26)" fill="#D4A62A"/>
+  ${taglinePath}
+</svg>
+`;
+}
+
 writeSvg("header.svg", buildHeaderSvg());
+writeSvg("tagline.svg", buildTaglineSvg());
 writeSvg("divider.svg", buildDividerSvg());
 writeSvg("about.svg", buildAboutSvg());
 writeSvg("lanes.svg", buildLanesSvg());

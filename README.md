@@ -2,7 +2,7 @@
 
 <img src="assets/header.svg" width="100%" alt="CHRIS — ECE · EMBEDDED · CREATIVE STUDIO · THE RED STUDIOS" />
 
-<h3>⚡ Welcome to the Workspace 📡</h3>
+<img src="assets/tagline.svg" width="100%" alt="WELCOME TO THE WORKSPACE" />
 
 <!-- TODO: Verify social badge URLs below (e.g. GitHub profile vs repo link) -->
 <p>
