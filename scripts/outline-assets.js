@@ -271,7 +271,7 @@ function buildAboutSvg() {
   const bank = createGlyphBank("ag");
   const titleBar = bank.addText(
     "chris@redstudios:~/about",
-    { font: "space-regular", x: 380, y: 34, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
+    { font: "space-regular", x: 380, y: 34, fontSize: 12.5, letterSpacing: 0.3, anchor: "middle" },
     { fill: "#8a8a8a" },
   );
 
@@ -297,23 +297,23 @@ function buildAboutSvg() {
     { key: "MISSION", spans: [{ text: "Merging hardware, software and visual storytelling", fill: "#EFE3CC" }] },
   ];
 
-  const keyX = 44;
-  const colonX = 132;
-  const valX = 148;
-  const rowStep = 26;
-  const startY = 76;
+  const keyX = 42;
+  const colonX = 138;
+  const valX = 154;
+  const rowStep = 27;
+  const startY = 78;
 
   const rowsSvg = rows
     .map((r, i) => {
       const y = startY + i * rowStep;
       const keyPath = bank.addText(
         r.key,
-        { font: "space-bold", x: keyX, y, fontSize: 11, letterSpacing: 0.3, anchor: "start" },
+        { font: "space-bold", x: keyX, y, fontSize: 12.5, letterSpacing: 0.2, anchor: "start" },
         { fill: "#D4A62A" },
       );
       const sepPath = bank.addText(
         ":",
-        { font: "space-bold", x: colonX, y, fontSize: 11, anchor: "start" },
+        { font: "space-bold", x: colonX, y, fontSize: 12.5, anchor: "start" },
         { fill: "#8a8a8a" },
       );
       const valPaths = bank.addSpans(r.spans, {
@@ -321,17 +321,17 @@ function buildAboutSvg() {
         y,
         anchor: "start",
         defaultFont: "space-regular",
-        defaultSize: 12.5,
+        defaultSize: 13,
         defaultSpacing: 0,
       });
       const dotSvg = r.statusDot
-        ? `\n  <circle cx="236" cy="${y - 4}" r="4.5" fill="#5FB36B" fill-opacity="0.25" filter="url(#green-glow)"/>\n  <circle cx="236" cy="${y - 4}" r="3.4" fill="#5FB36B" filter="url(#green-glow)"/>`
+        ? `\n  <circle cx="246" cy="${y - 4}" r="4.5" fill="#5FB36B" fill-opacity="0.25" filter="url(#green-glow)"/>\n  <circle cx="246" cy="${y - 4}" r="3.4" fill="#5FB36B" filter="url(#green-glow)"/>`
         : "";
       return `  ${keyPath}\n  ${sepPath}\n  ${valPaths}${dotSvg}`;
     })
     .join("\n");
 
-  const totalH = 304;
+  const totalH = 312;
   const panelH = totalH - 32;
   const barY = totalH - 28;
 
@@ -413,51 +413,51 @@ function buildLanesSvg() {
   );
 
   const engPills = [
-    { label: "Embedded systems", x: 44, y: 62, w: 132 },
-    { label: "C", x: 186, y: 62, w: 34 },
-    { label: "Python", x: 230, y: 62, w: 66 },
-    { label: "MATLAB", x: 44, y: 94, w: 66 },
-    { label: "IoT", x: 120, y: 94, w: 46 },
+    { label: "Embedded systems", x: 44, y: 62, w: 150 },
+    { label: "C", x: 204, y: 62, w: 36 },
+    { label: "Python", x: 250, y: 62, w: 74 },
+    { label: "MATLAB", x: 44, y: 95, w: 74 },
+    { label: "IoT", x: 128, y: 95, w: 50 },
   ]
     .map(
       (p) =>
-        `    <rect x="${p.x}" y="${p.y}" width="${p.w}" height="24" rx="3" fill="#D4A62A" fill-opacity="0.08" stroke="#D4A62A" stroke-opacity="0.48" stroke-width="1"/>\n    ${bank.addText(
+        `    <rect x="${p.x}" y="${p.y}" width="${p.w}" height="26" rx="3" fill="#D4A62A" fill-opacity="0.08" stroke="#D4A62A" stroke-opacity="0.48" stroke-width="1"/>\n    ${bank.addText(
           p.label,
-          { font: "space-regular", x: p.x + p.w / 2, y: p.y + 16, fontSize: 11, anchor: "middle" },
+          { font: "space-regular", x: p.x + p.w / 2, y: p.y + 17.5, fontSize: 12.7, anchor: "middle" },
           { fill: "#EFE3CC" },
         )}`,
     )
     .join("\n");
 
-  const redPill = `    <rect x="44" y="204" width="140" height="24" rx="3" fill="#C0392B" fill-opacity="0.14" stroke="#C0392B" stroke-opacity="0.68" stroke-width="1"/>
+  const redPill = `    <rect x="44" y="206" width="158" height="26" rx="3" fill="#C0392B" fill-opacity="0.14" stroke="#C0392B" stroke-opacity="0.68" stroke-width="1"/>
     ${bank.addSpans(
       [
         { text: "RED", fill: "#C0392B", font: "space-bold" },
         { text: " (photo/video)", fill: "#EFE3CC" },
       ],
-      { x: 114, y: 220, anchor: "middle", defaultFont: "space-regular", defaultSize: 11 },
+      { x: 123, y: 223.5, anchor: "middle", defaultFont: "space-regular", defaultSize: 12.7 },
     )}`;
 
-  const cyanPill = `    <rect x="194" y="204" width="166" height="24" rx="3" fill="#2A7F9E" fill-opacity="0.16" stroke="#2A7F9E" stroke-opacity="0.72" stroke-width="1"/>
+  const cyanPill = `    <rect x="212" y="206" width="188" height="26" rx="3" fill="#2A7F9E" fill-opacity="0.16" stroke="#2A7F9E" stroke-opacity="0.72" stroke-width="1"/>
     ${bank.addSpans(
       [
         { text: "CYAN", fill: "#2A7F9E", font: "space-bold" },
         { text: " (digital design)", fill: "#EFE3CC" },
       ],
-      { x: 277, y: 220, anchor: "middle", defaultFont: "space-regular", defaultSize: 11 },
+      { x: 306, y: 223.5, anchor: "middle", defaultFont: "space-regular", defaultSize: 12.7 },
     )}`;
 
-  const aePill = `    <rect x="44" y="236" width="114" height="24" rx="3" fill="#C0392B" fill-opacity="0.12" stroke="#C0392B" stroke-opacity="0.58" stroke-width="1"/>
+  const aePill = `    <rect x="44" y="239" width="128" height="26" rx="3" fill="#C0392B" fill-opacity="0.12" stroke="#C0392B" stroke-opacity="0.58" stroke-width="1"/>
     ${bank.addText(
       "After Effects",
-      { font: "space-regular", x: 101, y: 252, fontSize: 11, anchor: "middle" },
+      { font: "space-regular", x: 108, y: 256.5, fontSize: 12.7, anchor: "middle" },
       { fill: "#EFE3CC" },
     )}`;
 
-  const canvaPill = `    <rect x="168" y="236" width="60" height="24" rx="3" fill="#2A7F9E" fill-opacity="0.14" stroke="#2A7F9E" stroke-opacity="0.65" stroke-width="1"/>
+  const canvaPill = `    <rect x="182" y="239" width="66" height="26" rx="3" fill="#2A7F9E" fill-opacity="0.14" stroke="#2A7F9E" stroke-opacity="0.65" stroke-width="1"/>
     ${bank.addText(
       "Canva",
-      { font: "space-regular", x: 198, y: 252, fontSize: 11, anchor: "middle" },
+      { font: "space-regular", x: 215, y: 256.5, fontSize: 12.7, anchor: "middle" },
       { fill: "#EFE3CC" },
     )}`;
 
@@ -502,19 +502,19 @@ function buildLanesSvg() {
   <circle cx="380" cy="144" r="2.2" fill="#D4A62A"/>
 
   <g>
-    <rect x="22" y="14" width="716" height="118" rx="4" fill="none" stroke="#D4A62A" stroke-opacity="0.24" stroke-width="1.5" filter="url(#glow-gold)"/>
-    <rect x="22" y="14" width="716" height="118" rx="4" fill="url(#glass-gold)" stroke="{{BORDER}}" stroke-width="1"/>
-    <rect x="22" y="14" width="716" height="118" rx="4" fill="url(#lane-grid)"/>
+    <rect x="22" y="14" width="716" height="122" rx="4" fill="none" stroke="#D4A62A" stroke-opacity="0.24" stroke-width="1.5" filter="url(#glow-gold)"/>
+    <rect x="22" y="14" width="716" height="122" rx="4" fill="url(#glass-gold)" stroke="{{BORDER}}" stroke-width="1"/>
+    <rect x="22" y="14" width="716" height="122" rx="4" fill="url(#lane-grid)"/>
     <line x1="36" y1="15" x2="724" y2="15" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
     <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#glow-gold)">
       <path d="M 14 34 L 14 9 L 38 9"/><path d="M 722 9 L 746 9 L 746 34"/>
-      <path d="M 14 114 L 14 137 L 38 137"/><path d="M 722 137 L 746 137 L 746 114"/>
+      <path d="M 14 118 L 14 141 L 38 141"/><path d="M 722 141 L 746 141 L 746 118"/>
     </g>
     <g fill="none" stroke="#D4A62A" stroke-opacity="0.4" stroke-width="1">
-      <path d="M 590 116 L 672 116 L 686 104 L 718 104"/>
+      <path d="M 590 120 L 672 120 L 686 108 L 718 108"/>
     </g>
-    <circle cx="590" cy="116" r="1.8" fill="#D4A62A" fill-opacity="0.65"/>
-    <circle cx="718" cy="104" r="1.8" fill="#D4A62A" fill-opacity="0.65"/>
+    <circle cx="590" cy="120" r="1.8" fill="#D4A62A" fill-opacity="0.65"/>
+    <circle cx="718" cy="108" r="1.8" fill="#D4A62A" fill-opacity="0.65"/>
     <rect x="44" y="27" width="3.5" height="18" rx="1" fill="#D4A62A" filter="url(#glow-gold)"/>
     ${engHeading}
     <line x1="44" y1="53" x2="716" y2="53" stroke="#D4A62A" stroke-opacity="0.28" stroke-width="1"/>
@@ -522,19 +522,19 @@ ${engPills}
   </g>
 
   <g>
-    <rect x="22" y="156" width="716" height="118" rx="4" fill="none" stroke="{{ACCENT}}" stroke-opacity="0.30" stroke-width="1.5" filter="url(#glow-red)"/>
-    <rect x="22" y="156" width="716" height="118" rx="4" fill="url(#glass-red)" stroke="{{BORDER}}" stroke-width="1"/>
-    <rect x="22" y="156" width="716" height="118" rx="4" fill="url(#lane-grid)"/>
+    <rect x="22" y="156" width="716" height="122" rx="4" fill="none" stroke="{{ACCENT}}" stroke-opacity="0.30" stroke-width="1.5" filter="url(#glow-red)"/>
+    <rect x="22" y="156" width="716" height="122" rx="4" fill="url(#glass-red)" stroke="{{BORDER}}" stroke-width="1"/>
+    <rect x="22" y="156" width="716" height="122" rx="4" fill="url(#lane-grid)"/>
     <line x1="36" y1="157" x2="724" y2="157" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
     <g fill="none" stroke="{{ACCENT}}" stroke-width="2" stroke-linecap="square" filter="url(#glow-red)">
       <path d="M 14 176 L 14 151 L 38 151"/><path d="M 722 151 L 746 151 L 746 176"/>
-      <path d="M 14 256 L 14 279 L 38 279"/><path d="M 722 279 L 746 279 L 746 256"/>
+      <path d="M 14 260 L 14 283 L 38 283"/><path d="M 722 283 L 746 283 L 746 260"/>
     </g>
     <g fill="none" stroke="#2A7F9E" stroke-opacity="0.65" stroke-width="1">
-      <path d="M 590 258 L 672 258 L 686 246 L 718 246"/>
+      <path d="M 590 262 L 672 262 L 686 250 L 718 250"/>
     </g>
-    <circle cx="590" cy="258" r="1.8" fill="#2A7F9E" fill-opacity="0.85"/>
-    <circle cx="718" cy="246" r="1.8" fill="#2A7F9E" fill-opacity="0.85"/>
+    <circle cx="590" cy="262" r="1.8" fill="#2A7F9E" fill-opacity="0.85"/>
+    <circle cx="718" cy="250" r="1.8" fill="#2A7F9E" fill-opacity="0.85"/>
     <rect x="44" y="169" width="3.5" height="18" rx="1" fill="{{ACCENT}}" filter="url(#glow-red)"/>
     ${studioHeading}
     <line x1="44" y1="195" x2="716" y2="195" stroke="{{ACCENT}}" stroke-opacity="0.35" stroke-width="1"/>
@@ -594,13 +594,13 @@ function buildProjectsFilmStripSvg() {
       const fw = 692;
       const badgeX = fx + 14;
       const badgeY = fy + 12;
-      const textX = fx + 66;
+      const textX = fx + 68;
 
       const numBadge = `
-    <rect x="${badgeX}" y="${badgeY}" width="36" height="22" rx="2" fill="#1D1612" stroke="#D4A62A" stroke-opacity="0.65" stroke-width="1"/>
+    <rect x="${badgeX}" y="${badgeY}" width="40" height="24" rx="2" fill="#1D1612" stroke="#D4A62A" stroke-opacity="0.65" stroke-width="1"/>
     ${bank.addText(
       f.num,
-      { font: "space-bold", x: badgeX + 18, y: badgeY + 15, fontSize: 11, letterSpacing: 0.8, anchor: "middle" },
+      { font: "space-bold", x: badgeX + 20, y: badgeY + 16.5, fontSize: 12.7, letterSpacing: 0.6, anchor: "middle" },
       { fill: "#D4A62A" },
     )}`;
 
@@ -615,7 +615,7 @@ function buildProjectsFilmStripSvg() {
 
       const descSvg = bank.addText(
         f.desc,
-        { font: "space-regular", x: textX, y: fy + 51, fontSize: 12, anchor: "start" },
+        { font: "space-regular", x: textX, y: fy + 51, fontSize: 12.7, anchor: "start" },
         { fill: "#EFE3CC", "fill-opacity": "0.82" },
       );
 
@@ -676,8 +676,8 @@ function buildHackathonsSvg() {
   const headerPaths = bank.addSpans(
     [
       { text: "HACKATHON_LOG", fill: "#EFE3CC", font: "ibm-bold", fontSize: 14, letterSpacing: 1.0 },
-      { text: " / ", fill: "#8a8a8a", font: "space-regular", fontSize: 12 },
-      { text: "MISSION_HISTORY", fill: "#D4A62A", font: "space-bold", fontSize: 11, letterSpacing: 0.8 },
+      { text: " / ", fill: "#8a8a8a", font: "space-regular", fontSize: 12.7 },
+      { text: "MISSION_HISTORY", fill: "#D4A62A", font: "space-bold", fontSize: 12.7, letterSpacing: 0.6 },
     ],
     { x: 54, y: 39, anchor: "start" },
   );
@@ -707,12 +707,12 @@ function buildHackathonsSvg() {
       );
       const descPath = bank.addText(
         item.desc,
-        { font: "space-regular", x: 52, y: descY, fontSize: 12.5, anchor: "start" },
+        { font: "space-regular", x: 52, y: descY, fontSize: 12.7, anchor: "start" },
         { fill: "#EFE3CC" },
       );
       const chipPath = bank.addText(
         item.chip,
-        { font: "space-bold", x: 668, y: evY - 1, fontSize: 10.5, letterSpacing: 0.8, anchor: "middle" },
+        { font: "space-bold", x: 665, y: evY, fontSize: 12.7, letterSpacing: 0.5, anchor: "middle" },
         { fill: "#EFE3CC" },
       );
       const sepLine =
@@ -722,7 +722,7 @@ function buildHackathonsSvg() {
       return `  <g>
     <circle cx="40" cy="${evY - 4}" r="2.2" fill="#D4A62A"/>
     ${evPath}
-    <rect x="614" y="${evY - 16}" width="108" height="22" rx="3" fill="{{ACCENT}}" fill-opacity="0.14" stroke="{{ACCENT}}" stroke-width="1"/>
+    <rect x="608" y="${evY - 16}" width="114" height="23" rx="3" fill="{{ACCENT}}" fill-opacity="0.14" stroke="{{ACCENT}}" stroke-width="1"/>
     ${chipPath}
     ${descPath}
   </g>${sepLine}`;
@@ -793,7 +793,7 @@ function buildFooterSvg() {
       { text: "RED", fill: "#C0392B", font: "space-bold" },
       { text: " STUDIOS", fill: "#EFE3CC" },
     ],
-    { x: 380, y: 90, anchor: "middle", defaultFont: "space-regular", defaultSize: 10, defaultSpacing: 0.7 },
+    { x: 380, y: 92, anchor: "middle", defaultFont: "space-regular", defaultSize: 12.5, defaultSpacing: 0.3 },
   );
 
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="128" viewBox="0 0 760 128" role="img" aria-label="END_OF_TRANSMISSION — Built with hardware, code and a camera · THE RED STUDIOS">

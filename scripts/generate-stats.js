@@ -195,17 +195,17 @@ function renderSvg(stats, explicitTheme) {
           : "";
       const labelPath = bank.addText(
         label,
-        { font: "space-bold", x: 44, y, fontSize: 11, letterSpacing: 0.4, anchor: "start" },
+        { font: "space-bold", x: 44, y, fontSize: 12.7, letterSpacing: 0.2, anchor: "start" },
         { fill: "#D4A62A" },
       );
       const colonPath = bank.addText(
         ":",
-        { font: "space-regular", x: 204, y, fontSize: 11, anchor: "start" },
+        { font: "space-regular", x: 204, y, fontSize: 12.7, anchor: "start" },
         { fill: "#8a8a8a" },
       );
       const valPath = bank.addText(
         value,
-        { font: "space-bold", x: 716, y, fontSize: 12.5, anchor: "end" },
+        { font: "space-bold", x: 716, y, fontSize: 13, anchor: "end" },
         { fill: "#EFE3CC" },
       );
       return `
@@ -239,12 +239,12 @@ function renderSvg(stats, explicitTheme) {
         const glowAttr = i <= 1 ? ' filter="url(#accent-glow)"' : "";
         const langPath = bank.addText(
           truncateLabel(lang.name, 14),
-          { font: "space-bold", x: 44, y, fontSize: 11, anchor: "start" },
+          { font: "space-bold", x: 44, y, fontSize: 12.7, anchor: "start" },
           { fill: "#EFE3CC" },
         );
         const pctPath = bank.addText(
           pctLabel,
-          { font: "space-regular", x: 716, y, fontSize: 12, anchor: "end" },
+          { font: "space-regular", x: 716, y, fontSize: 12.7, anchor: "end" },
           { fill: "#EFE3CC" },
         );
         return `
@@ -263,7 +263,7 @@ function renderSvg(stats, explicitTheme) {
   );
   const handlePath = bank.addText(
     `@${USERNAME}`,
-    { font: "space-regular", x: 716, y: 35, fontSize: 11, anchor: "end" },
+    { font: "space-regular", x: 716, y: 35, fontSize: 12.7, anchor: "end" },
     { fill: "#D4A62A" },
   );
   const langsHeading = bank.addText(
