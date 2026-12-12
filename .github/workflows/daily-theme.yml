@@ -1,0 +1,66 @@
+name: Daily Theme Switch
+
+on:
+  schedule:
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: "Theme to apply (auto uses IST weekday)"
+        required: true
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - red
+          - cyan
+
+permissions:
+  contents: write
+
+jobs:
+  switch-theme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve active theme in IST
+        id: resolve
+        run: |
+          INPUT_THEME="${{ inputs.theme || 'auto' }}"
+          if [ "$INPUT_THEME" = "auto" ]; then
+            IST_DOW=$(TZ=Asia/Kolkata date +%u)
+            IST_DAY=$(TZ=Asia/Kolkata date "+%Y-%m-%d %H:%M:%S %Z (%A)")
+            if [ "$IST_DOW" -eq 6 ] || [ "$IST_DOW" -eq 7 ]; then
+              THEME="red"
+            else
+              THEME="cyan"
+            fi
+            echo "Resolved IST time: $IST_DAY -> theme=$THEME"
+          else
+            THEME="$INPUT_THEME"
+            echo "Manual theme override -> theme=$THEME"
+          fi
+          echo "theme=$THEME" >> "$GITHUB_OUTPUT"
+
+      - name: Copy theme assets into assets/theme
+        run: |
+          THEME="${{ steps.resolve.outputs.theme }}"
+          mkdir -p assets/theme
+          rm -f assets/theme/*.svg
+          cp -f "assets/${THEME}/"*.svg assets/theme/
+
+      - name: Commit and push if theme changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/theme/
+          if git diff --cached --quiet; then
+            echo "Theme already set to ${{ steps.resolve.outputs.theme }}; nothing to commit."
+          else
+            git commit -m "chore: switch theme to ${{ steps.resolve.outputs.theme }}"
+            git push
+          fi
