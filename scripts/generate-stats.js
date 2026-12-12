@@ -7,9 +7,23 @@
 const fs = require("fs");
 const path = require("path");
 const { createGlyphBank } = require("./text-to-path");
+const themesConfig = require("./themes.json");
 
-const USERNAME = process.env.GITHUB_USERNAME || "chz07yon";
+const USERNAME = process.env.GITHUB_USERNAME || "Chz07yon";
 const OUTPUT_PATH = process.argv[2] || "out/stats-hud.svg";
+
+function resolveActiveTheme(explicitTheme) {
+  const candidate = (explicitTheme || process.env.THEME || "").toLowerCase();
+  if (candidate === "red" || candidate === "cyan") return candidate;
+  try {
+    const active = fs.readFileSync(path.resolve(__dirname, "..", "assets", "theme", "divider.svg"), "utf8");
+    const cyan = fs.readFileSync(path.resolve(__dirname, "..", "assets", "cyan", "divider.svg"), "utf8");
+    if (active === cyan) return "cyan";
+  } catch {
+    // Default to red if assets/theme is unavailable
+  }
+  return "red";
+}
 
 const GRAPHQL_ENDPOINT = "https://api.github.com/graphql";
 
@@ -161,7 +175,9 @@ function formatNumber(n) {
   return Number(n || 0).toLocaleString("en-US");
 }
 
-function renderSvg(stats) {
+function renderSvg(stats, explicitTheme) {
+  const themeName = resolveActiveTheme(explicitTheme);
+  const theme = themesConfig.themes[themeName];
   const bank = createGlyphBank("sg");
 
   const statRows = [
@@ -177,7 +193,7 @@ function renderSvg(stats) {
       const y = 78 + i * 26;
       const lineSvg =
         i < statRows.length - 1
-          ? `<line x1="54" y1="${y + 8}" x2="468" y2="${y + 8}" stroke="#5A1A1A" stroke-opacity="0.38" stroke-width="1"/>`
+          ? `<line x1="54" y1="${y + 8}" x2="468" y2="${y + 8}" stroke="${theme.border}" stroke-opacity="0.38" stroke-width="1"/>`
           : "";
       const labelPath = bank.addText(
         label,
@@ -202,8 +218,8 @@ function renderSvg(stats) {
     })
     .join("");
 
-  // Maroon-to-safelight-red rank ramp (rank 0 = brightest safelight red, rank 4 = deep maroon)
-  const rampColors = ["#C0392B", "#A63127", "#8D2923", "#73211E", "#5A1A1A"];
+  // Theme border-to-accent rank ramp (rank 0 = brightest accent, rank 4 = deep border)
+  const rampColors = theme.statsRamp;
   const trackX = 660;
   const trackW = 218;
 
@@ -221,8 +237,8 @@ function renderSvg(stats) {
         const barY = y - 9;
         const fillW = Math.max(4, Math.round((lang.pct / 100) * (trackW - 2)));
         const pctLabel = `${lang.pct.toFixed(1)}%`;
-        const barColor = rampColors[i] || "#5A1A1A";
-        const glowAttr = i <= 1 ? ' filter="url(#red-glow)"' : "";
+        const barColor = rampColors[i] || theme.border;
+        const glowAttr = i <= 1 ? ' filter="url(#accent-glow)"' : "";
         const langPath = bank.addText(
           truncateLabel(lang.name, 14),
           { font: "space-bold", x: 532, y, fontSize: 11.5, anchor: "start" },
@@ -235,7 +251,7 @@ function renderSvg(stats) {
         );
         return `
     ${langPath}
-    <rect x="${trackX}" y="${barY}" width="${trackW}" height="10" rx="2" fill="#15100F" stroke="#5A1A1A" stroke-width="1"/>
+    <rect x="${trackX}" y="${barY}" width="${trackW}" height="10" rx="2" fill="#15100F" stroke="${theme.border}" stroke-width="1"/>
     <rect x="${trackX + 1}" y="${barY + 1}" width="${fillW}" height="8" rx="1.5" fill="${barColor}"${glowAttr}/>
     ${pctPath}`;
       })
@@ -261,7 +277,7 @@ function renderSvg(stats) {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="220" viewBox="0 0 1000 220" role="img" aria-label="GitHub Stats and Top Languages for ${escapeXml(USERNAME)}">
   <defs>
     <radialGradient id="stats-aura" cx="50%" cy="50%" r="58%">
-      <stop offset="0%" stop-color="#5A1A1A" stop-opacity="0.32"/>
+      <stop offset="0%" stop-color="${theme.border}" stop-opacity="0.32"/>
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="panel-glass" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -275,7 +291,7 @@ function renderSvg(stats) {
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <filter id="red-glow" x="-15%" y="-60%" width="130%" height="220%">
+    <filter id="accent-glow" x="-15%" y="-60%" width="130%" height="220%">
       <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
@@ -298,27 +314,27 @@ function renderSvg(stats) {
   </g>
 
   <!-- Center bridge link -->
-  <line x1="500" y1="24" x2="500" y2="196" stroke="#5A1A1A" stroke-opacity="0.55" stroke-width="1"/>
+  <line x1="500" y1="24" x2="500" y2="196" stroke="${theme.border}" stroke-opacity="0.55" stroke-width="1"/>
   <circle cx="500" cy="110" r="2.2" fill="#D4A62A"/>
 
   <!-- Left Panel: STATS -->
   <g>
-    <rect x="32" y="18" width="458" height="184" rx="4" fill="url(#panel-glass)" stroke="#5A1A1A" stroke-width="1"/>
+    <rect x="32" y="18" width="458" height="184" rx="4" fill="url(#panel-glass)" stroke="${theme.border}" stroke-width="1"/>
     <line x1="46" y1="19" x2="476" y2="19" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
     <rect x="54" y="31" width="4" height="14" rx="1" fill="#D4A62A" filter="url(#gold-glow)"/>
     ${statsHeading}
     ${handlePath}
-    <line x1="54" y1="53" x2="468" y2="53" stroke="#5A1A1A" stroke-width="1"/>
+    <line x1="54" y1="53" x2="468" y2="53" stroke="${theme.border}" stroke-width="1"/>
     ${statRowsSvg}
   </g>
 
   <!-- Right Panel: TOP_LANGUAGES -->
   <g>
-    <rect x="510" y="18" width="458" height="184" rx="4" fill="url(#panel-glass)" stroke="#5A1A1A" stroke-width="1"/>
+    <rect x="510" y="18" width="458" height="184" rx="4" fill="url(#panel-glass)" stroke="${theme.border}" stroke-width="1"/>
     <line x1="524" y1="19" x2="954" y2="19" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
-    <rect x="532" y="31" width="4" height="14" rx="1" fill="#C0392B" filter="url(#red-glow)"/>
+    <rect x="532" y="31" width="4" height="14" rx="1" fill="${theme.accent}" filter="url(#accent-glow)"/>
     ${langsHeading}
-    <line x1="532" y1="53" x2="946" y2="53" stroke="#5A1A1A" stroke-width="1"/>
+    <line x1="532" y1="53" x2="946" y2="53" stroke="${theme.border}" stroke-width="1"/>
     ${langsSvg}
   </g>
 </svg>

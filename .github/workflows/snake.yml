@@ -4,6 +4,22 @@ on:
   schedule:
     - cron: "0 */12 * * *"
   workflow_dispatch:
+    inputs:
+      theme:
+        description: "Theme override (auto reads assets/theme)"
+        required: true
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - red
+          - cyan
+  workflow_call:
+    inputs:
+      theme:
+        description: "Theme to render (red or cyan)"
+        required: false
+        type: string
   push:
     branches:
       - main
@@ -19,13 +35,31 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_call' && 'main' || github.ref }}
+
+      - name: Resolve active theme
+        id: theme
+        run: |
+          INPUT_THEME="${{ inputs.theme || 'auto' }}"
+          if [ "$INPUT_THEME" = "red" ] || [ "$INPUT_THEME" = "cyan" ]; then
+            THEME="$INPUT_THEME"
+          elif [ -f assets/theme/divider.svg ] && [ -f assets/cyan/divider.svg ] && cmp -s assets/theme/divider.svg assets/cyan/divider.svg; then
+            THEME="cyan"
+          else
+            THEME="red"
+          fi
+          SNAKE_DOTS=$(node -e "const t=require('./scripts/themes.json'); console.log(t.themes['$THEME'].snakeDots)")
+          echo "theme=$THEME" >> "$GITHUB_OUTPUT"
+          echo "snake_dots=$SNAKE_DOTS" >> "$GITHUB_OUTPUT"
+          echo "Active theme: $THEME (dots: $SNAKE_DOTS)"
 
       - name: Generate contribution snake SVG
         uses: Platane/snk/svg-only@v3
         with:
-          github_user_name: chz07yon
+          github_user_name: Chz07yon
           outputs: |
-            dist/github-snake.svg?color_snake=#D4A62A&color_dots=#161311,#5A1A1A,#7D2620,#9E3026,#C0392B
+            dist/github-snake.svg?color_snake=#D4A62A&color_dots=${{ steps.theme.outputs.snake_dots }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -46,11 +80,14 @@ jobs:
 
       - name: Wrap contribution snake in HUD frame
         run: node scripts/wrap-snake.js dist/github-snake.svg out/github-snake-hud.svg
+        env:
+          THEME: ${{ steps.theme.outputs.theme }}
 
       - name: Generate GitHub stats HUD card
         run: node scripts/generate-stats.js out/stats-hud.svg
         env:
           GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          THEME: ${{ steps.theme.outputs.theme }}
 
       - name: Publish HUD assets to output branch
         uses: crazy-max/ghaction-github-pages@v4
