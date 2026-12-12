@@ -242,29 +242,29 @@ function renderSvg(metrics, explicitTheme) {
   const theme = themesConfig.themes[themeName];
   const bank = createGlyphBank("st");
 
-  const width = 1000;
-  const height = 154;
+  const width = 640;
+  const height = 156;
 
-  // Left zone: odometer digit boxes (x: 32..356, center: 194)
-  const leftCenterX = 194;
-  const maxBoxStripW = 280;
+  // Left zone: odometer digit boxes (x: 22..228, center: 125)
+  const leftCenterX = 125;
+  const maxBoxStripW = 184;
   const digits = String(Math.max(0, metrics.currentStreak)).split("");
   const nDigits = digits.length;
 
-  let boxW = 54;
-  let boxGap = 10;
-  let digitFontSize = 36;
+  let boxW = 46;
+  let boxGap = 8;
+  let digitFontSize = 32;
   if (nDigits === 4) {
-    boxW = 48;
-    boxGap = 8;
-    digitFontSize = 32;
-  } else if (nDigits >= 5) {
+    boxW = 38;
     boxGap = 6;
-    boxW = Math.max(26, Math.floor((maxBoxStripW - boxGap * (nDigits - 1)) / nDigits));
-    digitFontSize = Math.max(18, Math.round(boxW * 0.66));
+    digitFontSize = 26;
+  } else if (nDigits >= 5) {
+    boxGap = 5;
+    boxW = Math.max(20, Math.floor((maxBoxStripW - boxGap * (nDigits - 1)) / nDigits));
+    digitFontSize = Math.max(15, Math.round(boxW * 0.66));
   }
 
-  const boxH = 54;
+  const boxH = 50;
   const boxY = 22;
   const stripW = nDigits * boxW + (nDigits - 1) * boxGap;
   const stripStartX = leftCenterX - stripW / 2;
@@ -284,17 +284,17 @@ function renderSvg(metrics, explicitTheme) {
 
   const dayStreakLabel = bank.addText(
     "DAY STREAK",
-    { font: "space-bold", x: leftCenterX, y: 102, fontSize: 25, letterSpacing: 1.2, anchor: "middle" },
+    { font: "space-bold", x: leftCenterX, y: 100, fontSize: 19, letterSpacing: 0.8, anchor: "middle" },
     { fill: "#D4A62A" },
   );
 
-  // Right zone: two ledger rows with dotted leaders (x: 386..946)
-  const rowFontSize = 26;
+  // Right zone: two ledger rows with dotted leaders (x: 250..596)
+  const rowFontSize = 18.5;
   const longestRow = buildDottedLeaderRow(bank, {
     label: "LONGEST STREAK",
     value: metrics.longestStreak,
-    x: 386,
-    endX: 946,
+    x: 250,
+    endX: 596,
     y: 52,
     fontSize: rowFontSize,
     labelColor: "#D4A62A",
@@ -304,9 +304,9 @@ function renderSvg(metrics, explicitTheme) {
   const yearRow = buildDottedLeaderRow(bank, {
     label: "THIS YEAR",
     value: metrics.contributionsThisYear,
-    x: 386,
-    endX: 946,
-    y: 96,
+    x: 250,
+    endX: 596,
+    y: 94,
     fontSize: rowFontSize,
     labelColor: "#D4A62A",
     dotColor: "#8A8A8A",
@@ -318,7 +318,7 @@ function renderSvg(metrics, explicitTheme) {
   const sqGap = 12;
   const sqTotalW = 7 * sqSize + 6 * sqGap;
   const sqStartX = (width - sqTotalW) / 2;
-  const sqY = 121;
+  const sqY = 122;
   const daysSvg = metrics.last7Days
     .map((active, i) => {
       const sx = sqStartX + i * (sqSize + sqGap);
@@ -337,17 +337,17 @@ function renderSvg(metrics, explicitTheme) {
 
   <!-- Brass HUD corner brackets (no glow) -->
   <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square">
-    <path d="M 16 34 L 16 8 L 42 8"/>
-    <path d="M 958 8 L 984 8 L 984 34"/>
-    <path d="M 16 120 L 16 146 L 42 146"/>
-    <path d="M 958 146 L 984 146 L 984 120"/>
+    <path d="M 10 34 L 10 8 L 36 8"/>
+    <path d="M 604 8 L 630 8 L 630 34"/>
+    <path d="M 10 122 L 10 148 L 36 148"/>
+    <path d="M 604 148 L 630 148 L 630 122"/>
   </g>
 
   <!-- Flat panel container (no gradients, no glow) -->
-  <rect x="32" y="12" width="936" height="130" rx="4" fill="#120F0E" stroke="${theme.border}" stroke-width="1"/>
+  <rect x="22" y="12" width="596" height="132" rx="4" fill="#120F0E" stroke="${theme.border}" stroke-width="1"/>
 
   <!-- Vertical divider between odometer and ledger -->
-  <line x1="356" y1="22" x2="356" y2="108" stroke="${theme.border}" stroke-width="1"/>
+  <line x1="232" y1="22" x2="232" y2="106" stroke="${theme.border}" stroke-width="1"/>
 
   <!-- Left: Odometer current streak -->
   <g>
@@ -362,7 +362,7 @@ function renderSvg(metrics, explicitTheme) {
   </g>
 
   <!-- Bottom separator + 7-day activity squares -->
-  <line x1="52" y1="114" x2="948" y2="114" stroke="${theme.border}" stroke-width="1"/>
+  <line x1="38" y1="114" x2="602" y2="114" stroke="${theme.border}" stroke-width="1"/>
   <g>
     ${daysSvg}
   </g>

@@ -180,6 +180,9 @@ function renderSvg(stats, explicitTheme) {
   const theme = themesConfig.themes[themeName];
   const bank = createGlyphBank("sg");
 
+  const width = 640;
+  const height = 458;
+
   const statRows = [
     ["PUBLIC REPOS", formatNumber(stats.publicRepos)],
     ["TOTAL STARS", formatNumber(stats.totalStars)],
@@ -190,24 +193,24 @@ function renderSvg(stats, explicitTheme) {
 
   const statRowsSvg = statRows
     .map(([label, value], i) => {
-      const y = 78 + i * 26;
+      const y = 84 + i * 28;
       const lineSvg =
         i < statRows.length - 1
-          ? `<line x1="54" y1="${y + 8}" x2="468" y2="${y + 8}" stroke="${theme.border}" stroke-opacity="0.38" stroke-width="1"/>`
+          ? `<line x1="44" y1="${y + 10}" x2="596" y2="${y + 10}" stroke="${theme.border}" stroke-opacity="0.38" stroke-width="1"/>`
           : "";
       const labelPath = bank.addText(
         label,
-        { font: "space-bold", x: 54, y, fontSize: 12, letterSpacing: 0.5, anchor: "start" },
+        { font: "space-bold", x: 44, y, fontSize: 17.5, letterSpacing: 0.4, anchor: "start" },
         { fill: "#D4A62A" },
       );
       const colonPath = bank.addText(
         ":",
-        { font: "space-regular", x: 236, y, fontSize: 12, anchor: "start" },
+        { font: "space-regular", x: 274, y, fontSize: 17.5, anchor: "start" },
         { fill: "#8a8a8a" },
       );
       const valPath = bank.addText(
         value,
-        { font: "space-bold", x: 468, y, fontSize: 12.5, anchor: "end" },
+        { font: "space-bold", x: 596, y, fontSize: 18, anchor: "end" },
         { fill: "#EFE3CC" },
       );
       return `
@@ -220,39 +223,39 @@ function renderSvg(stats, explicitTheme) {
 
   // Theme border-to-accent rank ramp (rank 0 = brightest accent, rank 4 = deep border)
   const rampColors = theme.statsRamp;
-  const trackX = 660;
-  const trackW = 218;
+  const trackX = 224;
+  const trackW = 282;
 
   let langsSvg = "";
   if (stats.topLanguages.length === 0) {
     langsSvg = bank.addText(
       "No public language data available",
-      { font: "space-regular", x: 739, y: 130, fontSize: 12, anchor: "middle" },
+      { font: "space-regular", x: 320, y: 360, fontSize: 17.5, anchor: "middle" },
       { fill: "#8a8a8a" },
     );
   } else {
     langsSvg = stats.topLanguages
       .map((lang, i) => {
-        const y = 78 + i * 26;
-        const barY = y - 9;
-        const fillW = Math.max(4, Math.round((lang.pct / 100) * (trackW - 2)));
+        const y = 308 + i * 28;
+        const barY = y - 12;
+        const fillW = Math.max(6, Math.round((lang.pct / 100) * (trackW - 2)));
         const pctLabel = `${lang.pct.toFixed(1)}%`;
         const barColor = rampColors[i] || theme.border;
         const glowAttr = i <= 1 ? ' filter="url(#accent-glow)"' : "";
         const langPath = bank.addText(
           truncateLabel(lang.name, 14),
-          { font: "space-bold", x: 532, y, fontSize: 11.5, anchor: "start" },
+          { font: "space-bold", x: 44, y, fontSize: 17.5, anchor: "start" },
           { fill: "#EFE3CC" },
         );
         const pctPath = bank.addText(
           pctLabel,
-          { font: "space-regular", x: 946, y, fontSize: 11.5, anchor: "end" },
+          { font: "space-regular", x: 596, y, fontSize: 17.5, anchor: "end" },
           { fill: "#EFE3CC" },
         );
         return `
     ${langPath}
-    <rect x="${trackX}" y="${barY}" width="${trackW}" height="10" rx="2" fill="#15100F" stroke="${theme.border}" stroke-width="1"/>
-    <rect x="${trackX + 1}" y="${barY + 1}" width="${fillW}" height="8" rx="1.5" fill="${barColor}"${glowAttr}/>
+    <rect x="${trackX}" y="${barY}" width="${trackW}" height="12" rx="2" fill="#15100F" stroke="${theme.border}" stroke-width="1"/>
+    <rect x="${trackX + 1}" y="${barY + 1}" width="${fillW}" height="10" rx="1.5" fill="${barColor}"${glowAttr}/>
     ${pctPath}`;
       })
       .join("");
@@ -260,21 +263,21 @@ function renderSvg(stats, explicitTheme) {
 
   const statsHeading = bank.addText(
     "STATS",
-    { font: "ibm-bold", x: 66, y: 42, fontSize: 13, letterSpacing: 1.4, anchor: "start" },
+    { font: "ibm-bold", x: 58, y: 42, fontSize: 19, letterSpacing: 1.4, anchor: "start" },
     { fill: "#EFE3CC" },
   );
   const handlePath = bank.addText(
     `@${USERNAME}`,
-    { font: "space-regular", x: 468, y: 42, fontSize: 11, anchor: "end" },
+    { font: "space-regular", x: 596, y: 42, fontSize: 17, anchor: "end" },
     { fill: "#D4A62A" },
   );
   const langsHeading = bank.addText(
     "TOP_LANGUAGES",
-    { font: "ibm-bold", x: 544, y: 42, fontSize: 13, letterSpacing: 1.4, anchor: "start" },
+    { font: "ibm-bold", x: 58, y: 266, fontSize: 19, letterSpacing: 1.4, anchor: "start" },
     { fill: "#EFE3CC" },
   );
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="220" viewBox="0 0 1000 220" role="img" aria-label="GitHub Stats and Top Languages for ${escapeXml(USERNAME)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="GitHub Stats and Top Languages for ${escapeXml(USERNAME)}">
   <defs>
     <radialGradient id="stats-aura" cx="50%" cy="50%" r="58%">
       <stop offset="0%" stop-color="${theme.border}" stop-opacity="0.32"/>
@@ -302,39 +305,39 @@ function renderSvg(stats, explicitTheme) {
   </defs>
 
   <!-- Self-contained solid background -->
-  <rect width="1000" height="220" fill="#0F0D0C"/>
-  <rect width="1000" height="220" fill="url(#stats-aura)"/>
+  <rect width="${width}" height="${height}" fill="#0F0D0C"/>
+  <rect width="${width}" height="${height}" fill="url(#stats-aura)"/>
 
   <!-- Brass HUD corner brackets -->
   <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">
-    <path d="M 16 40 L 16 12 L 44 12"/>
-    <path d="M 956 12 L 984 12 L 984 40"/>
-    <path d="M 16 180 L 16 208 L 44 208"/>
-    <path d="M 956 208 L 984 208 L 984 180"/>
+    <path d="M 10 38 L 10 10 L 38 10"/>
+    <path d="M 602 10 L 630 10 L 630 38"/>
+    <path d="M 10 ${height - 38} L 10 ${height - 10} L 38 ${height - 10}"/>
+    <path d="M 602 ${height - 10} L 630 ${height - 10} L 630 ${height - 38}"/>
   </g>
 
-  <!-- Center bridge link -->
-  <line x1="500" y1="24" x2="500" y2="196" stroke="${theme.border}" stroke-opacity="0.55" stroke-width="1"/>
-  <circle cx="500" cy="110" r="2.2" fill="#D4A62A"/>
-
-  <!-- Left Panel: STATS -->
+  <!-- Top Panel: STATS -->
   <g>
-    <rect x="32" y="18" width="458" height="184" rx="4" fill="url(#panel-glass)" stroke="${theme.border}" stroke-width="1"/>
-    <line x1="46" y1="19" x2="476" y2="19" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
-    <rect x="54" y="31" width="4" height="14" rx="1" fill="#D4A62A" filter="url(#gold-glow)"/>
+    <rect x="22" y="16" width="596" height="202" rx="4" fill="url(#panel-glass)" stroke="${theme.border}" stroke-width="1"/>
+    <line x1="36" y1="17" x2="604" y2="17" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="44" y="28" width="4" height="16" rx="1" fill="#D4A62A" filter="url(#gold-glow)"/>
     ${statsHeading}
     ${handlePath}
-    <line x1="54" y1="53" x2="468" y2="53" stroke="${theme.border}" stroke-width="1"/>
+    <line x1="44" y1="56" x2="596" y2="56" stroke="${theme.border}" stroke-width="1"/>
     ${statRowsSvg}
   </g>
 
-  <!-- Right Panel: TOP_LANGUAGES -->
+  <!-- Center bridge link -->
+  <line x1="36" y1="229" x2="604" y2="229" stroke="${theme.border}" stroke-opacity="0.55" stroke-width="1"/>
+  <circle cx="320" cy="229" r="2.5" fill="#D4A62A"/>
+
+  <!-- Bottom Panel: TOP_LANGUAGES -->
   <g>
-    <rect x="510" y="18" width="458" height="184" rx="4" fill="url(#panel-glass)" stroke="${theme.border}" stroke-width="1"/>
-    <line x1="524" y1="19" x2="954" y2="19" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
-    <rect x="532" y="31" width="4" height="14" rx="1" fill="${theme.accent}" filter="url(#accent-glow)"/>
+    <rect x="22" y="240" width="596" height="202" rx="4" fill="url(#panel-glass)" stroke="${theme.border}" stroke-width="1"/>
+    <line x1="36" y1="241" x2="604" y2="241" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="44" y="252" width="4" height="16" rx="1" fill="${theme.accent}" filter="url(#accent-glow)"/>
     ${langsHeading}
-    <line x1="532" y1="53" x2="946" y2="53" stroke="${theme.border}" stroke-width="1"/>
+    <line x1="44" y1="280" x2="596" y2="280" stroke="${theme.border}" stroke-width="1"/>
     ${langsSvg}
   </g>
 </svg>
