@@ -283,7 +283,7 @@ function renderSvg(metrics, explicitTheme) {
     .join("\n    ");
 
   const dayStreakLabel = bank.addText(
-    "DAY STREAK",
+    "CURRENT STREAK",
     { font: "space-bold", x: leftCenterX, y: 76, fontSize: 11, letterSpacing: 1.0, anchor: "middle" },
     { fill: "#D4A62A" },
   );
@@ -302,7 +302,7 @@ function renderSvg(metrics, explicitTheme) {
     valueColor: "#EFE3CC",
   });
   const yearRow = buildDottedLeaderRow(bank, {
-    label: "THIS YEAR",
+    label: "CONTRIBUTIONS THIS YEAR",
     value: metrics.contributionsThisYear,
     x: 274,
     endX: 714,
@@ -327,7 +327,7 @@ function renderSvg(metrics, explicitTheme) {
     })
     .join("\n    ");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="GitHub streak: ${metrics.currentStreak} day streak, longest ${metrics.longestStreak}, this year ${metrics.contributionsThisYear}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="GitHub streak: current streak ${metrics.currentStreak}, longest ${metrics.longestStreak}, contributions this year ${metrics.contributionsThisYear}">
   <defs>
     ${bank.renderDefs()}
   </defs>
