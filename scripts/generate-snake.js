@@ -17,8 +17,11 @@ const USERNAME = process.env.GITHUB_USERNAME || "Chz07yon";
 const OUTPUT_PATH = process.argv[2] || "out/github-snake-hud.svg";
 const GRAPHQL_ENDPOINT = "https://api.github.com/graphql";
 
-// Loop timing (24s inside the 20-30s requirement)
-const LOOP_DURATION_MS = 24000;
+// Calm linear pacing (~6 cells/sec, 165ms per grid step) clamped to [36s, 60s]
+const STEP_DURATION_MS = 165;
+const MIN_LOOP_MS = 36000;
+const MAX_LOOP_MS = 60000;
+const LOOP_DURATION_MS = 48000;
 const ACTIVE_END_PCT = 86;
 const FADE_START_PCT = 90;
 const FADE_END_PCT = 95;
@@ -318,7 +321,14 @@ function buildSegmentKeyframes(animName, routePath, segLag, gridX, gridY, pitch,
   return `@keyframes ${animName}{${frames.join("")}}`;
 }
 
-function buildSnakeElements(snakeColor, route, gridX, gridY, pitch, segmentSpecs = SNAKE_SEGMENTS, pctDecimals = 2) {
+function computeLoopDurationMs(totalSteps) {
+  const activeMs = Math.max(1, totalSteps) * STEP_DURATION_MS;
+  const rawLoopMs = activeMs / (ACTIVE_END_PCT / 100);
+  const rounded = Math.round(rawLoopMs / 1000) * 1000;
+  return Math.max(MIN_LOOP_MS, Math.min(MAX_LOOP_MS, rounded));
+}
+
+function buildSnakeElements(snakeColor, route, gridX, gridY, pitch, loopMs = LOOP_DURATION_MS, segmentSpecs = SNAKE_SEGMENTS, pctDecimals = 2) {
   const cssParts = [];
   const segRects = [];
 
@@ -333,7 +343,7 @@ function buildSnakeElements(snakeColor, route, gridX, gridY, pitch, segmentSpecs
 
     cssParts.push(buildSegmentKeyframes(animName, route.path, segIdx, gridX, gridY, pitch, pctDecimals));
     cssParts.push(
-      `.${cls}{transform:translate(${staticX}px,${staticY}px);animation:${animName} ${LOOP_DURATION_MS}ms linear infinite}`,
+      `.${cls}{transform:translate(${staticX}px,${staticY}px);animation:${animName} ${loopMs}ms linear infinite}`,
     );
 
     const offset = Number(((10 - spec.size) / 2).toFixed(2));
@@ -465,6 +475,7 @@ function renderSvg(weeks, explicitTheme) {
   const gridX = Number(((width - gridW) / 2).toFixed(1));
   const gridY = 64;
   const totalSteps = Math.max(1, route.path.length - 1);
+  const loopMs = computeLoopDurationMs(totalSteps);
 
   const cellRects = [];
   const cellCss = [];
@@ -494,7 +505,7 @@ function renderSvg(weeks, explicitTheme) {
         const holdPct = fmtPct(Math.max(0.1, eatPct - 0.15));
         const gonePct = fmtPct(Math.min(FADE_START_PCT, eatPct + 0.65));
         cellCss.push(
-          `@keyframes ${cls}{0%,${holdPct}%{fill:${fill}}${gonePct}%,96%{fill:${EMPTY_CELL_FILL}}98.5%,100%{fill:${fill}}}.${cls}{fill:${fill};animation:${cls} ${LOOP_DURATION_MS}ms linear infinite}`,
+          `@keyframes ${cls}{0%,${holdPct}%{fill:${fill}}${gonePct}%,96%{fill:${EMPTY_CELL_FILL}}98.5%,100%{fill:${fill}}}.${cls}{fill:${fill};animation:${cls} ${loopMs}ms linear infinite}`,
         );
         cellRects.push(
           `<rect class="rs-cell ${cls}" x="${cx}" y="${cy}" width="${cellSize}" height="${cellSize}" rx="2"/>`,
@@ -514,12 +525,12 @@ function renderSvg(weeks, explicitTheme) {
   ];
 
   for (const variant of variants) {
-    const snake = buildSnakeElements(theme.accent, route, gridX, gridY, pitch, variant.specs, variant.pctDecimals);
+    const snake = buildSnakeElements(theme.accent, route, gridX, gridY, pitch, loopMs, variant.specs, variant.pctDecimals);
 
     const styleBlock = `
   <style>
-    .rs-snake { animation: rsSnakeFade ${LOOP_DURATION_MS}ms linear infinite; }
-    .rs-progress-fill { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: rsProgressFill ${LOOP_DURATION_MS}ms linear infinite; }
+    .rs-snake { animation: rsSnakeFade ${loopMs}ms linear infinite; }
+    .rs-progress-fill { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: rsProgressFill ${loopMs}ms linear infinite; }
     @keyframes rsSnakeFade {
       0% { opacity: 0; }
       1.5%, ${FADE_START_PCT}% { opacity: 1; }
@@ -637,8 +648,9 @@ async function main() {
 
   fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
   fs.writeFileSync(OUTPUT_PATH, svg, "utf8");
+  const loopMatch = svg.match(/rsSnakeFade\s+(\d+)ms/);
   console.log(
-    `Generated ${OUTPUT_PATH} (${Buffer.byteLength(svg, "utf8")} bytes${usedFallback ? ", FALLBACK" : `, loop=${LOOP_DURATION_MS}ms`})`,
+    `Generated ${OUTPUT_PATH} (${Buffer.byteLength(svg, "utf8")} bytes${usedFallback ? ", FALLBACK" : `, loop=${loopMatch ? loopMatch[1] : LOOP_DURATION_MS}ms`})`,
   );
 }
 
