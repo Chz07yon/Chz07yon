@@ -49,17 +49,8 @@ jobs:
           else
             THEME="red"
           fi
-          SNAKE_DOTS=$(node -e "const t=require('./scripts/themes.json'); console.log(t.themes['$THEME'].snakeDots)")
           echo "theme=$THEME" >> "$GITHUB_OUTPUT"
-          echo "snake_dots=$SNAKE_DOTS" >> "$GITHUB_OUTPUT"
-          echo "Active theme: $THEME (dots: $SNAKE_DOTS)"
-
-      - name: Generate contribution snake SVG
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: Chz07yon
-          outputs: |
-            dist/github-snake.svg?color_snake=#D4A62A&color_dots=${{ steps.theme.outputs.snake_dots }}
+          echo "Active theme: $THEME"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -78,9 +69,10 @@ jobs:
             git archive FETCH_HEAD | tar -x -C out || true
           fi
 
-      - name: Wrap contribution snake in HUD frame
-        run: node scripts/wrap-snake.js dist/github-snake.svg out/github-snake-hud.svg
+      - name: Generate dual-snake contribution HUD
+        run: node scripts/generate-snake.js out/github-snake-hud.svg
         env:
+          GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           THEME: ${{ steps.theme.outputs.theme }}
 
       - name: Generate GitHub stats HUD card
