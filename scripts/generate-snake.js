@@ -61,6 +61,15 @@ function resolveActiveTheme(explicitTheme) {
   return "red";
 }
 
+function lightenHex(hex, amount = 0.28) {
+  const clean = hex.replace(/^#/, "");
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  const mix = (ch) => Math.min(255, Math.round(ch + (255 - ch) * amount));
+  return `#${[mix(r), mix(g), mix(b)].map((v) => v.toString(16).padStart(2, "0").toUpperCase()).join("")}`;
+}
+
 const CALENDAR_QUERY = `
 query($login: String!) {
   user(login: $login) {
@@ -353,13 +362,17 @@ function assembleHudSvg({
       <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+    <filter id="rs-accent-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     ${bank.renderDefs()}
   </defs>
 ${styleBlock}
   <rect width="${width}" height="${height}" fill="#0F0D0C"/>
   <rect width="${width}" height="${height}" fill="url(#rs-aura)"/>
 
-  <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#rs-gold-glow)">
+  <g fill="none" stroke="${theme.accent}" stroke-width="2" stroke-linecap="square" filter="url(#rs-accent-glow)">
     <path d="M 10 36 L 10 10 L 36 10"/>
     <path d="M 724 10 L 750 10 L 750 36"/>
     <path d="M 10 ${height - 36} L 10 ${height - 10} L 36 ${height - 10}"/>
@@ -452,7 +465,8 @@ function renderSvg(weeks, explicitTheme) {
     }
   }
 
-  const snake = buildSnakeElements(theme.accent, theme.accent, route, gridX, gridY, pitch);
+  const headColor = lightenHex(theme.accent, 0.28);
+  const snake = buildSnakeElements(theme.accent, headColor, route, gridX, gridY, pitch);
 
   const styleBlock = `
   <style>
@@ -534,6 +548,8 @@ function renderFallbackSvg(explicitTheme) {
     y: Number(gridY.toFixed(1)),
   }));
 
+  const headColor = lightenHex(theme.accent, 0.28);
+
   return assembleHudSvg({
     theme,
     bank,
@@ -542,7 +558,7 @@ function renderFallbackSvg(explicitTheme) {
     ariaLabel: `CONTRIBUTION_GRAPH — @${USERNAME}`,
     styleBlock: "",
     cellRects,
-    snakeMarkup: buildStaticSnakeMarkup(theme.accent, theme.accent, startCells),
+    snakeMarkup: buildStaticSnakeMarkup(theme.accent, headColor, startCells),
     snakeClassAttr: "",
     progressClassAttr: "",
   });
