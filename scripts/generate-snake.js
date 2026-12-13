@@ -17,6 +17,20 @@ const USERNAME = process.env.GITHUB_USERNAME || "Chz07yon";
 const OUTPUT_PATH = process.argv[2] || "out/github-snake-hud.svg";
 const GRAPHQL_ENDPOINT = "https://api.github.com/graphql";
 
+// Loop timing (24s inside the 20-30s requirement)
+const LOOP_DURATION_MS = 24000;
+const ACTIVE_END_PCT = 84;
+const FADE_START_PCT = 89;
+const FADE_END_PCT = 94;
+const MAX_SVG_BYTES = 150 * 1024;
+const SNAKE_SEGMENTS = [
+  { size: 11, rx: 3, opacity: 1, isHead: true },
+  { size: 9.4, rx: 2.5, opacity: 0.96, isHead: false },
+  { size: 8.4, rx: 2.3, opacity: 0.88, isHead: false },
+  { size: 7.4, rx: 2, opacity: 0.78, isHead: false },
+  { size: 6.2, rx: 1.8, opacity: 0.66, isHead: false },
+];
+
 // Fixed division colours (never shift with daily theme)
 const DIVISION_RED = "#C0392B";
 const DIVISION_CYAN = "#2A7F9E";
@@ -256,6 +270,82 @@ function buildDottedLedgerSpan(bank, { label, labelColor, value, x, endX, y, fon
   return `${labelPath}\n    ${dotsPath}\n    ${valuePath}`;
 }
 
+function fmtPct(p) {
+  return Number(p.toFixed(2));
+}
+
+function buildSegmentKeyframes(animName, path, segLag, gridX, gridY, pitch) {
+  const totalSteps = Math.max(1, path.length - 1);
+  const rawSamples = [];
+  for (let i = 0; i <= totalSteps; i += 1) {
+    const pt = path[Math.max(0, i - segLag)];
+    rawSamples.push({
+      t: (i / totalSteps) * ACTIVE_END_PCT,
+      x: Number((gridX + pt.c * pitch).toFixed(1)),
+      y: Number((gridY + pt.r * pitch).toFixed(1)),
+    });
+  }
+
+  // Compress intermediate collinear constant-velocity points to keep SVG compact
+  const kept = [rawSamples[0]];
+  for (let i = 1; i < rawSamples.length - 1; i += 1) {
+    const prev = kept[kept.length - 1];
+    const cur = rawSamples[i];
+    const next = rawSamples[i + 1];
+    const dt1 = cur.t - prev.t;
+    const dt2 = next.t - cur.t;
+    if (dt1 > 0 && dt2 > 0) {
+      const vx1 = (cur.x - prev.x) / dt1;
+      const vy1 = (cur.y - prev.y) / dt1;
+      const vx2 = (next.x - cur.x) / dt2;
+      const vy2 = (next.y - cur.y) / dt2;
+      if (Math.abs(vx1 - vx2) < 1e-4 && Math.abs(vy1 - vy2) < 1e-4) {
+        continue;
+      }
+    }
+    kept.push(cur);
+  }
+  if (rawSamples.length > 1) {
+    kept.push(rawSamples[rawSamples.length - 1]);
+  }
+
+  const endPt = kept[kept.length - 1];
+  const frames = kept.map((k) => `${fmtPct(k.t)}%{transform:translate(${k.x}px,${k.y}px)}`);
+  // Hold at middle while fading out, then snap cleanly back to start while hidden
+  frames.push(`${FADE_END_PCT + 1}%{transform:translate(${endPt.x}px,${endPt.y}px)}`);
+  frames.push(`96%,100%{transform:translate(${kept[0].x}px,${kept[0].y}px)}`);
+  return `@keyframes ${animName}{${frames.join("")}}`;
+}
+
+function buildSnakeElements(idPrefix, color, route, gridX, gridY, pitch) {
+  const cssParts = [];
+  const segRects = [];
+  const startPt = route.path[0];
+  const startX = Number((gridX + startPt.c * pitch).toFixed(1));
+  const startY = Number((gridY + startPt.r * pitch).toFixed(1));
+
+  // Render tail-to-head so the head always draws on top of trailing body segments
+  for (let segIdx = SNAKE_SEGMENTS.length - 1; segIdx >= 0; segIdx -= 1) {
+    const spec = SNAKE_SEGMENTS[segIdx];
+    const animName = `${idPrefix}s${segIdx}`;
+    const cls = `${idPrefix}-s${segIdx}`;
+    cssParts.push(buildSegmentKeyframes(animName, route.path, segIdx, gridX, gridY, pitch));
+    cssParts.push(
+      `.${cls}{transform:translate(${startX}px,${startY}px);animation:${animName} ${LOOP_DURATION_MS}ms linear infinite}`,
+    );
+
+    const offset = Number(((10 - spec.size) / 2).toFixed(2));
+    const headVisor = spec.isHead
+      ? `<rect x="3.5" y="3.5" width="3" height="3" rx="0.9" fill="#EFE3CC"/>`
+      : "";
+    segRects.push(
+      `<g class="${cls}"><rect x="${offset}" y="${offset}" width="${spec.size}" height="${spec.size}" rx="${spec.rx}" fill="${color}" opacity="${spec.opacity}"/>${headVisor}</g>`,
+    );
+  }
+
+  return { css: cssParts.join(""), markup: segRects.join("\n      ") };
+}
+
 function renderSvg(weeks, explicitTheme) {
   const themeName = resolveActiveTheme(explicitTheme);
   const theme = themesConfig.themes[themeName];
@@ -283,19 +373,54 @@ function renderSvg(weeks, explicitTheme) {
   const gridX = Number(((width - gridW) / 2).toFixed(1));
   const gridY = 66;
 
+  const redTotalSteps = Math.max(1, redRoute.path.length - 1);
+  const cyanTotalSteps = Math.max(1, cyanRoute.path.length - 1);
+
   const cellRects = [];
+  const cellCss = [];
+  let activeCellIdx = 0;
+
   for (let c = 0; c < numCols; c += 1) {
     for (let r = 0; r < 7; r += 1) {
       const cell = weeks[c][r];
       if (!cell) continue;
       const cx = Number((gridX + c * pitch).toFixed(1));
       const cy = Number((gridY + r * pitch).toFixed(1));
-      const fill = cell.level > 0 ? BRASS_LEVELS[cell.level] : EMPTY_CELL_FILL;
-      cellRects.push(
-        `<rect x="${cx}" y="${cy}" width="${cellSize}" height="${cellSize}" rx="2" fill="${fill}"/>`,
-      );
+      if (cell.level <= 0) {
+        cellRects.push(
+          `<rect x="${cx}" y="${cy}" width="${cellSize}" height="${cellSize}" rx="2" fill="${EMPTY_CELL_FILL}"/>`,
+        );
+        continue;
+      }
+
+      const key = `${c},${r}`;
+      const fill = BRASS_LEVELS[cell.level];
+      const isRed = c <= midCol;
+      const stepIdx = isRed ? redRoute.eatenAtStep.get(key) : cyanRoute.eatenAtStep.get(key);
+      const totalSteps = isRed ? redTotalSteps : cyanTotalSteps;
+
+      if (stepIdx !== undefined) {
+        const cls = `rc${activeCellIdx}`;
+        activeCellIdx += 1;
+        const eatPct = (stepIdx / totalSteps) * ACTIVE_END_PCT;
+        const holdPct = fmtPct(Math.max(0.1, eatPct - 0.15));
+        const gonePct = fmtPct(Math.min(FADE_START_PCT, eatPct + 0.65));
+        cellCss.push(
+          `@keyframes ${cls}{0%,${holdPct}%{fill:${fill}}${gonePct}%,95%{fill:${EMPTY_CELL_FILL}}98%,100%{fill:${fill}}}.${cls}{fill:${fill};animation:${cls} ${LOOP_DURATION_MS}ms linear infinite}`,
+        );
+        cellRects.push(
+          `<rect class="rs-cell ${cls}" x="${cx}" y="${cy}" width="${cellSize}" height="${cellSize}" rx="2"/>`,
+        );
+      } else {
+        cellRects.push(
+          `<rect x="${cx}" y="${cy}" width="${cellSize}" height="${cellSize}" rx="2" fill="${fill}"/>`,
+        );
+      }
     }
   }
+
+  const redSnake = buildSnakeElements("rsr", DIVISION_RED, redRoute, gridX, gridY, pitch);
+  const cyanSnake = buildSnakeElements("rsc", DIVISION_CYAN, cyanRoute, gridX, gridY, pitch);
 
   const headingPath = bank.addText(
     "CONTRIBUTION_GRAPH",
@@ -327,15 +452,7 @@ function renderSvg(weeks, explicitTheme) {
     fontSize: 12.5,
   });
 
-  // Static snake start markers (animation added in Phase 3)
-  const rStart = redRoute.path[0];
-  const cStart = cyanRoute.path[0];
-  const rX = Number((gridX + rStart.c * pitch).toFixed(1));
-  const rY = Number((gridY + rStart.r * pitch).toFixed(1));
-  const cX = Number((gridX + cStart.c * pitch).toFixed(1));
-  const cY = Number((gridY + cStart.r * pitch).toFixed(1));
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="CONTRIBUTION_GRAPH — RED ${redRoute.eatenCount}, CYAN ${cyanRoute.eatenCount}">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="CONTRIBUTION_GRAPH — RED ${redRoute.eatenCount}, CYAN ${cyanRoute.eatenCount}">
   <defs>
     <radialGradient id="rs-aura" cx="50%" cy="52%" r="55%">
       <stop offset="0%" stop-color="${theme.border}" stop-opacity="0.3"/>
@@ -356,6 +473,25 @@ function renderSvg(weeks, explicitTheme) {
     </filter>
     ${bank.renderDefs()}
   </defs>
+
+  <style>
+    .rs-snakes { animation: rsSnakesFade ${LOOP_DURATION_MS}ms linear infinite; }
+    .rs-progress-fill { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: rsProgressFill ${LOOP_DURATION_MS}ms linear infinite; }
+    @keyframes rsSnakesFade {
+      0% { opacity: 0; }
+      1.5%, ${FADE_START_PCT}% { opacity: 1; }
+      ${FADE_END_PCT}%, 100% { opacity: 0; }
+    }
+    @keyframes rsProgressFill {
+      0% { transform: scaleX(0); opacity: 1; }
+      ${ACTIVE_END_PCT}%, ${FADE_START_PCT}% { transform: scaleX(1); opacity: 1; }
+      ${FADE_END_PCT}%, 96% { transform: scaleX(1); opacity: 0; }
+      97%, 100% { transform: scaleX(0); opacity: 0; }
+    }
+    ${cellCss.join("")}
+    ${redSnake.css}
+    ${cyanSnake.css}
+  </style>
 
   <rect width="${width}" height="${height}" fill="#0F0D0C"/>
   <rect width="${width}" height="${height}" fill="url(#rs-aura)"/>
@@ -385,8 +521,14 @@ function renderSvg(weeks, explicitTheme) {
     ${cellRects.join("\n    ")}
   </g>
 
-  <rect x="${rX}" y="${rY}" width="${cellSize}" height="${cellSize}" rx="2.5" fill="${DIVISION_RED}"/>
-  <rect x="${cX}" y="${cY}" width="${cellSize}" height="${cellSize}" rx="2.5" fill="${DIVISION_CYAN}"/>
+  <g class="rs-snakes">
+    <g id="rs-snake-red">
+      ${redSnake.markup}
+    </g>
+    <g id="rs-snake-cyan">
+      ${cyanSnake.markup}
+    </g>
+  </g>
 
   <g id="rs-scoreboard">
     ${redLedger}
@@ -394,12 +536,19 @@ function renderSvg(weeks, explicitTheme) {
   </g>
 
   <rect x="44" y="191" width="672" height="6" rx="3" fill="#181110" stroke="${theme.border}" stroke-width="1"/>
-  <rect x="45" y="192" width="670" height="4" rx="2" fill="url(#rs-bar-grad)"/>
+  <rect class="rs-progress-fill" x="45" y="192" width="670" height="4" rx="2" fill="url(#rs-bar-grad)"/>
 </svg>
 `;
+
+  const bytes = Buffer.byteLength(svg, "utf8");
+  if (bytes > MAX_SVG_BYTES) {
+    throw new Error(`Generated github-snake-hud.svg exceeds ${MAX_SVG_BYTES} bytes (${bytes} bytes).`);
+  }
+  return svg;
 }
 
 module.exports = {
+  LOOP_DURATION_MS,
   DIVISION_RED,
   DIVISION_CYAN,
   BRASS_LEVELS,
