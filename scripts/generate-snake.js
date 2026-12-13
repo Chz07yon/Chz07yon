@@ -24,11 +24,11 @@ const FADE_START_PCT = 90;
 const FADE_END_PCT = 95;
 const MAX_SVG_BYTES = 150 * 1024;
 const SNAKE_SEGMENTS = [
-  { size: 11, rx: 3, opacity: 1, isHead: true },
-  { size: 9.4, rx: 2.5, opacity: 0.96, isHead: false },
-  { size: 8.4, rx: 2.3, opacity: 0.88, isHead: false },
-  { size: 7.4, rx: 2, opacity: 0.78, isHead: false },
-  { size: 6.2, rx: 1.8, opacity: 0.66, isHead: false },
+  { size: 11, rx: 3, opacity: 1 },
+  { size: 9.4, rx: 2.5, opacity: 0.96 },
+  { size: 8.4, rx: 2.3, opacity: 0.88 },
+  { size: 7.4, rx: 2, opacity: 0.78 },
+  { size: 6.2, rx: 1.8, opacity: 0.66 },
 ];
 
 // Empty dark ink cell + 4-level brass (#D4A62A) intensity ramp
@@ -59,15 +59,6 @@ function resolveActiveTheme(explicitTheme) {
     // Default to red if assets/theme is unavailable
   }
   return "red";
-}
-
-function lightenHex(hex, amount = 0.28) {
-  const clean = hex.replace(/^#/, "");
-  const r = parseInt(clean.slice(0, 2), 16);
-  const g = parseInt(clean.slice(2, 4), 16);
-  const b = parseInt(clean.slice(4, 6), 16);
-  const mix = (ch) => Math.min(255, Math.round(ch + (255 - ch) * amount));
-  return `#${[mix(r), mix(g), mix(b)].map((v) => v.toString(16).padStart(2, "0").toUpperCase()).join("")}`;
 }
 
 const CALENDAR_QUERY = `
@@ -153,85 +144,140 @@ function buildEmptyWeeks(numCols = 53) {
 }
 
 /**
- * Routes a single orthogonal snake from week 0 across the entire grid
- * (0 .. numCols - 1), sweeping every active column's contribution cells.
+ * Finds lowest-cost orthogonal path from start to any cell in targetsSet,
+ * routing around un-eaten higher-level contribution cells whenever possible.
+ */
+function findLowestCostPath(weeks, start, targetsSet, eatenSet) {
+  const numCols = weeks.length;
+  const numRows = 7;
+  const startKey = `${start.c},${start.r}`;
+  if (targetsSet.has(startKey)) {
+    return [start];
+  }
+
+  const dist = new Map([[startKey, 0]]);
+  const parent = new Map();
+  const queue = [{ c: start.c, r: start.r, d: 0 }];
+  const dirs = [
+    [1, 0],
+    [0, 1],
+    [-1, 0],
+    [0, -1],
+  ];
+
+  let bestTargetKey = null;
+  let bestDist = Infinity;
+
+  while (queue.length > 0) {
+    let minIdx = 0;
+    for (let i = 1; i < queue.length; i += 1) {
+      if (queue[i].d < queue[minIdx].d) minIdx = i;
+    }
+    const cur = queue.splice(minIdx, 1)[0];
+    const curKey = `${cur.c},${cur.r}`;
+    if (cur.d > (dist.get(curKey) ?? Infinity)) continue;
+    if (cur.d >= bestDist) break;
+
+    if (targetsSet.has(curKey)) {
+      bestTargetKey = curKey;
+      bestDist = cur.d;
+      break;
+    }
+
+    for (const [dc, dr] of dirs) {
+      const nc = cur.c + dc;
+      const nr = cur.r + dr;
+      if (nc < 0 || nc >= numCols || nr < 0 || nr >= numRows) continue;
+      const nKey = `${nc},${nr}`;
+      const cell = weeks[nc] && weeks[nc][nr];
+      const isUneatenHigher = cell && cell.level > 0 && !eatenSet.has(nKey) && !targetsSet.has(nKey);
+      const stepCost = isUneatenHigher ? 1000 : 1;
+      const nd = cur.d + stepCost;
+      if (nd < (dist.get(nKey) ?? Infinity)) {
+        dist.set(nKey, nd);
+        parent.set(nKey, curKey);
+        queue.push({ c: nc, r: nr, d: nd });
+      }
+    }
+  }
+
+  if (!bestTargetKey) return [start];
+
+  const rev = [];
+  let k = bestTargetKey;
+  while (k && k !== startKey) {
+    const [cStr, rStr] = k.split(",");
+    rev.push({ c: Number(cStr), r: Number(rStr) });
+    k = parent.get(k);
+  }
+  rev.push(start);
+  rev.reverse();
+  return rev;
+}
+
+/**
+ * Routes a single orthogonal snake starting at week 0 that eats lower
+ * contribution levels first (level 1 -> 2 -> 3 -> 4, and lower count first).
  */
 function buildSingleSnakeRoute(weeks) {
   const numCols = weeks.length;
   const startPos = { c: 0, r: 0 };
   const endPos = { c: numCols - 1, r: 3 };
   const pathPts = [{ c: startPos.c, r: startPos.r }];
-  let curC = startPos.c;
-  let curR = startPos.r;
-
-  function stepHoriz(targetC) {
-    while (curC !== targetC) {
-      curC += curC < targetC ? 1 : -1;
-      pathPts.push({ c: curC, r: curR });
-    }
-  }
-
-  function stepVert(targetR) {
-    while (curR !== targetR) {
-      curR += curR < targetR ? 1 : -1;
-      pathPts.push({ c: curC, r: curR });
-    }
-  }
-
-  for (let c = 0; c < numCols; c += 1) {
-    const col = weeks[c] || [];
-    const activeRows = [];
-    for (let r = 0; r < 7; r += 1) {
-      if (col[r] && col[r].level > 0) activeRows.push(r);
-    }
-    if (activeRows.length === 0) continue;
-
-    const minR = activeRows[0];
-    const maxR = activeRows[activeRows.length - 1];
-    const enterR = Math.abs(curR - minR) <= Math.abs(curR - maxR) ? minR : maxR;
-    const exitR = enterR === minR ? maxR : minR;
-
-    stepHoriz(c);
-    stepVert(enterR);
-    stepVert(exitR);
-  }
-
-  stepHoriz(endPos.c);
-  stepVert(endPos.r);
-
-  const cleanPath = [pathPts[0]];
-  for (let i = 1; i < pathPts.length; i += 1) {
-    const prev = cleanPath[cleanPath.length - 1];
-    const pt = pathPts[i];
-    if (pt.c !== prev.c || pt.r !== prev.r) {
-      cleanPath.push(pt);
-    }
-  }
+  let cur = { ...startPos };
 
   const eatenAtStep = new Map();
-  for (let stepIdx = 0; stepIdx < cleanPath.length; stepIdx += 1) {
-    const { c, r } = cleanPath[stepIdx];
-    const cell = weeks[c] && weeks[c][r];
-    if (cell && cell.level > 0) {
-      const key = `${c},${r}`;
-      if (!eatenAtStep.has(key)) {
-        eatenAtStep.set(key, stepIdx);
+  const eatenSet = new Set();
+
+  function appendSegment(segmentPts) {
+    for (let i = 1; i < segmentPts.length; i += 1) {
+      const prev = pathPts[pathPts.length - 1];
+      const pt = segmentPts[i];
+      if (pt.c !== prev.c || pt.r !== prev.r) {
+        pathPts.push(pt);
+        cur = { c: pt.c, r: pt.r };
       }
     }
   }
 
+  for (let level = 1; level <= 4; level += 1) {
+    const remaining = new Set();
+    for (let c = 0; c < numCols; c += 1) {
+      for (let r = 0; r < 7; r += 1) {
+        const cell = weeks[c] && weeks[c][r];
+        if (cell && cell.level === level) {
+          remaining.add(`${c},${r}`);
+        }
+      }
+    }
+
+    while (remaining.size > 0) {
+      const seg = findLowestCostPath(weeks, cur, remaining, eatenSet);
+      appendSegment(seg);
+      const arrivedKey = `${cur.c},${cur.r}`;
+      remaining.delete(arrivedKey);
+      if (!eatenSet.has(arrivedKey)) {
+        eatenSet.add(arrivedKey);
+        eatenAtStep.set(arrivedKey, pathPts.length - 1);
+      }
+    }
+  }
+
+  const exitSeg = findLowestCostPath(weeks, cur, new Set([`${endPos.c},${endPos.r}`]), eatenSet);
+  appendSegment(exitSeg);
+
   return {
-    path: cleanPath,
+    path: pathPts,
     eatenAtStep,
     eatenCount: eatenAtStep.size,
   };
 }
 
-function fmtPct(p) {
-  return Number(p.toFixed(2));
+function fmtPct(p, decimals = 2) {
+  return Number(p.toFixed(decimals));
 }
 
-function buildSegmentKeyframes(animName, routePath, segLag, gridX, gridY, pitch) {
+function buildSegmentKeyframes(animName, routePath, segLag, gridX, gridY, pitch, pctDecimals = 2) {
   const totalSteps = Math.max(1, routePath.length - 1);
   const rawSamples = [];
   for (let i = 0; i <= totalSteps; i += 1) {
@@ -266,55 +312,47 @@ function buildSegmentKeyframes(animName, routePath, segLag, gridX, gridY, pitch)
   }
 
   const endPt = kept[kept.length - 1];
-  const frames = kept.map((k) => `${fmtPct(k.t)}%{transform:translate(${k.x}px,${k.y}px)}`);
+  const frames = kept.map((k) => `${fmtPct(k.t, pctDecimals)}%{transform:translate(${k.x}px,${k.y}px)}`);
   frames.push(`${FADE_END_PCT + 1}%{transform:translate(${endPt.x}px,${endPt.y}px)}`);
   frames.push(`97%,100%{transform:translate(${kept[0].x}px,${kept[0].y}px)}`);
   return `@keyframes ${animName}{${frames.join("")}}`;
 }
 
-function buildSnakeElements(bodyColor, headColor, route, gridX, gridY, pitch) {
+function buildSnakeElements(snakeColor, route, gridX, gridY, pitch, segmentSpecs = SNAKE_SEGMENTS, pctDecimals = 2) {
   const cssParts = [];
   const segRects = [];
 
-  for (let segIdx = SNAKE_SEGMENTS.length - 1; segIdx >= 0; segIdx -= 1) {
-    const spec = SNAKE_SEGMENTS[segIdx];
+  for (let segIdx = segmentSpecs.length - 1; segIdx >= 0; segIdx -= 1) {
+    const spec = segmentSpecs[segIdx];
     const animName = `rss${segIdx}`;
     const cls = `rs-s${segIdx}`;
-    const staticIdx = Math.min(SNAKE_SEGMENTS.length - 1 - segIdx, route.path.length - 1);
+    const staticIdx = Math.min(segmentSpecs.length - 1 - segIdx, route.path.length - 1);
     const staticPt = route.path[Math.max(0, staticIdx)];
     const staticX = Number((gridX + staticPt.c * pitch).toFixed(1));
     const staticY = Number((gridY + staticPt.r * pitch).toFixed(1));
 
-    cssParts.push(buildSegmentKeyframes(animName, route.path, segIdx, gridX, gridY, pitch));
+    cssParts.push(buildSegmentKeyframes(animName, route.path, segIdx, gridX, gridY, pitch, pctDecimals));
     cssParts.push(
       `.${cls}{transform:translate(${staticX}px,${staticY}px);animation:${animName} ${LOOP_DURATION_MS}ms linear infinite}`,
     );
 
     const offset = Number(((10 - spec.size) / 2).toFixed(2));
-    const fill = spec.isHead ? headColor : bodyColor;
-    const headVisor = spec.isHead
-      ? `<rect x="3.5" y="3.5" width="3" height="3" rx="0.9" fill="#EFE3CC"/>`
-      : "";
     segRects.push(
-      `<g class="${cls}"><rect x="${offset}" y="${offset}" width="${spec.size}" height="${spec.size}" rx="${spec.rx}" fill="${fill}" opacity="${spec.opacity}"/>${headVisor}</g>`,
+      `<g class="${cls}"><rect x="${offset}" y="${offset}" width="${spec.size}" height="${spec.size}" rx="${spec.rx}" fill="${snakeColor}" opacity="${spec.opacity}"/></g>`,
     );
   }
 
   return { css: cssParts.join(""), markup: segRects.join("\n      ") };
 }
 
-function buildStaticSnakeMarkup(bodyColor, headColor, cells) {
+function buildStaticSnakeMarkup(snakeColor, cells) {
   const parts = [];
   for (let segIdx = SNAKE_SEGMENTS.length - 1; segIdx >= 0; segIdx -= 1) {
     const spec = SNAKE_SEGMENTS[segIdx];
     const pt = cells[Math.min(segIdx, cells.length - 1)];
     const offset = Number(((10 - spec.size) / 2).toFixed(2));
-    const fill = spec.isHead ? headColor : bodyColor;
-    const headVisor = spec.isHead
-      ? `<rect x="3.5" y="3.5" width="3" height="3" rx="0.9" fill="#EFE3CC"/>`
-      : "";
     parts.push(
-      `<g transform="translate(${pt.x},${pt.y})"><rect x="${offset}" y="${offset}" width="${spec.size}" height="${spec.size}" rx="${spec.rx}" fill="${fill}" opacity="${spec.opacity}"/>${headVisor}</g>`,
+      `<g transform="translate(${pt.x},${pt.y})"><rect x="${offset}" y="${offset}" width="${spec.size}" height="${spec.size}" rx="${spec.rx}" fill="${snakeColor}" opacity="${spec.opacity}"/></g>`,
     );
   }
   return parts.join("\n      ");
@@ -366,6 +404,10 @@ function assembleHudSvg({
       <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+    <filter id="rs-snake-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     ${bank.renderDefs()}
   </defs>
 ${styleBlock}
@@ -397,7 +439,7 @@ ${styleBlock}
     ${cellRects.join("\n    ")}
   </g>
 
-  <g${snakeClassAttr} id="rs-snake">
+  <g${snakeClassAttr} id="rs-snake" filter="url(#rs-snake-glow)">
     ${snakeMarkup}
   </g>
 
@@ -465,10 +507,16 @@ function renderSvg(weeks, explicitTheme) {
     }
   }
 
-  const headColor = lightenHex(theme.accent, 0.28);
-  const snake = buildSnakeElements(theme.accent, headColor, route, gridX, gridY, pitch);
+  const variants = [
+    { specs: SNAKE_SEGMENTS, pctDecimals: 2 },
+    { specs: [SNAKE_SEGMENTS[0], SNAKE_SEGMENTS[2], SNAKE_SEGMENTS[4]], pctDecimals: 1 },
+    { specs: [SNAKE_SEGMENTS[0], SNAKE_SEGMENTS[3]], pctDecimals: 1 },
+  ];
 
-  const styleBlock = `
+  for (const variant of variants) {
+    const snake = buildSnakeElements(theme.accent, route, gridX, gridY, pitch, variant.specs, variant.pctDecimals);
+
+    const styleBlock = `
   <style>
     .rs-snake { animation: rsSnakeFade ${LOOP_DURATION_MS}ms linear infinite; }
     .rs-progress-fill { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: rsProgressFill ${LOOP_DURATION_MS}ms linear infinite; }
@@ -498,24 +546,25 @@ function renderSvg(weeks, explicitTheme) {
   </style>
 `;
 
-  const svg = assembleHudSvg({
-    theme,
-    bank,
-    width,
-    height,
-    ariaLabel: `CONTRIBUTION_GRAPH — @${USERNAME} (${route.eatenCount} contributions)`,
-    styleBlock,
-    cellRects,
-    snakeMarkup: snake.markup,
-    snakeClassAttr: ' class="rs-snake"',
-    progressClassAttr: ' class="rs-progress-fill"',
-  });
+    const svg = assembleHudSvg({
+      theme,
+      bank,
+      width,
+      height,
+      ariaLabel: `CONTRIBUTION_GRAPH — @${USERNAME} (${route.eatenCount} contributions)`,
+      styleBlock,
+      cellRects,
+      snakeMarkup: snake.markup,
+      snakeClassAttr: ' class="rs-snake"',
+      progressClassAttr: ' class="rs-progress-fill"',
+    });
 
-  const bytes = Buffer.byteLength(svg, "utf8");
-  if (bytes > MAX_SVG_BYTES) {
-    throw new Error(`Generated github-snake-hud.svg exceeds ${MAX_SVG_BYTES} bytes (${bytes} bytes).`);
+    if (Buffer.byteLength(svg, "utf8") <= MAX_SVG_BYTES) {
+      return svg;
+    }
   }
-  return svg;
+
+  throw new Error(`Generated github-snake-hud.svg exceeds ${MAX_SVG_BYTES} bytes even after compacting segments.`);
 }
 
 function renderFallbackSvg(explicitTheme) {
@@ -548,8 +597,6 @@ function renderFallbackSvg(explicitTheme) {
     y: Number(gridY.toFixed(1)),
   }));
 
-  const headColor = lightenHex(theme.accent, 0.28);
-
   return assembleHudSvg({
     theme,
     bank,
@@ -558,7 +605,7 @@ function renderFallbackSvg(explicitTheme) {
     ariaLabel: `CONTRIBUTION_GRAPH — @${USERNAME}`,
     styleBlock: "",
     cellRects,
-    snakeMarkup: buildStaticSnakeMarkup(theme.accent, headColor, startCells),
+    snakeMarkup: buildStaticSnakeMarkup(theme.accent, startCells),
     snakeClassAttr: "",
     progressClassAttr: "",
   });
