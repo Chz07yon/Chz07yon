@@ -15,8 +15,8 @@
     <path id="tg12" d="M60 0L44 0L39-17L20-17L16 0L1 0L19-70L41-70L60 0ZM37-29L30-55L29-55L22-29L37-29Z"/>
   </defs>
   <rect width="760" height="44" fill="#0F0D0C"/>
-  <line x1="80" y1="22" x2="218" y2="22" stroke="#5A1A1A" stroke-width="1"/>
-  <line x1="542" y1="22" x2="680" y2="22" stroke="#5A1A1A" stroke-width="1"/>
+  <line x1="80" y1="22" x2="218" y2="22" stroke="#12394A" stroke-width="1"/>
+  <line x1="542" y1="22" x2="680" y2="22" stroke="#12394A" stroke-width="1"/>
   <rect x="229" y="19" width="5" height="5" transform="rotate(45 231.5 21.5)" fill="#D4A62A"/>
   <rect x="526" y="19" width="5" height="5" transform="rotate(45 528.5 21.5)" fill="#D4A62A"/>
   <g fill="#EFE3CC" transform="translate(253.9,27) scale(0.14)"><use xlink:href="#tg0"/><use xlink:href="#tg1" x="76"/><use xlink:href="#tg2" x="151"/><use xlink:href="#tg3" x="227"/><use xlink:href="#tg4" x="303"/><use xlink:href="#tg5" x="379"/><use xlink:href="#tg1" x="454"/><use xlink:href="#tg6" x="606"/><use xlink:href="#tg4" x="681"/><use xlink:href="#tg6" x="833"/><use xlink:href="#tg7" x="909"/><use xlink:href="#tg1" x="984"/><use xlink:href="#tg0" x="1136"/><use xlink:href="#tg4" x="1211"/><use xlink:href="#tg8" x="1287"/><use xlink:href="#tg9" x="1363"/><use xlink:href="#tg10" x="1439"/><use xlink:href="#tg11" x="1514"/><use xlink:href="#tg12" x="1590"/><use xlink:href="#tg3" x="1666"/><use xlink:href="#tg1" x="1741"/></g>

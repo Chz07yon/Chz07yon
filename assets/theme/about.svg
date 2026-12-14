@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="312" viewBox="0 0 760 312" role="img" aria-label="chris@redstudios:~/about — Chris profile terminal">
   <defs>
     <radialGradient id="term-aura" cx="50%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="#5A1A1A" stop-opacity="0.34"/>
+      <stop offset="0%" stop-color="#12394A" stop-opacity="0.34"/>
       <stop offset="65%" stop-color="#1A1110" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
@@ -14,7 +14,7 @@
       <stop offset="100%" stop-color="#15100F" stop-opacity="0.92"/>
     </linearGradient>
     <pattern id="term-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#5A1A1A" stroke-width="0.5" stroke-opacity="0.18"/>
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#12394A" stroke-width="0.5" stroke-opacity="0.18"/>
     </pattern>
     <filter id="gold-glow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
@@ -114,14 +114,14 @@
     <circle cx="14" cy="104" r="1.8"/><circle cx="746" cy="104" r="1.8"/>
   </g>
 
-  <rect x="22" y="16" width="716" height="280" rx="6" fill="url(#term-glass)" stroke="#5A1A1A" stroke-width="1"/>
+  <rect x="22" y="16" width="716" height="280" rx="6" fill="url(#term-glass)" stroke="#12394A" stroke-width="1"/>
   <rect x="22" y="16" width="716" height="280" rx="6" fill="url(#term-grid)" opacity="0.55"/>
 
   <path d="M 22 22 Q 22 16 28 16 L 732 16 Q 738 16 738 22 L 738 46 L 22 46 Z" fill="url(#titlebar-fill)"/>
-  <line x1="22" y1="46" x2="738" y2="46" stroke="#5A1A1A" stroke-width="1"/>
+  <line x1="22" y1="46" x2="738" y2="46" stroke="#12394A" stroke-width="1"/>
   <line x1="34" y1="17" x2="726" y2="17" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
 
-  <circle cx="42" cy="31" r="4.8" fill="#C0392B"/>
+  <circle cx="42" cy="31" r="4.8" fill="#2A7F9E"/>
   <circle cx="60" cy="31" r="4.8" fill="#D4A62A"/>
   <circle cx="78" cy="31" r="4.8" fill="#5FB36B"/>
   <g fill="#8a8a8a" transform="translate(284.7,34) scale(0.125)"><use xlink:href="#ag0"/><use xlink:href="#ag1" x="64"/><use xlink:href="#ag2" x="127"/><use xlink:href="#ag3" x="191"/><use xlink:href="#ag4" x="254"/><use xlink:href="#ag5" x="318"/><use xlink:href="#ag2" x="382"/><use xlink:href="#ag6" x="445"/><use xlink:href="#ag7" x="509"/><use xlink:href="#ag4" x="572"/><use xlink:href="#ag8" x="636"/><use xlink:href="#ag9" x="700"/><use xlink:href="#ag7" x="763"/><use xlink:href="#ag3" x="827"/><use xlink:href="#ag10" x="890"/><use xlink:href="#ag4" x="954"/><use xlink:href="#ag11" x="1018"/><use xlink:href="#ag12" x="1081"/><use xlink:href="#ag13" x="1145"/><use xlink:href="#ag14" x="1208"/><use xlink:href="#ag15" x="1272"/><use xlink:href="#ag10" x="1336"/><use xlink:href="#ag9" x="1399"/><use xlink:href="#ag8" x="1463"/></g>
@@ -159,7 +159,7 @@
   <g fill="#8a8a8a" transform="translate(138,267) scale(0.125)"><use xlink:href="#ag20"/></g>
   <g fill="#EFE3CC" transform="translate(154,267) scale(0.13)"><use xlink:href="#ag46"/><use xlink:href="#ag6" x="61"/><use xlink:href="#ag2" x="122"/><use xlink:href="#ag28" x="184"/><use xlink:href="#ag3" x="245"/><use xlink:href="#ag27" x="306"/><use xlink:href="#ag28" x="367"/><use xlink:href="#ag1" x="490"/><use xlink:href="#ag14" x="551"/><use xlink:href="#ag2" x="612"/><use xlink:href="#ag7" x="673"/><use xlink:href="#ag73" x="734"/><use xlink:href="#ag14" x="796"/><use xlink:href="#ag2" x="857"/><use xlink:href="#ag6" x="918"/><use xlink:href="#ag45" x="979"/><use xlink:href="#ag4" x="1102"/><use xlink:href="#ag10" x="1163"/><use xlink:href="#ag44" x="1224"/><use xlink:href="#ag8" x="1285"/><use xlink:href="#ag73" x="1346"/><use xlink:href="#ag14" x="1408"/><use xlink:href="#ag2" x="1469"/><use xlink:href="#ag6" x="1530"/><use xlink:href="#ag14" x="1652"/><use xlink:href="#ag27" x="1714"/><use xlink:href="#ag7" x="1775"/><use xlink:href="#ag33" x="1897"/><use xlink:href="#ag3" x="1958"/><use xlink:href="#ag4" x="2020"/><use xlink:href="#ag9" x="2081"/><use xlink:href="#ag14" x="2142"/><use xlink:href="#ag43" x="2203"/><use xlink:href="#ag4" x="2326"/><use xlink:href="#ag8" x="2387"/><use xlink:href="#ag10" x="2448"/><use xlink:href="#ag2" x="2509"/><use xlink:href="#ag41" x="2570"/><use xlink:href="#ag8" x="2632"/><use xlink:href="#ag6" x="2693"/><use xlink:href="#ag43" x="2754"/><use xlink:href="#ag43" x="2815"/><use xlink:href="#ag3" x="2876"/><use xlink:href="#ag27" x="2938"/><use xlink:href="#ag28" x="2999"/></g>
 
-  <line x1="44" y1="284" x2="716" y2="284" stroke="#5A1A1A" stroke-width="1" stroke-opacity="0.55"/>
-  <rect x="44" y="283" width="36" height="2" fill="#C0392B"/>
+  <line x1="44" y1="284" x2="716" y2="284" stroke="#12394A" stroke-width="1" stroke-opacity="0.55"/>
+  <rect x="44" y="283" width="36" height="2" fill="#2A7F9E"/>
   <rect x="698" y="283" width="18" height="2" fill="#D4A62A"/>
 </svg>
