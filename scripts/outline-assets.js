@@ -33,7 +33,7 @@ function writeSvg(filename, content) {
   }
 }
 
-function buildSectionBannerSvg(headingText, commandText) {
+function buildSectionBannerSvg(headingText, commandText, countText = "") {
   const bank = createGlyphBank("bn");
   const nameOpts = { font: "ibm-bold", x: 30, y: 25.5, fontSize: 16, letterSpacing: 1.5, anchor: "start" };
   const headingPath = bank.addText(headingText, nameOpts, { fill: "#EFE3CC" });
@@ -44,15 +44,26 @@ function buildSectionBannerSvg(headingText, commandText) {
     { font: "space-regular", x: cmdX, y: 25, fontSize: 10.5, letterSpacing: 0.45, anchor: "start" },
     { fill: "{{R55}}" },
   );
+  let countPath = "";
+  if (countText) {
+    const cmdW = measureTextWidth(commandText, { font: "space-regular", fontSize: 10.5, letterSpacing: 0.45 });
+    const countX = Math.round(cmdX + cmdW + 12);
+    countPath = `\n  ${bank.addText(
+      countText,
+      { font: "space-bold", x: countX, y: 25, fontSize: 10.5, letterSpacing: 0.45, anchor: "start" },
+      { fill: "{{R100}}" },
+    )}`;
+  }
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="40" viewBox="0 0 760 40" role="img" aria-label="${headingText} — ${commandText}">
+  const ariaLabel = countText ? `${headingText} — ${commandText} ${countText}` : `${headingText} — ${commandText}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="40" viewBox="0 0 760 40" role="img" aria-label="${ariaLabel}">
   <defs>
     ${bank.renderDefs()}
   </defs>
   <rect width="760" height="40" fill="#0F0D0C"/>
   <rect x="16" y="17" width="6" height="6" fill="{{R100}}"/>
   ${headingPath}
-  ${cmdPath}
+  ${cmdPath}${countPath}
 </svg>
 `;
 }
@@ -345,6 +356,82 @@ function buildAboutSvg() {
   <rect width="760" height="${totalH}" fill="#0F0D0C"/>
 ${spineSegments}
 ${rowsSvg}
+</svg>
+`;
+}
+
+function buildStackSvg() {
+  const bank = createGlyphBank("st");
+
+  const stackIcons = {
+    Arduino: `<path fill="#EFE3CC" d="M18.087 6.146c-.3 0-.607.017-.907.069-2.532.367-4.23 2.239-5.18 3.674-.95-1.435-2.648-3.307-5.18-3.674a6.5 6.5 0 0 0-.907-.069C2.648 6.146 0 8.77 0 12s2.656 5.854 5.913 5.854c.3 0 .607-.017.916-.069 2.531-.376 4.23-2.247 5.18-3.683.949 1.436 2.647 3.307 5.18 3.683.299.043.607.069.915.069C21.344 17.854 24 15.23 24 12s-2.656-5.854-5.913-5.854M6.53 15.734a4 4 0 0 1-.625.043c-2.148 0-3.889-1.7-3.889-3.777 0-2.085 1.749-3.777 3.898-3.777q.312.002.624.043c2.39.35 3.847 2.768 4.347 3.734-.508.974-1.974 3.384-4.355 3.734m11.558.043q-.312-.002-.624-.043c-2.39-.35-3.856-2.768-4.347-3.734.491-.966 1.957-3.384 4.347-3.734q.312-.041.624-.043c2.149 0 3.89 1.7 3.89 3.777 0 2.085-1.75 3.777-3.89 3.777m1.65-4.404v1.134h-1.205v1.182h-1.156v-1.182H16.17v-1.134h1.206V10.19h1.156v1.183zM4.246 12.498H7.82v-1.125H4.245v1.125z"/>`,
+    ESP32: `<path fill="#EFE3CC" d="M12.926 19.324a7.6 7.6 0 0 0-2.983-6.754 7.44 7.44 0 0 0-3.828-1.554.697.697 0 0 1-.606-.731.674.674 0 0 1 .743-.617 8.97 8.97 0 0 1 8 9.805 8 8 0 0 1-.298 1.542l1.989.56a11 11 0 0 0 1.714-.651 12 12 0 0 0 .217-2.343A12.57 12.57 0 0 0 7.212 6.171a5.5 5.5 0 0 0-2 0 4.35 4.35 0 0 0-2.16 1.337 4.274 4.274 0 0 0 1.909 6.856 10 10 0 0 0 1.074.195 4.01 4.01 0 0 1 3.337 3.954 3.97 3.97 0 0 1-.64 2.16l1.371.88a10 10 0 0 0 2.057.342 7.5 7.5 0 0 0 .754-2.628m.16 4.73A13.073 13.073 0 0 1 .001 10.983 12.98 12.98 0 0 1 3.83 1.737l.743.697a12.067 12.067 0 0 0 0 17.141 12.067 12.067 0 0 0 17.141 0l.697.697a12.97 12.97 0 0 1-9.336 3.726M24 10.993A10.993 10.993 0 0 0 12.949 0c-.389 0-.766 0-1.143.057l-.252.732a18.91 18.91 0 0 1 11.588 11.576l.731-.263c0-.366.069-.732.069-1.143m-1.269 5.165A17.53 17.53 0 0 0 7.818 1.27a11 11 0 0 0-2.457 1.77v1.635A13.92 13.92 0 0 1 19.268 18.57h1.634a11.7 11.7 0 0 0 1.771-2.446M7.92 17.884a1.691 1.691 0 1 1-1.69-1.691 1.69 1.69 0 0 1 1.69 1.691"/>`,
+    C: `<path fill="#EFE3CC" d="M12 1.2 21.35 6.6v10.8L12 22.8 2.65 17.4V6.6Z"/>${textToPathElement(
+      "C",
+      { font: "ibm-bold", x: 12, y: 17.3, fontSize: 15, anchor: "middle", precision: 2 },
+      { fill: "#0F0D0C" },
+    )}`,
+    Python: `<path fill="#EFE3CC" d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/>`,
+    TypeScript: `<path fill="#EFE3CC" d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.742 0-1.332.182-1.77.546-.439.364-.658.89-.658 1.577 0 .505.143.92.428 1.246.285.326.717.606 1.295.84l1.17.477c.925.374 1.624.854 2.097 1.44.473.586.71 1.32.71 2.2 0 1.092-.39 1.97-1.17 2.634-.78.664-1.83 1.002-3.15 1.002-.743 0-1.458-.088-2.146-.263a6.83 6.83 0 0 1-1.575-.544v-2.518c.552.345 1.144.603 1.778.773.633.17 1.238.255 1.815.255.78 0 1.396-.168 1.847-.505.451-.337.677-.822.677-1.455 0-.52-.163-.95-.49-1.29-.327-.34-.816-.628-1.468-.864l-1.15-.456c-1.956-.782-2.934-1.996-2.934-3.642 0-1.026.382-1.856 1.146-2.492.764-.636 1.76-0.954 2.988-.954zM9.54 9.87h3.361v11.85H10.45V12.78H7.311V9.87z"/>`,
+    JavaScript: `<rect width="22" height="22" x="1" y="1" rx="2" fill="#EFE3CC"/>${textToPathElement(
+      "JS",
+      { font: "ibm-bold", x: 21.2, y: 20.4, fontSize: 12, letterSpacing: -0.5, anchor: "end", precision: 2 },
+      { fill: "#0F0D0C" },
+    )}`,
+    HTML: `<path fill="#EFE3CC" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/>`,
+    Tailwind: `<path fill="#EFE3CC" d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zM6.001 12c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/>`,
+    Supabase: `<path fill="#EFE3CC" d="M21.362 9.354H12V.396a.396.396 0 0 0-.716-.233L2.203 12.424l-.401.562a1.04 1.04 0 0 0 .836 1.644H12v8.958c0 .332.394.503.628.267l9.102-9.227c.234-.237.234-.62 0-.854z"/>`,
+    Vercel: `<path fill="#EFE3CC" d="M12 2L22.5 20.5H1.5Z"/>`,
+    GitHub: `<path fill="#EFE3CC" fill-rule="evenodd" clip-rule="evenodd" d="M12 1.27a11 11 0 0 0-3.48 21.46c.55.1.73-.24.73-.53v-1.85c-3.03.66-3.67-1.45-3.67-1.45-.5-1.26-1.2-1.6-1.2-1.6-.98-.67.07-.66.07-.66 1.09.08 1.66 1.12 1.66 1.12.97 1.66 2.54 1.18 3.16.9.1-.7.38-1.18.69-1.45-2.42-.27-4.96-1.21-4.96-5.4 0-1.19.43-2.17 1.12-2.93-.11-.28-.49-1.39.11-2.89 0 0 .92-.3 3 1.12a10.4 10.4 0 0 1 5.46 0c2.08-1.42 3-1.12 3-1.12.6 1.5.22 2.61.11 2.89.7.76 1.12 1.74 1.12 2.93 0 4.2-2.55 5.12-4.98 5.39.39.34.74 1.01.74 2.04v3.02c0 .29.19.63.74.53A11 11 0 0 0 12 1.27z"/>`,
+  };
+
+  const rows = [
+    ["Arduino", "ESP32", "C", "Python", "MATLAB", "TypeScript", "JavaScript", "HTML"],
+    ["Tailwind", "Supabase", "Vercel", "GitHub", "Logisim", "Canva", "After Effects"],
+  ];
+
+  const rowTops = [16, 86];
+  const leftMargin = 16;
+  const usableW = 728;
+  const itemsSvg = rows
+    .map((row, rIdx) => {
+      const topY = rowTops[rIdx];
+      const step = usableW / row.length;
+      return row
+        .map((name, cIdx) => {
+          const cx = Number((leftMargin + step * (cIdx + 0.5)).toFixed(1));
+          const icon = stackIcons[name];
+          if (icon) {
+            const labelPath = bank.addText(
+              name,
+              { font: "space-regular", x: cx, y: topY + 40, fontSize: 10, letterSpacing: 0.2, anchor: "middle" },
+              { fill: "#EFE3CC" },
+            );
+            return `  <g transform="translate(${(cx - 12).toFixed(1)},${topY})">${icon}</g>\n  ${labelPath}`;
+          }
+          const textW = measureTextWidth(name, { font: "space-regular", fontSize: 10, letterSpacing: 0.2 });
+          const tagW = Math.ceil(textW + 16);
+          const tagH = 24;
+          const tagX = Number((cx - tagW / 2).toFixed(1));
+          const tagY = topY + 12;
+          const labelPath = bank.addText(
+            name,
+            { font: "space-regular", x: cx, y: tagY + 15.5, fontSize: 10, letterSpacing: 0.2, anchor: "middle" },
+            { fill: "#EFE3CC" },
+          );
+          return `  <rect x="${tagX}" y="${tagY}" width="${tagW}" height="${tagH}" rx="2" fill="none" stroke="{{R30}}" stroke-width="1"/>\n  ${labelPath}`;
+        })
+        .join("\n");
+    })
+    .join("\n");
+
+  const totalH = 148;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="${totalH}" viewBox="0 0 760 ${totalH}" role="img" aria-label="Tech Stack — 15 tools: Arduino, ESP32, C, Python, MATLAB, TypeScript, JavaScript, HTML, Tailwind, Supabase, Vercel, GitHub, Logisim, Canva, After Effects">
+  <defs>
+    ${bank.renderDefs()}
+  </defs>
+  <rect width="760" height="${totalH}" fill="#0F0D0C"/>
+${itemsSvg}
 </svg>
 `;
 }
@@ -873,13 +960,14 @@ writeSvg("tagline.svg", buildTaglineSvg());
 writeSvg("lets-build.svg", buildLetsBuildSvg());
 writeSvg("divider.svg", buildDividerSvg());
 writeSvg("about.svg", buildAboutSvg());
+writeSvg("stack.svg", buildStackSvg());
 writeSvg("lanes.svg", buildLanesSvg());
 writeSvg("projects.svg", buildProjectsFilmStripSvg());
 writeSvg("hackathons.svg", buildHackathonsSvg());
 writeSvg("footer.svg", buildFooterSvg());
 
 writeSvg("heading-about.svg", buildSectionBannerSvg("ABOUT_ME", "git log --graph"));
-writeSvg("heading-stack.svg", buildSectionBannerSvg("TECH_STACK", "ls ./tools"));
+writeSvg("heading-stack.svg", buildSectionBannerSvg("TECH_STACK", "ls ~/stack | wc -l", "15"));
 writeSvg("heading-stats.svg", buildSectionBannerSvg("GITHUB_STATS", "gh api telemetry"));
 writeSvg("heading-contrib.svg", buildSectionBannerSvg("CONTRIBUTION_GRAPH", "gh contribution --year"));
 writeSvg("heading-projects.svg", buildSectionBannerSvg("PROJECTS", "ls ./missions"));

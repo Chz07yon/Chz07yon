@@ -22,26 +22,9 @@
 
 <!-- ==================== TECH STACK ==================== -->
 
-<img src="assets/theme/heading-stack.svg" width="100%" alt="TECH_STACK — ls ./tools" />
+<img src="assets/theme/heading-stack.svg" width="100%" alt="TECH_STACK — ls ~/stack | wc -l 15" />
 
-<p>
-  <img src="https://img.shields.io/badge/Arduino-0F0D0C?style=for-the-badge&logo=arduino&logoColor=D4A62A" alt="Arduino" />
-  <img src="https://img.shields.io/badge/ESP32-0F0D0C?style=for-the-badge&logo=espressif&logoColor=D4A62A" alt="ESP32" />
-  <img src="https://img.shields.io/badge/C-0F0D0C?style=for-the-badge&logo=c&logoColor=D4A62A" alt="C" />
-  <img src="https://img.shields.io/badge/Python-0F0D0C?style=for-the-badge&logo=python&logoColor=D4A62A" alt="Python" />
-  <img src="https://img.shields.io/badge/TypeScript-0F0D0C?style=for-the-badge&logo=typescript&logoColor=D4A62A" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/JavaScript-0F0D0C?style=for-the-badge&logo=javascript&logoColor=D4A62A" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/HTML-0F0D0C?style=for-the-badge&logo=html5&logoColor=D4A62A" alt="HTML" />
-  <img src="https://img.shields.io/badge/MATLAB-0F0D0C?style=for-the-badge" alt="MATLAB" />
-  <br />
-  <img src="https://img.shields.io/badge/Tailwind%20CSS-0F0D0C?style=for-the-badge&logo=tailwindcss&logoColor=D4A62A" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Supabase-0F0D0C?style=for-the-badge&logo=supabase&logoColor=D4A62A" alt="Supabase" />
-  <img src="https://img.shields.io/badge/Vercel-0F0D0C?style=for-the-badge&logo=vercel&logoColor=D4A62A" alt="Vercel" />
-  <img src="https://img.shields.io/badge/GitHub-0F0D0C?style=for-the-badge&logo=github&logoColor=D4A62A" alt="GitHub" />
-  <img src="https://img.shields.io/badge/Logisim-0F0D0C?style=for-the-badge" alt="Logisim" />
-  <img src="https://img.shields.io/badge/Canva-0F0D0C?style=for-the-badge" alt="Canva" />
-  <img src="https://img.shields.io/badge/After%20Effects-0F0D0C?style=for-the-badge" alt="After Effects" />
-</p>
+<img src="assets/theme/stack.svg" width="100%" alt="Tech Stack — Arduino, ESP32, C, Python, MATLAB, TypeScript, JavaScript, HTML, Tailwind, Supabase, Vercel, GitHub, Logisim, Canva, After Effects" />
 
 <img src="assets/theme/divider.svg" width="100%" alt="" />
 
