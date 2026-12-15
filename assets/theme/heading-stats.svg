@@ -17,11 +17,11 @@
     <path id="bn14" d="M37 0L24 0L24-25L21-25L1-70L15-70L30-37L32-37L46-70L60-70L40-25L37-25L37 0Z"/>
   </defs>
   <rect width="1000" height="66" fill="#0F0D0C"/>
-  <line x1="32" y1="6" x2="968" y2="6" stroke="#5A1A1A" stroke-width="1"/>
-  <line x1="32" y1="60" x2="968" y2="60" stroke="#5A1A1A" stroke-width="1"/>
+  <line x1="32" y1="6" x2="968" y2="6" stroke="#12394A" stroke-width="1"/>
+  <line x1="32" y1="60" x2="968" y2="60" stroke="#12394A" stroke-width="1"/>
   <rect x="32" y="19" width="4" height="28" rx="1" fill="#D4A62A"/>
   <g fill="#EFE3CC" transform="translate(52,42) scale(0.25)"><use xlink:href="#bn0"/><use xlink:href="#bn1" x="71"/><use xlink:href="#bn2" x="142"/><use xlink:href="#bn3" x="214"/><use xlink:href="#bn4" x="285"/><use xlink:href="#bn5" x="356"/><use xlink:href="#bn6" x="427"/><use xlink:href="#bn7" x="498"/><use xlink:href="#bn2" x="570"/><use xlink:href="#bn8" x="641"/><use xlink:href="#bn2" x="712"/><use xlink:href="#bn7" x="783"/></g>
-  <rect x="851" y="19" width="113" height="26" rx="2" fill="#171211" stroke="#5A1A1A" stroke-width="1"/>
+  <rect x="851" y="19" width="113" height="26" rx="2" fill="#171211" stroke="#12394A" stroke-width="1"/>
   <g fill="#D4A62A" transform="translate(873.5,37) scale(0.12)"><use xlink:href="#bn9"/><use xlink:href="#bn10" x="72"/><use xlink:href="#bn11" x="144"/><use xlink:href="#bn10" x="216"/><use xlink:href="#bn12" x="288"/><use xlink:href="#bn10" x="360"/><use xlink:href="#bn9" x="432"/><use xlink:href="#bn13" x="504"/><use xlink:href="#bn14" x="576"/></g>
   <circle cx="964" cy="6" r="1.8" fill="#D4A62A"/>
   <circle cx="32" cy="60" r="1.8" fill="#D4A62A"/>

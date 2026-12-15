@@ -9,7 +9,10 @@
 
 const fs = require("fs");
 const path = require("path");
-const { textToPathElement, createGlyphBank } = require("./text-to-path");
+const { textToPathElement, createGlyphBank, measureTextWidth } = require("./text-to-path");
+const { renderDotMatrix } = require("./dot-matrix");
+
+const PORTRAIT_MATRIX_PATH = path.resolve(__dirname, "portrait-matrix.json");
 
 const ASSETS_DIR = path.resolve(__dirname, "..", "assets", "templates");
 fs.mkdirSync(ASSETS_DIR, { recursive: true });
@@ -84,187 +87,183 @@ function buildDividerSvg() {
 `;
 }
 
-function buildHeaderSvg() {
-  const bank = createGlyphBank("hg");
-  const heroPath = textToPathElement(
-    "CHRIS",
-    { font: "ibm-bold", x: 500, y: 116, fontSize: 64, letterSpacing: 14, anchor: "middle", precision: 2 },
-    { id: "hero-name", class: "name-fade", fill: "#EFE3CC" },
-  );
+function buildPortraitCells(matrix, cols, rows) {
+  const levels = [null, "{{R30}}", "{{R55}}", "{{R80}}", "{{R100}}"];
+  const groups = ["", "", "", "", ""];
 
+  for (let r = 0; r < rows; r += 1) {
+    const row = matrix[r];
+    const runs = [null, [], [], [], []];
+    let c = 0;
+    while (c < cols) {
+      const lvl = row[c];
+      if (lvl === 0) {
+        c += 1;
+        continue;
+      }
+      let end = c + 1;
+      while (end < cols && row[end] === lvl) {
+        end += 1;
+      }
+      let len = end - c;
+      let cur = c;
+      while (len > 0) {
+        if (len >= 8) {
+          runs[lvl].push([8, cur]);
+          cur += 8;
+          len -= 8;
+        } else if (len >= 4) {
+          runs[lvl].push([4, cur]);
+          cur += 4;
+          len -= 4;
+        } else if (len >= 2) {
+          runs[lvl].push([2, cur]);
+          cur += 2;
+          len -= 2;
+        } else {
+          runs[lvl].push([1, cur]);
+          cur += 1;
+          len -= 1;
+        }
+      }
+      c = end;
+    }
+
+    for (let lvl = 1; lvl <= 4; lvl += 1) {
+      const items = runs[lvl];
+      if (items.length === 0) continue;
+      if (items.length >= 5) {
+        groups[lvl] += `<g transform="translate(0,${r})">` + items.map(([k, x]) => `<use href="#p${k}" x="${x}"/>`).join("") + `</g>`;
+      } else {
+        groups[lvl] += items.map(([k, x]) => `<use href="#p${k}" x="${x}" y="${r}"/>`).join("");
+      }
+    }
+  }
+
+  return levels
+    .slice(1)
+    .map((fill, idx) => `  <g transform="translate(16,16) scale(4)" fill="${fill}">${groups[idx + 1]}</g>`)
+    .join("\n");
+}
+
+function buildHeaderSvg() {
+  const portraitData = JSON.parse(fs.readFileSync(PORTRAIT_MATRIX_PATH, "utf8"));
+  const { cols, rows, matrix } = portraitData;
+  const portraitLayers = buildPortraitCells(matrix, cols, rows);
+
+  // Build unit strips for 1/2/4/8 rounded-square LED cells (unit grid 1x1 -> scale(4) = 3.2px cell, 0.8px gap)
+  const p1 = `<rect id="p1" width="0.8" height="0.8" rx="0.175"/>`;
+  const p2 = `<g id="p2">${[0, 1].map((i) => `<rect x="${i}" width="0.8" height="0.8" rx="0.175"/>`).join("")}</g>`;
+  const p4 = `<g id="p4">${[0, 1, 2, 3].map((i) => `<rect x="${i}" width="0.8" height="0.8" rx="0.175"/>`).join("")}</g>`;
+  const p8 = `<g id="p8">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<rect x="${i}" width="0.8" height="0.8" rx="0.175"/>`).join("")}</g>`;
+
+  const dm = renderDotMatrix({
+    text: "CHRIS",
+    x: 244,
+    y: 34,
+    cellSize: 12.0,
+    pitch: 15.2,
+    rx: 2.5,
+    onFill: "#EFE3CC",
+    offFill: "{{R12}}",
+    gapCols: 1,
+    padCols: 1,
+    padRows: 1,
+    patternId: "hd-dm12",
+    unitId: "hd-dc",
+  });
+
+  const bank = createGlyphBank("hg");
   const subtitlePaths = bank.addSpans(
     [
       { text: "ECE \u00B7 EMBEDDED \u00B7 CREATIVE STUDIO \u00B7 THE ", fill: "#EFE3CC" },
-      { text: "RED", fill: "#C0392B", font: "space-bold" },
+      { text: "RED", fill: "#E30202", font: "space-bold" },
       { text: " STUDIOS", fill: "#EFE3CC" },
     ],
-    { x: 500, y: 166, anchor: "middle", defaultFont: "space-regular", defaultSize: 11.5, defaultSpacing: 1.8 },
+    { x: 258, y: 210, anchor: "start", defaultFont: "space-regular", defaultSize: 13.4, defaultSpacing: 0.35 },
   );
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-label="CHRIS — ECE · EMBEDDED · CREATIVE STUDIO · THE RED STUDIOS">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="256" viewBox="0 0 760 256" role="img" aria-label="CHRIS — ECE · EMBEDDED · CREATIVE STUDIO · THE RED STUDIOS">
   <defs>
-    <radialGradient id="bg-aura" cx="50%" cy="48%" r="55%">
-      <stop offset="0%" stop-color="{{BORDER}}" stop-opacity="0.42"/>
-      <stop offset="55%" stop-color="#261110" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="name-aura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{{ACCENT}}" stop-opacity="0.17"/>
-      <stop offset="55%" stop-color="{{BORDER}}" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="glass-fill" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1E1513" stop-opacity="0.72"/>
-      <stop offset="45%" stop-color="#14100E" stop-opacity="0.64"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0.78"/>
-    </linearGradient>
-    <pattern id="hud-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="{{BORDER}}" stroke-width="0.5" stroke-opacity="0.24"/>
+    ${p1}
+    ${p2}
+    ${p4}
+    ${p8}
+    <pattern id="hd-led12" x="16" y="16" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="3.2" height="3.2" rx="0.7" fill="{{R12}}"/>
     </pattern>
-    <filter id="gold-glow" x="-15%" y="-15%" width="130%" height="130%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="red-neon-pulse" x="-20%" y="-40%" width="140%" height="180%">
-      <feFlood flood-color="{{ACCENT}}" flood-opacity="1" result="red"/>
-      <feComposite in="red" in2="SourceAlpha" operator="in" result="redMask"/>
-      <feGaussianBlur in="redMask" stdDeviation="5.5" result="outerBlur"/>
-      <feGaussianBlur in="redMask" stdDeviation="1.8" result="innerBlur"/>
-      <feMerge result="combinedBlur"><feMergeNode in="outerBlur"/><feMergeNode in="innerBlur"/></feMerge>
-      <feComposite in="combinedBlur" in2="SourceAlpha" operator="out"/>
-    </filter>
+    ${dm.defs}
     ${bank.renderDefs()}
   </defs>
-
-  <style>
-    .trace-long { stroke-dasharray: 334; stroke-dashoffset: 334; animation: drawLong 9s ease-in-out infinite; }
-    .trace-mid { stroke-dasharray: 178; stroke-dashoffset: 178; animation: drawMid 9s ease-in-out infinite; }
-    .trace-short { stroke-dasharray: 104; stroke-dashoffset: 104; animation: drawShort 9s ease-in-out infinite; }
-    .trace-center { stroke-dasharray: 170; stroke-dashoffset: 170; animation: drawCenter 9s ease-in-out infinite; }
-    .trace-nodes { opacity: 0.25; animation: nodesPulse 9s ease-in-out infinite; }
-    .name-fade { opacity: 0.2; animation: nameReveal 9s ease-in-out infinite; }
-    .name-glow { opacity: 0.08; animation: redNeonPulse 9s ease-in-out infinite; }
-
-    @keyframes drawLong {
-      0%   { stroke-dashoffset: 334; opacity: 0.35; }
-      20%  { stroke-dashoffset: 0;   opacity: 1; }
-      86%  { stroke-dashoffset: 0;   opacity: 1; }
-      94%  { stroke-dashoffset: 0;   opacity: 0.25; }
-      100% { stroke-dashoffset: 334; opacity: 0.25; }
-    }
-    @keyframes drawMid {
-      0%, 4% { stroke-dashoffset: 178; opacity: 0.25; }
-      22%    { stroke-dashoffset: 0;   opacity: 1; }
-      86%    { stroke-dashoffset: 0;   opacity: 1; }
-      94%    { stroke-dashoffset: 0;   opacity: 0.2; }
-      100%   { stroke-dashoffset: 178; opacity: 0.2; }
-    }
-    @keyframes drawShort {
-      0%, 2% { stroke-dashoffset: 104; opacity: 0.25; }
-      18%    { stroke-dashoffset: 0;   opacity: 1; }
-      86%    { stroke-dashoffset: 0;   opacity: 1; }
-      94%    { stroke-dashoffset: 0;   opacity: 0.2; }
-      100%   { stroke-dashoffset: 104; opacity: 0.2; }
-    }
-    @keyframes drawCenter {
-      0%, 6% { stroke-dashoffset: 170; opacity: 0.25; }
-      24%    { stroke-dashoffset: 0;   opacity: 1; }
-      86%    { stroke-dashoffset: 0;   opacity: 1; }
-      94%    { stroke-dashoffset: 0;   opacity: 0.2; }
-      100%   { stroke-dashoffset: 170; opacity: 0.2; }
-    }
-    @keyframes nodesPulse {
-      0%, 16%   { opacity: 0.25; }
-      26%, 86%  { opacity: 1; }
-      94%, 100% { opacity: 0.2; }
-    }
-    @keyframes nameReveal {
-      0%        { opacity: 0.2; }
-      20%, 86%  { opacity: 1; }
-      94%, 100% { opacity: 0.2; }
-    }
-    @keyframes redNeonPulse {
-      0%        { opacity: 0.08; }
-      22%       { opacity: 0.32; }
-      42%       { opacity: 0.5; }
-      58%       { opacity: 0.22; }
-      74%       { opacity: 0.48; }
-      86%       { opacity: 0.3; }
-      94%, 100% { opacity: 0.08; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .trace-long, .trace-mid, .trace-short, .trace-center, .trace-nodes, .name-fade, .name-glow {
-        animation: none !important;
-        stroke-dashoffset: 0 !important;
-      }
-      .trace-long, .trace-mid, .trace-short, .trace-center, .trace-nodes, .name-fade { opacity: 1 !important; }
-      .name-glow { opacity: 0.4 !important; }
-    }
-  </style>
-
-  <rect width="1000" height="240" fill="#0F0D0C"/>
-  <rect width="1000" height="240" fill="url(#bg-aura)"/>
-
-  <rect x="36" y="24" width="928" height="192" rx="3" fill="url(#glass-fill)" stroke="{{BORDER}}" stroke-width="1"/>
-  <rect x="36" y="24" width="928" height="192" rx="3" fill="url(#hud-grid)" opacity="0.65"/>
-  <rect x="44" y="32" width="912" height="176" rx="2" fill="none" stroke="#8a8a8a" stroke-opacity="0.14" stroke-width="1"/>
-  <line x1="56" y1="25" x2="944" y2="25" stroke="#EFE3CC" stroke-opacity="0.09" stroke-width="1"/>
-
-  <g stroke="#8a8a8a" stroke-opacity="0.35" stroke-width="1">
-    <line x1="48" y1="120" x2="64" y2="120"/><line x1="936" y1="120" x2="952" y2="120"/>
-    <line x1="500" y1="24" x2="500" y2="31"/><line x1="500" y1="209" x2="500" y2="216"/>
-  </g>
-
-  <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">
-    <path d="M 16 44 L 16 12 L 48 12"/><path d="M 952 12 L 984 12 L 984 44"/>
-    <path d="M 16 196 L 16 228 L 48 228"/><path d="M 952 228 L 984 228 L 984 196"/>
-  </g>
-  <g fill="none" stroke="#D4A62A" stroke-width="1" stroke-opacity="0.55">
-    <path d="M 24 36 L 24 20 L 40 20"/><path d="M 960 20 L 976 20 L 976 36"/>
-    <path d="M 24 204 L 24 220 L 40 220"/><path d="M 960 220 L 976 220 L 976 204"/>
-  </g>
-
-  <g fill="none" stroke="#D4A62A" stroke-linecap="round" stroke-linejoin="round" filter="url(#gold-glow)">
-    <path class="trace-long" stroke-width="1.3" d="M 54 16 L 220 16 L 236 32 L 380 32"/>
-    <path class="trace-long" stroke-width="1.3" d="M 946 16 L 780 16 L 764 32 L 620 32"/>
-    <path class="trace-long" stroke-width="1.3" d="M 54 224 L 220 224 L 236 208 L 380 208"/>
-    <path class="trace-long" stroke-width="1.3" d="M 946 224 L 780 224 L 764 208 L 620 208"/>
-    <path class="trace-mid" stroke-width="1" stroke-opacity="0.75" d="M 88 24 L 160 24 L 172 36 L 260 36"/>
-    <path class="trace-mid" stroke-width="1" stroke-opacity="0.75" d="M 912 24 L 840 24 L 828 36 L 740 36"/>
-    <path class="trace-mid" stroke-width="1" stroke-opacity="0.75" d="M 88 216 L 160 216 L 172 204 L 260 204"/>
-    <path class="trace-mid" stroke-width="1" stroke-opacity="0.75" d="M 912 216 L 840 216 L 828 204 L 740 204"/>
-    <path class="trace-short" stroke-width="1.2" d="M 20 50 L 20 96 L 36 112 L 36 146"/>
-    <path class="trace-short" stroke-width="1.2" d="M 980 50 L 980 96 L 964 112 L 964 146"/>
-    <path class="trace-center" stroke-width="1.1" d="M 420 20 L 456 20 L 466 30 L 534 30 L 544 20 L 580 20"/>
-    <path class="trace-center" stroke-width="1.1" d="M 420 220 L 456 220 L 466 210 L 534 210 L 544 220 L 580 220"/>
-  </g>
-
-  <g class="trace-nodes" fill="#D4A62A" filter="url(#gold-glow)">
-    <circle cx="380" cy="32" r="2.3"/><circle cx="620" cy="32" r="2.3"/>
-    <circle cx="380" cy="208" r="2.3"/><circle cx="620" cy="208" r="2.3"/>
-    <circle cx="260" cy="36" r="1.8"/><circle cx="740" cy="36" r="1.8"/>
-    <circle cx="260" cy="204" r="1.8"/><circle cx="740" cy="204" r="1.8"/>
-    <circle cx="36" cy="146" r="2"/><circle cx="964" cy="146" r="2"/>
-    <circle cx="420" cy="20" r="1.8"/><circle cx="580" cy="20" r="1.8"/>
-    <circle cx="420" cy="220" r="1.8"/><circle cx="580" cy="220" r="1.8"/>
-  </g>
-
-  <ellipse class="name-fade" cx="500" cy="100" rx="220" ry="42" fill="url(#name-aura)"/>
-
-  <!-- Hero name path (re-run npm run outline after editing scripts/outline-assets.js) -->
-  ${heroPath}
-  <use href="#hero-name" xlink:href="#hero-name" class="name-glow" filter="url(#red-neon-pulse)"/>
-
-  <g class="name-fade">
-    <rect x="170" y="146" width="660" height="32" rx="2" fill="#161110" fill-opacity="0.86" stroke="{{BORDER}}" stroke-width="1"/>
-    <line x1="170" y1="146" x2="170" y2="178" stroke="{{ACCENT}}" stroke-width="2"/>
-    <line x1="830" y1="146" x2="830" y2="178" stroke="#2A7F9E" stroke-width="2"/>
-    <rect x="174" y="150" width="3" height="3" fill="#D4A62A"/>
-    <rect x="823" y="171" width="3" height="3" fill="#D4A62A"/>
-    ${subtitlePaths}
-  </g>
+  <rect width="760" height="256" fill="#0F0D0C"/>
+  <rect x="16" y="16" width="192" height="224" fill="url(#hd-led12)"/>
+${portraitLayers}
+  ${dm.markup}
+  <line x1="244" y1="186" x2="742" y2="186" stroke="{{R30}}" stroke-width="1"/>
+  <rect x="244" y="202" width="6" height="6" fill="{{R100}}"/>
+  ${subtitlePaths}
 </svg>
 `;
+}
+
+const SOCIAL_ICONS = {
+  instagram: `<g transform="translate(0,0)" fill="none" stroke="#EFE3CC" stroke-width="1.35">
+    <rect x="1.5" y="1.5" width="11" height="11" rx="3"/>
+    <circle cx="7" cy="7" r="2.7"/>
+    <circle cx="10.1" cy="3.9" r="0.75" fill="#EFE3CC" stroke="none"/>
+  </g>`,
+  linkedin: `<g transform="translate(0,0)" fill="#EFE3CC">
+    <rect x="1.5" y="1.5" width="11" height="11" rx="2" fill="none" stroke="#EFE3CC" stroke-width="1.3"/>
+    <rect x="3.9" y="5.7" width="1.45" height="4.4"/>
+    <circle cx="4.62" cy="4.25" r="0.85"/>
+    <path d="M 6.7 5.7 H 8.1 V 6.45 C 8.45 5.95 9.05 5.6 9.75 5.6 C 10.9 5.6 11.4 6.35 11.4 7.6 V 10.1 H 9.95 V 7.85 C 9.95 7.2 9.7 6.8 9.15 6.8 C 8.55 6.8 8.15 7.25 8.15 7.9 V 10.1 H 6.7 Z"/>
+  </g>`,
+  email: `<g transform="translate(0,0)" fill="none" stroke="#EFE3CC" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1.2" y="2.6" width="11.6" height="8.8" rx="1.5"/>
+    <path d="M 1.7 3.2 L 7 7.6 L 12.3 3.2"/>
+  </g>`,
+  github: `<path fill="#EFE3CC" fill-rule="evenodd" clip-rule="evenodd" transform="translate(0.5,0.5) scale(0.5417)" d="M12 1.27a11 11 0 0 0-3.48 21.46c.55.1.73-.24.73-.53v-1.85c-3.03.66-3.67-1.45-3.67-1.45-.5-1.26-1.2-1.6-1.2-1.6-.98-.67.07-.66.07-.66 1.09.08 1.66 1.12 1.66 1.12.97 1.66 2.54 1.18 3.16.9.1-.7.38-1.18.69-1.45-2.42-.27-4.96-1.21-4.96-5.4 0-1.19.43-2.17 1.12-2.93-.11-.28-.49-1.39.11-2.89 0 0 .92-.3 3 1.12a10.4 10.4 0 0 1 5.46 0c2.08-1.42 3-1.12 3-1.12.6 1.5.22 2.61.11 2.89.7.76 1.12 1.74 1.12 2.93 0 4.2-2.55 5.12-4.98 5.39.39.34.74 1.01.74 2.04v3.02c0 .29.19.63.74.53A11 11 0 0 0 12 1.27z"/>`,
+};
+
+function buildButtonSvg(filename, iconKey, spans, ariaLabel) {
+  const font = "space-bold";
+  const fontSize = 11.2;
+  const letterSpacing = 0.55;
+  const fullText = spans.map((s) => s.text).join("");
+  const textW = measureTextWidth(fullText, { font, fontSize, letterSpacing });
+  const padX = 11;
+  const iconW = 14;
+  const gap = 7;
+  const width = Math.ceil(padX * 2 + iconW + gap + textW);
+  const height = 30;
+  const iconY = 8;
+  const textX = padX + iconW + gap;
+  const textY = 19;
+
+  const bank = createGlyphBank("bt");
+  const labelPaths = bank.addSpans(spans, {
+    x: textX,
+    y: textY,
+    anchor: "start",
+    defaultFont: font,
+    defaultSize: fontSize,
+    defaultSpacing: letterSpacing,
+  });
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${ariaLabel}">
+  <defs>
+    ${bank.renderDefs()}
+  </defs>
+  <rect width="${width}" height="${height}" fill="#0F0D0C"/>
+  <g transform="translate(${padX},${iconY})">
+    ${SOCIAL_ICONS[iconKey]}
+  </g>
+  ${labelPaths}
+  <rect x="${padX}" y="25" width="4" height="4" fill="{{R100}}"/>
+  <line x1="${padX + 6}" y1="27" x2="${width - padX}" y2="27" stroke="{{R30}}" stroke-width="1"/>
+</svg>
+`;
+  writeSvg(filename, svg);
 }
 
 function buildAboutSvg() {
@@ -905,6 +904,20 @@ function buildLetsBuildSvg() {
 }
 
 writeSvg("header.svg", buildHeaderSvg());
+buildButtonSvg("btn-instagram.svg", "instagram", [{ text: "Instagram", fill: "#EFE3CC" }], "Instagram");
+buildButtonSvg(
+  "btn-red-studios.svg",
+  "instagram",
+  [
+    { text: "THE ", fill: "#EFE3CC" },
+    { text: "RED", fill: "#E30202" },
+    { text: " STUDIOS", fill: "#EFE3CC" },
+  ],
+  "THE RED STUDIOS Instagram",
+);
+buildButtonSvg("btn-linkedin.svg", "linkedin", [{ text: "LinkedIn", fill: "#EFE3CC" }], "LinkedIn");
+buildButtonSvg("btn-email.svg", "email", [{ text: "Email", fill: "#EFE3CC" }], "Email");
+buildButtonSvg("btn-github.svg", "github", [{ text: "GitHub", fill: "#EFE3CC" }], "GitHub");
 writeSvg("tagline.svg", buildTaglineSvg());
 writeSvg("lets-build.svg", buildLetsBuildSvg());
 writeSvg("divider.svg", buildDividerSvg());

@@ -17,11 +17,11 @@
     <path id="bn14" d="M32 1L32 1Q22 1 16-2Q10-5 7-11Q4-17 4-24L4-24L4-27L17-27L17-25Q17-19 21-15Q24-11 32-11L32-11Q38-11 41-14Q44-16 44-20L44-20Q44-22 43-24Q41-26 39-27Q36-29 30-30L30-30Q23-31 18-33Q12-36 9-40Q6-44 6-51L6-51L6-51Q6-57 9-62Q12-66 17-69Q23-71 30-71L30-71Q39-71 44-68Q50-65 53-60Q56-56 56-50L56-50L56-46L43-46L43-49Q43-53 39-56Q36-59 30-59L30-59Q25-59 22-57Q19-55 19-51L19-51Q19-48 23-46Q26-43 34-42L34-42Q45-40 51-35Q57-30 57-21L57-21L57-20Q57-10 50-4Q43 1 32 1Z"/>
   </defs>
   <rect width="1000" height="66" fill="#0F0D0C"/>
-  <line x1="32" y1="6" x2="968" y2="6" stroke="#5A1A1A" stroke-width="1"/>
-  <line x1="32" y1="60" x2="968" y2="60" stroke="#5A1A1A" stroke-width="1"/>
+  <line x1="32" y1="6" x2="968" y2="6" stroke="#12394A" stroke-width="1"/>
+  <line x1="32" y1="60" x2="968" y2="60" stroke="#12394A" stroke-width="1"/>
   <rect x="32" y="19" width="4" height="28" rx="1" fill="#D4A62A"/>
   <g fill="#EFE3CC" transform="translate(52,42) scale(0.25)"><use xlink:href="#bn0"/><use xlink:href="#bn1" x="71"/><use xlink:href="#bn2" x="142"/><use xlink:href="#bn3" x="214"/><use xlink:href="#bn1" x="285"/><use xlink:href="#bn4" x="356"/><use xlink:href="#bn0" x="427"/><use xlink:href="#bn5" x="498"/><use xlink:href="#bn6" x="570"/><use xlink:href="#bn7" x="641"/><use xlink:href="#bn8" x="712"/><use xlink:href="#bn5" x="783"/><use xlink:href="#bn9" x="854"/></g>
-  <rect x="876" y="19" width="88" height="26" rx="2" fill="#171211" stroke="#5A1A1A" stroke-width="1"/>
+  <rect x="876" y="19" width="88" height="26" rx="2" fill="#171211" stroke="#12394A" stroke-width="1"/>
   <g fill="#D4A62A" transform="translate(899.4,37) scale(0.12)"><use xlink:href="#bn10"/><use xlink:href="#bn11" x="72"/><use xlink:href="#bn10" x="144"/><use xlink:href="#bn12" x="216"/><use xlink:href="#bn13" x="288"/><use xlink:href="#bn14" x="360"/></g>
   <circle cx="964" cy="6" r="1.8" fill="#D4A62A"/>
   <circle cx="32" cy="60" r="1.8" fill="#D4A62A"/>

@@ -23,7 +23,9 @@ ASSETS_DIR = ROOT / "assets"
 
 
 TOKEN_PATTERN = re.compile(r"\{\{[^}]+\}\}")
-ALLOWED_TOKENS = {"{{ACCENT}}", "{{BORDER}}"}
+RAMP_TOKENS = ("{{R12}}", "{{R30}}", "{{R55}}", "{{R80}}", "{{R100}}")
+TRANSITIONAL_TOKENS = ("{{ACCENT}}", "{{BORDER}}")
+ALLOWED_TOKENS = set(RAMP_TOKENS) | set(TRANSITIONAL_TOKENS)
 
 
 def load_theme_config() -> dict:
@@ -34,13 +36,21 @@ def load_themes() -> dict[str, dict]:
     return load_theme_config()["themes"]
 
 
-def render_template(raw: str, accent: str, border: str, name: str) -> str:
+def render_template(raw: str, theme: dict, name: str) -> str:
     found_tokens = set(TOKEN_PATTERN.findall(raw))
     disallowed = found_tokens - ALLOWED_TOKENS
     if disallowed:
-        raise ValueError(f"{name}: disallowed template token(s) {sorted(disallowed)}; only {{ACCENT}} and {{BORDER}} may vary.")
+        raise ValueError(f"{name}: disallowed template token(s) {sorted(disallowed)}.")
 
-    rendered = raw.replace("{{ACCENT}}", accent).replace("{{BORDER}}", border)
+    rendered = (
+        raw.replace("{{R12}}", theme["r12"])
+        .replace("{{R30}}", theme["r30"])
+        .replace("{{R55}}", theme["r55"])
+        .replace("{{R80}}", theme["r80"])
+        .replace("{{R100}}", theme["r100"])
+        .replace("{{ACCENT}}", theme["accent"])
+        .replace("{{BORDER}}", theme["border"])
+    )
     if re.search(r"<text\b", rendered, re.IGNORECASE):
         raise ValueError(f"{name}: <text> element found; all text must be outlined paths.")
     if "{{" in rendered or "}}" in rendered:
@@ -50,7 +60,7 @@ def render_template(raw: str, accent: str, border: str, name: str) -> str:
 
 
 def verify_theme_parity(config: dict | None = None) -> int:
-    """Verify assets/red and assets/cyan differ only in {{ACCENT}} and {{BORDER}}."""
+    """Verify assets/red and assets/cyan differ only in approved theme tokens."""
     if config is None:
         config = load_theme_config()
     themes = config["themes"]
@@ -59,6 +69,11 @@ def verify_theme_parity(config: dict | None = None) -> int:
     cyan_theme = themes["cyan"]
 
     expected_pairs = {
+        (red_theme["r12"], cyan_theme["r12"]),
+        (red_theme["r30"], cyan_theme["r30"]),
+        (red_theme["r55"], cyan_theme["r55"]),
+        (red_theme["r80"], cyan_theme["r80"]),
+        (red_theme["r100"], cyan_theme["r100"]),
         (red_theme["accent"], cyan_theme["accent"]),
         (red_theme["border"], cyan_theme["border"]),
     }
@@ -107,7 +122,7 @@ def verify_theme_parity(config: dict | None = None) -> int:
                 c_val = ce_el.attrib[attr]
                 t_val = te.attrib.get(attr, "")
                 if r_val != c_val:
-                    if "{{ACCENT}}" not in t_val and "{{BORDER}}" not in t_val:
+                    if not any(tok in t_val for tok in ALLOWED_TOKENS):
                         raise ValueError(
                             f"{fname} element #{idx} @{attr}: non-token difference ({r_val!r} vs {c_val!r})."
                         )
@@ -115,7 +130,7 @@ def verify_theme_parity(config: dict | None = None) -> int:
                         raise ValueError(
                             f"{fname} element #{idx} @{attr}: unexpected colour pair ({r_val!r} vs {c_val!r})."
                         )
-                elif r_val in division_colors and ("{{ACCENT}}" in t_val or "{{BORDER}}" in t_val):
+                elif r_val in division_colors and any(tok in t_val for tok in ALLOWED_TOKENS):
                     raise ValueError(
                         f"{fname} element #{idx} @{attr}: division colour {r_val} must not use a theme token."
                     )
@@ -136,11 +151,11 @@ def build_all(active_theme: str | None = None) -> None:
         out_dir.mkdir(parents=True, exist_ok=True)
         for tpl in templates:
             raw = tpl.read_text(encoding="utf-8")
-            svg = render_template(raw, theme["accent"], theme["border"], f"{theme_key}/{tpl.name}")
+            svg = render_template(raw, theme, f"{theme_key}/{tpl.name}")
             (out_dir / tpl.name).write_text(svg, encoding="utf-8")
 
     verified_count = verify_theme_parity(config)
-    print(f"Built and verified {verified_count} SVGs each into assets/red/ and assets/cyan/ (only {{{{ACCENT}}}} and {{{{BORDER}}}} differ).")
+    print(f"Built and verified {verified_count} SVGs each into assets/red/ and assets/cyan/ (only theme tokens differ).")
 
     if active_theme:
         if active_theme not in themes:

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="128" viewBox="0 0 760 128" role="img" aria-label="END_OF_TRANSMISSION — Built with hardware, code and a camera · THE RED STUDIOS">
   <defs>
     <radialGradient id="footer-aura" cx="50%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="#5A1A1A" stop-opacity="0.34"/>
+      <stop offset="0%" stop-color="#12394A" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="footer-glass" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -10,21 +10,21 @@
     </linearGradient>
     <linearGradient id="footer-line" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#0F0D0C" stop-opacity="0"/>
-      <stop offset="15%" stop-color="#5A1A1A" stop-opacity="0.8"/>
-      <stop offset="35%" stop-color="#C0392B" stop-opacity="1"/>
+      <stop offset="15%" stop-color="#12394A" stop-opacity="0.8"/>
+      <stop offset="35%" stop-color="#2A7F9E" stop-opacity="1"/>
       <stop offset="50%" stop-color="#D4A62A" stop-opacity="1"/>
-      <stop offset="65%" stop-color="#C0392B" stop-opacity="1"/>
-      <stop offset="85%" stop-color="#5A1A1A" stop-opacity="0.8"/>
+      <stop offset="65%" stop-color="#2A7F9E" stop-opacity="1"/>
+      <stop offset="85%" stop-color="#12394A" stop-opacity="0.8"/>
       <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
     </linearGradient>
     <pattern id="maroon-circuit" width="120" height="80" patternUnits="userSpaceOnUse">
-      <g fill="none" stroke="#5A1A1A" stroke-opacity="0.32" stroke-width="1" stroke-linecap="round">
+      <g fill="none" stroke="#12394A" stroke-opacity="0.32" stroke-width="1" stroke-linecap="round">
         <path d="M 0 20 L 32 20 L 44 32 L 82 32"/>
         <path d="M 60 0 L 60 16 L 72 28 L 120 28"/>
         <path d="M 18 80 L 18 56 L 30 44 L 68 44 L 80 56 L 104 56"/>
         <path d="M 96 0 L 96 14 L 108 26"/>
       </g>
-      <g fill="#5A1A1A" fill-opacity="0.4">
+      <g fill="#12394A" fill-opacity="0.4">
         <circle cx="82" cy="32" r="2"/><circle cx="18" cy="56" r="1.8"/>
         <circle cx="104" cy="56" r="2"/><circle cx="108" cy="26" r="1.8"/>
       </g>
@@ -83,7 +83,7 @@
   <rect width="760" height="128" fill="url(#maroon-circuit)"/>
   <rect width="760" height="128" fill="url(#footer-aura)"/>
 
-  <rect x="22" y="14" width="716" height="100" rx="4" fill="url(#footer-glass)" stroke="#5A1A1A" stroke-width="1"/>
+  <rect x="22" y="14" width="716" height="100" rx="4" fill="url(#footer-glass)" stroke="#12394A" stroke-width="1"/>
   <line x1="36" y1="15" x2="724" y2="15" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
 
   <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">

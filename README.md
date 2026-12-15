@@ -2,14 +2,12 @@
 
 <img src="assets/theme/header.svg" width="100%" alt="CHRIS — ECE · EMBEDDED · CREATIVE STUDIO · THE RED STUDIOS" />
 
-<img src="assets/theme/tagline.svg" width="100%" alt="WELCOME TO THE WORKSPACE" />
-
 <p>
-  <a href="https://www.instagram.com/z__chris_/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Instagram-0F0D0C?style=for-the-badge&logo=instagram&logoColor=D4A62A" alt="Instagram" /></a>
-  <a href="https://www.instagram.com/rdx._.red/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/THE%20RED%20STUDIOS-0F0D0C?style=for-the-badge&logo=instagram&logoColor=D4A62A" alt="THE RED STUDIOS Instagram" /></a>
-  <a href="https://www.linkedin.com/in/chris-zeyon-pinto-21329a397/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LinkedIn-0F0D0C?style=for-the-badge&logo=linkedin&logoColor=D4A62A" alt="LinkedIn" /></a>
-  <a href="mailto:chz07yon@gmail.com"><img src="https://img.shields.io/badge/Gmail-0F0D0C?style=for-the-badge&logo=gmail&logoColor=D4A62A" alt="Gmail" /></a>
-  <a href="https://github.com/Chz07yon" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/GitHub-0F0D0C?style=for-the-badge&logo=github&logoColor=D4A62A" alt="GitHub" /></a>
+  <a href="https://www.instagram.com/z__chris_/" target="_blank" rel="noopener noreferrer"><img src="assets/theme/btn-instagram.svg" alt="Instagram" /></a>
+  <a href="https://www.instagram.com/rdx._.red/" target="_blank" rel="noopener noreferrer"><img src="assets/theme/btn-red-studios.svg" alt="THE RED STUDIOS Instagram" /></a>
+  <a href="https://www.linkedin.com/in/chris-zeyon-pinto-21329a397/" target="_blank" rel="noopener noreferrer"><img src="assets/theme/btn-linkedin.svg" alt="LinkedIn" /></a>
+  <a href="mailto:chz07yon@gmail.com"><img src="assets/theme/btn-email.svg" alt="Email" /></a>
+  <a href="https://github.com/Chz07yon" target="_blank" rel="noopener noreferrer"><img src="assets/theme/btn-github.svg" alt="GitHub" /></a>
 </p>
 
 <img src="assets/theme/divider.svg" width="100%" alt="" />

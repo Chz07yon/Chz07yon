@@ -5,13 +5,19 @@
     "brass": "#D4A62A",
     "phosphorGreen": "#5FB36B",
     "muted": "#8A8A8A",
-    "divisionRed": "#C0392B",
-    "divisionCyan": "#2A7F9E"
+    "divisionRed": "#E30202",
+    "divisionCyan": "#17A1A6"
   },
   "themes": {
     "red": {
       "name": "RED",
       "schedule": "weekends",
+      "r12": "#280C0B",
+      "r30": "#4F0A09",
+      "r55": "#840706",
+      "r80": "#B90404",
+      "r100": "#E30202",
+      "ramp": ["#280C0B", "#4F0A09", "#840706", "#B90404", "#E30202"],
       "accent": "#C0392B",
       "border": "#5A1A1A",
       "glassTop": "#171211",
@@ -31,6 +37,12 @@
     "cyan": {
       "name": "CYAN",
       "schedule": "weekdays",
+      "r12": "#101F1E",
+      "r30": "#11393A",
+      "r55": "#135E61",
+      "r80": "#158387",
+      "r100": "#17A1A6",
+      "ramp": ["#101F1E", "#11393A", "#135E61", "#158387", "#17A1A6"],
       "accent": "#2A7F9E",
       "border": "#12394A",
       "glassTop": "#10191D",
