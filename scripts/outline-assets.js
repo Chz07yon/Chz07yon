@@ -12,8 +12,6 @@ const path = require("path");
 const { textToPathElement, createGlyphBank, measureTextWidth } = require("./text-to-path");
 const { renderDotMatrix } = require("./dot-matrix");
 
-const PORTRAIT_MATRIX_PATH = path.resolve(__dirname, "portrait-matrix.json");
-
 const ASSETS_DIR = path.resolve(__dirname, "..", "assets", "templates");
 fs.mkdirSync(ASSETS_DIR, { recursive: true });
 
@@ -99,87 +97,24 @@ function buildDividerSvg() {
 `;
 }
 
-function buildPortraitCells(matrix, cols, rows) {
-  const levels = [null, "{{R30}}", "{{R55}}", "{{R80}}", "{{R100}}"];
-  const groups = ["", "", "", "", ""];
-
-  for (let r = 0; r < rows; r += 1) {
-    const row = matrix[r];
-    const runs = [null, [], [], [], []];
-    let c = 0;
-    while (c < cols) {
-      const lvl = row[c];
-      if (lvl === 0) {
-        c += 1;
-        continue;
-      }
-      let end = c + 1;
-      while (end < cols && row[end] === lvl) {
-        end += 1;
-      }
-      let len = end - c;
-      let cur = c;
-      while (len > 0) {
-        if (len >= 8) {
-          runs[lvl].push([8, cur]);
-          cur += 8;
-          len -= 8;
-        } else if (len >= 4) {
-          runs[lvl].push([4, cur]);
-          cur += 4;
-          len -= 4;
-        } else if (len >= 2) {
-          runs[lvl].push([2, cur]);
-          cur += 2;
-          len -= 2;
-        } else {
-          runs[lvl].push([1, cur]);
-          cur += 1;
-          len -= 1;
-        }
-      }
-      c = end;
-    }
-
-    for (let lvl = 1; lvl <= 4; lvl += 1) {
-      const items = runs[lvl];
-      if (items.length === 0) continue;
-      if (items.length >= 5) {
-        groups[lvl] += `<g transform="translate(0,${r})">` + items.map(([k, x]) => `<use href="#p${k}" x="${x}"/>`).join("") + `</g>`;
-      } else {
-        groups[lvl] += items.map(([k, x]) => `<use href="#p${k}" x="${x}" y="${r}"/>`).join("");
-      }
-    }
-  }
-
-  return levels
-    .slice(1)
-    .map((fill, idx) => `  <g transform="translate(16,16) scale(4)" fill="${fill}">${groups[idx + 1]}</g>`)
-    .join("\n");
-}
-
 function buildHeaderSvg() {
-  const portraitData = JSON.parse(fs.readFileSync(PORTRAIT_MATRIX_PATH, "utf8"));
-  const { cols, rows, matrix } = portraitData;
-  const portraitLayers = buildPortraitCells(matrix, cols, rows);
-
-  // Build unit strips for 1/2/4/8 rounded-square LED cells (unit grid 1x1 -> scale(4) = 3.2px cell, 0.8px gap)
-  const p1 = `<rect id="p1" width="0.8" height="0.8" rx="0.175"/>`;
-  const p2 = `<g id="p2">${[0, 1].map((i) => `<rect x="${i}" width="0.8" height="0.8" rx="0.175"/>`).join("")}</g>`;
-  const p4 = `<g id="p4">${[0, 1, 2, 3].map((i) => `<rect x="${i}" width="0.8" height="0.8" rx="0.175"/>`).join("")}</g>`;
-  const p8 = `<g id="p8">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<rect x="${i}" width="0.8" height="0.8" rx="0.175"/>`).join("")}</g>`;
+  const cellSize = 14;
+  const pitch = 18;
+  const padCols = 2;
+  const dmW = (29 + padCols * 2 - 1) * pitch + cellSize; // 590
+  const dmX = Number(((760 - dmW) / 2).toFixed(1)); // 85
 
   const dm = renderDotMatrix({
     text: "CHRIS",
-    x: 244,
-    y: 34,
-    cellSize: 12.0,
-    pitch: 15.2,
-    rx: 2.5,
+    x: dmX,
+    y: 18,
+    cellSize,
+    pitch,
+    rx: 3.0,
     onFill: "{{FG}}",
     offFill: "{{R12}}",
     gapCols: 1,
-    padCols: 1,
+    padCols,
     padRows: 1,
     patternId: "hd-dm12",
     unitId: "hd-dc",
@@ -194,6 +129,10 @@ function buildHeaderSvg() {
     })
     .join("");
 
+  const taglineText = "ECE \u00B7 EMBEDDED \u00B7 CREATIVE STUDIO \u00B7 THE RED STUDIOS";
+  const taglineW = measureTextWidth(taglineText, { font: "space-regular", fontSize: 13, letterSpacing: 0.35 });
+  const sqX = Math.round((760 - (6 + 8 + taglineW)) / 2);
+
   const bank = createGlyphBank("hg");
   const subtitlePaths = bank.addSpans(
     [
@@ -201,21 +140,11 @@ function buildHeaderSvg() {
       { text: "RED", fill: "#E30202", font: "space-bold" },
       { text: " STUDIOS", fill: "{{FG}}" },
     ],
-    { x: 258, y: 210, anchor: "start", defaultFont: "space-regular", defaultSize: 13, defaultSpacing: 0.35 },
+    { x: sqX + 14, y: 217, anchor: "start", defaultFont: "space-regular", defaultSize: 13, defaultSpacing: 0.35 },
   );
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="256" viewBox="0 0 760 256" role="img" aria-label="CHRIS — ECE · EMBEDDED · CREATIVE STUDIO · THE RED STUDIOS">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="240" viewBox="0 0 760 240" role="img" aria-label="CHRIS — ECE · EMBEDDED · CREATIVE STUDIO · THE RED STUDIOS">
   <defs>
-    ${p1}
-    ${p2}
-    ${p4}
-    ${p8}
-    <clipPath id="hd-pclip">
-      <rect x="16" y="16" width="192" height="224"/>
-    </clipPath>
-    <pattern id="hd-led12" x="16" y="16" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="3.2" height="3.2" rx="0.7" fill="{{R12}}"/>
-    </pattern>
     ${dm.defs}
     ${bank.renderDefs()}
   </defs>
@@ -226,30 +155,14 @@ function buildHeaderSvg() {
       0% { opacity: 0; }
       100% { opacity: 1; }
     }
-    .hd-scan { opacity: 0; animation: hdScan 8s linear infinite; }
-    @keyframes hdScan {
-      0% { transform: translateY(0px); opacity: 0; }
-      4% { transform: translateY(8px); opacity: 1; }
-      46% { transform: translateY(212px); opacity: 1; }
-      50% { transform: translateY(220px); opacity: 0; }
-      50.1%, 100% { transform: translateY(0px); opacity: 0; }
-    }
     @media (prefers-reduced-motion: reduce) {
       .hd-c { animation: none !important; opacity: 1 !important; }
-      .hd-scan { animation: none !important; opacity: 0 !important; }
     }
   </style>
-  <rect width="760" height="256" fill="{{BG}}"/>
-  <rect x="16" y="16" width="192" height="224" fill="url(#hd-led12)"/>
-${portraitLayers}
-  <g clip-path="url(#hd-pclip)">
-    <g class="hd-scan">
-      <rect x="16" y="16" width="192" height="3.2" rx="0.7" fill="{{R80}}" fill-opacity="0.32"/>
-    </g>
-  </g>
+  <rect width="760" height="240" fill="{{BG}}"/>
   ${dm.markup}
-  <line x1="244" y1="186" x2="742" y2="186" stroke="{{R30}}" stroke-width="1"/>
-  <rect x="244" y="202" width="6" height="6" fill="{{R100}}"/>
+  <line x1="${dmX}" y1="194" x2="${dmX + dmW}" y2="194" stroke="{{R30}}" stroke-width="1"/>
+  <rect x="${sqX}" y="209.5" width="6" height="6" fill="{{R100}}"/>
   ${subtitlePaths}
 </svg>
 `;
