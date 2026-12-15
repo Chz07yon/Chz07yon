@@ -18,11 +18,11 @@ const OUTPUT_PATH = POSITIONAL_ARGS[0] || "out/github-snake-hud.svg";
 const DEFAULT_LIGHT = process.argv.includes("--light") || (process.env.THEME_MODE || "").toLowerCase() === "light";
 const GRAPHQL_ENDPOINT = "https://api.github.com/graphql";
 
-// Calm linear pacing (~6 cells/sec, 165ms per grid step) clamped to [36s, 60s]
-const STEP_DURATION_MS = 165;
-const MIN_LOOP_MS = 36000;
-const MAX_LOOP_MS = 60000;
-const LOOP_DURATION_MS = 48000;
+// Smooth single-snake pacing clamped to [22s, 30s]
+const STEP_DURATION_MS = 105;
+const MIN_LOOP_MS = 22000;
+const MAX_LOOP_MS = 30000;
+const LOOP_DURATION_MS = 26000;
 const ACTIVE_END_PCT = 86;
 const FADE_START_PCT = 90;
 const FADE_END_PCT = 95;
@@ -483,7 +483,8 @@ function renderSvg(weeks, explicitTheme, explicitMode) {
       ${FADE_END_PCT}%, 100% { opacity: 0; }
     }
     @keyframes rsProgressFill {
-      0% { transform: scaleX(0); opacity: 1; }
+      0% { transform: scaleX(0); opacity: 0; }
+      1.5% { transform: scaleX(0.017); opacity: 1; }
       ${ACTIVE_END_PCT}%, ${FADE_START_PCT}% { transform: scaleX(1); opacity: 1; }
       ${FADE_END_PCT}%, 97% { transform: scaleX(1); opacity: 0; }
       98%, 100% { transform: scaleX(0); opacity: 0; }

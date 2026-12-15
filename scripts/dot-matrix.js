@@ -80,6 +80,8 @@ function renderDotMatrix({
   padRows = 1,
   patternId = "dm-off",
   unitId = "dm-cell",
+  groupByCol = false,
+  colClassPrefix = "dm-c",
 }) {
   const { cols, rows, bitmap } = buildTextBitmap(text, gapCols);
   const totalCols = cols + padCols * 2;
@@ -101,17 +103,37 @@ function renderDotMatrix({
     : "";
 
   const litCells = [];
-  for (let r = 0; r < rows; r += 1) {
-    const cy = Number((y + (r + padRows) * pitch).toFixed(1));
+  const activeCols = [];
+  if (groupByCol) {
     for (let c = 0; c < cols; c += 1) {
-      if (bitmap[r][c] === 1) {
-        const cx = Number((x + (c + padCols) * pitch).toFixed(1));
-        litCells.push(`<use href="#${unitId}" x="${cx}" y="${cy}"/>`);
+      const cx = Number((x + (c + padCols) * pitch).toFixed(1));
+      const colUses = [];
+      for (let r = 0; r < rows; r += 1) {
+        if (bitmap[r][c] === 1) {
+          const cy = Number((y + (r + padRows) * pitch).toFixed(1));
+          colUses.push(`<use href="#${unitId}" x="${cx}" y="${cy}"/>`);
+        }
+      }
+      if (colUses.length > 0) {
+        activeCols.push(c);
+        litCells.push(`<g class="${colClassPrefix} ${colClassPrefix}${c}">${colUses.join("")}</g>`);
+      }
+    }
+  } else {
+    for (let r = 0; r < rows; r += 1) {
+      const cy = Number((y + (r + padRows) * pitch).toFixed(1));
+      for (let c = 0; c < cols; c += 1) {
+        if (bitmap[r][c] === 1) {
+          const cx = Number((x + (c + padCols) * pitch).toFixed(1));
+          litCells.push(`<use href="#${unitId}" x="${cx}" y="${cy}"/>`);
+        }
       }
     }
   }
 
   return {
+    cols,
+    activeCols,
     width: totalW,
     height: totalH,
     defs,

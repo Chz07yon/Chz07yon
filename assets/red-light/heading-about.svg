@@ -19,8 +19,19 @@
     <path id="bn16" d="M15 20L7 20L7-50L15-50L15-42L16-42Q19-46 23-49Q28-51 33-51L33-51Q39-51 44-48Q50-45 53-39Q56-34 56-26L56-26L56-24Q56-16 53-10Q50-5 44-2Q39 1 33 1L33 1Q28 1 23-1Q19-3 16-8L16-8L15-8L15 20ZM31-6L31-6Q38-6 43-11Q48-16 48-24L48-24L48-26Q48-31 46-35Q44-39 40-41Q36-44 31-44L31-44Q27-44 23-41Q19-39 17-35Q15-31 15-25L15-25L15-24Q15-19 17-15Q19-11 23-8Q27-6 31-6Z"/>
     <path id="bn17" d="M17 0L9 0L9-70L17-70L17-41L18-41Q20-45 24-48Q28-51 34-51L34-51Q42-51 47-46Q53-40 53-30L53-30L53 0L45 0L45-28Q45-36 41-40Q38-44 32-44L32-44Q25-44 21-39Q17-34 17-26L17-26L17 0Z"/>
   </defs>
+  <style>
+    .hk-cur { animation: hkBlink 1s steps(1, end) infinite; }
+    @keyframes hkBlink {
+      0% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hk-cur { animation: none !important; opacity: 1 !important; }
+    }
+  </style>
   <rect width="760" height="40" fill="#EFE3CC"/>
   <rect x="16" y="17" width="6" height="6" fill="#E30202"/>
   <g fill="#1C1814" transform="translate(30,25.5) scale(0.15)"><use xlink:href="#bn0"/><use xlink:href="#bn1" x="69"/><use xlink:href="#bn2" x="139"/><use xlink:href="#bn3" x="208"/><use xlink:href="#bn4" x="277"/><use xlink:href="#bn5" x="347"/><use xlink:href="#bn6" x="416"/><use xlink:href="#bn7" x="485"/></g>
   <g fill="#E8675D" transform="translate(128,25) scale(0.105)"><use xlink:href="#bn8"/><use xlink:href="#bn9" x="65"/><use xlink:href="#bn10" x="131"/><use xlink:href="#bn11" x="262"/><use xlink:href="#bn12" x="327"/><use xlink:href="#bn8" x="393"/><use xlink:href="#bn13" x="524"/><use xlink:href="#bn13" x="589"/><use xlink:href="#bn8" x="655"/><use xlink:href="#bn14" x="720"/><use xlink:href="#bn15" x="786"/><use xlink:href="#bn16" x="851"/><use xlink:href="#bn17" x="917"/></g>
+  <rect class="hk-cur" x="236" y="25" width="7" height="2" fill="#E30202"/>
 </svg>

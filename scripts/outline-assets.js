@@ -33,7 +33,7 @@ function writeSvg(filename, content) {
   }
 }
 
-function buildSectionBannerSvg(headingText, commandText, countText = "") {
+function buildSectionBannerSvg(headingText, commandText, countText = "", blinkCursor = false) {
   const bank = createGlyphBank("bn");
   const nameOpts = { font: "ibm-bold", x: 30, y: 25.5, fontSize: 15, letterSpacing: 1.4, anchor: "start" };
   const headingPath = bank.addText(headingText, nameOpts, { fill: "{{FG}}" });
@@ -44,9 +44,9 @@ function buildSectionBannerSvg(headingText, commandText, countText = "") {
     { font: "space-regular", x: cmdX, y: 25, fontSize: 10.5, letterSpacing: 0.45, anchor: "start" },
     { fill: "{{R55}}" },
   );
+  const cmdW = measureTextWidth(commandText, { font: "space-regular", fontSize: 10.5, letterSpacing: 0.45 });
   let countPath = "";
   if (countText) {
-    const cmdW = measureTextWidth(commandText, { font: "space-regular", fontSize: 10.5, letterSpacing: 0.45 });
     const countX = Math.round(cmdX + cmdW + 12);
     countPath = `\n  ${bank.addText(
       countText,
@@ -55,15 +55,33 @@ function buildSectionBannerSvg(headingText, commandText, countText = "") {
     )}`;
   }
 
+  let cursorCss = "";
+  let cursorMarkup = "";
+  if (blinkCursor) {
+    const curX = Math.round(cmdX + cmdW + 5);
+    cursorCss = `
+  <style>
+    .hk-cur { animation: hkBlink 1s steps(1, end) infinite; }
+    @keyframes hkBlink {
+      0% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hk-cur { animation: none !important; opacity: 1 !important; }
+    }
+  </style>`;
+    cursorMarkup = `\n  <rect class="hk-cur" x="${curX}" y="25" width="7" height="2" fill="{{R100}}"/>`;
+  }
+
   const ariaLabel = countText ? `${headingText} — ${commandText} ${countText}` : `${headingText} — ${commandText}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="40" viewBox="0 0 760 40" role="img" aria-label="${ariaLabel}">
   <defs>
     ${bank.renderDefs()}
-  </defs>
+  </defs>${cursorCss}
   <rect width="760" height="40" fill="{{BG}}"/>
   <rect x="16" y="17" width="6" height="6" fill="{{R100}}"/>
   ${headingPath}
-  ${cmdPath}${countPath}
+  ${cmdPath}${countPath}${cursorMarkup}
 </svg>
 `;
 }
@@ -165,7 +183,16 @@ function buildHeaderSvg() {
     padRows: 1,
     patternId: "hd-dm12",
     unitId: "hd-dc",
+    groupByCol: true,
+    colClassPrefix: "hd-c",
   });
+
+  const colDelays = dm.activeCols
+    .map((c) => {
+      const delay = ((c / Math.max(1, dm.cols - 1)) * 1.42).toFixed(2);
+      return `.hd-c${c}{animation-delay:${delay}s}`;
+    })
+    .join("");
 
   const bank = createGlyphBank("hg");
   const subtitlePaths = bank.addSpans(
@@ -183,15 +210,43 @@ function buildHeaderSvg() {
     ${p2}
     ${p4}
     ${p8}
+    <clipPath id="hd-pclip">
+      <rect x="16" y="16" width="192" height="224"/>
+    </clipPath>
     <pattern id="hd-led12" x="16" y="16" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect width="3.2" height="3.2" rx="0.7" fill="{{R12}}"/>
     </pattern>
     ${dm.defs}
     ${bank.renderDefs()}
   </defs>
+  <style>
+    .hd-c { opacity: 0; animation: hdColOn 0.08s linear forwards; }
+    ${colDelays}
+    @keyframes hdColOn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    .hd-scan { opacity: 0; animation: hdScan 8s linear infinite; }
+    @keyframes hdScan {
+      0% { transform: translateY(0px); opacity: 0; }
+      4% { transform: translateY(8px); opacity: 1; }
+      46% { transform: translateY(212px); opacity: 1; }
+      50% { transform: translateY(220px); opacity: 0; }
+      50.1%, 100% { transform: translateY(0px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hd-c { animation: none !important; opacity: 1 !important; }
+      .hd-scan { animation: none !important; opacity: 0 !important; }
+    }
+  </style>
   <rect width="760" height="256" fill="{{BG}}"/>
   <rect x="16" y="16" width="192" height="224" fill="url(#hd-led12)"/>
 ${portraitLayers}
+  <g clip-path="url(#hd-pclip)">
+    <g class="hd-scan">
+      <rect x="16" y="16" width="192" height="3.2" rx="0.7" fill="{{R80}}" fill-opacity="0.32"/>
+    </g>
+  </g>
   ${dm.markup}
   <line x1="244" y1="186" x2="742" y2="186" stroke="{{R30}}" stroke-width="1"/>
   <rect x="244" y="202" width="6" height="6" fill="{{R100}}"/>
@@ -654,7 +709,7 @@ writeSvg("projects.svg", buildProjectsFilmStripSvg());
 writeSvg("hackathons.svg", buildHackathonsSvg());
 writeSvg("footer.svg", buildFooterSvg());
 
-writeSvg("heading-about.svg", buildSectionBannerSvg("ABOUT_ME", "git log --graph"));
+writeSvg("heading-about.svg", buildSectionBannerSvg("ABOUT_ME", "git log --graph", "", true));
 writeSvg("heading-stack.svg", buildSectionBannerSvg("TECH_STACK", "ls ~/stack | wc -l", "15"));
 writeSvg("heading-stats.svg", buildSectionBannerSvg("GITHUB_STATS", "gh api telemetry"));
 writeSvg("heading-contrib.svg", buildSectionBannerSvg("CONTRIBUTION_GRAPH", "gh contribution --year"));
