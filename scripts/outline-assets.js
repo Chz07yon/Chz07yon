@@ -33,56 +33,39 @@ function writeSvg(filename, content) {
   }
 }
 
-function buildSectionBannerSvg(headingText, tagText) {
+function buildSectionBannerSvg(headingText, commandText) {
   const bank = createGlyphBank("bn");
-  const headingPath = bank.addText(
-    headingText,
-    { font: "ibm-bold", x: 52, y: 42, fontSize: 25, letterSpacing: 2.8, anchor: "start" },
-    { fill: "#EFE3CC" },
-  );
-  const tagPath = bank.addText(
-    tagText,
-    { font: "space-bold", x: 950, y: 37, fontSize: 12, letterSpacing: 1.3, anchor: "end" },
-    { fill: "#D4A62A" },
+  const nameOpts = { font: "ibm-bold", x: 30, y: 25.5, fontSize: 16, letterSpacing: 1.5, anchor: "start" };
+  const headingPath = bank.addText(headingText, nameOpts, { fill: "#EFE3CC" });
+  const nameW = measureTextWidth(headingText, { font: "ibm-bold", fontSize: 16, letterSpacing: 1.5 });
+  const cmdX = Math.round(30 + nameW + 16);
+  const cmdPath = bank.addText(
+    commandText,
+    { font: "space-regular", x: cmdX, y: 25, fontSize: 10.5, letterSpacing: 0.45, anchor: "start" },
+    { fill: "{{R55}}" },
   );
 
-  // Measure approximate pill width around tag
-  const tagW = Math.max(88, Math.round(tagText.length * 9.4 + 28));
-  const pillX = 964 - tagW;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="66" viewBox="0 0 1000 66" role="img" aria-label="${headingText} — ${tagText}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="40" viewBox="0 0 760 40" role="img" aria-label="${headingText} — ${commandText}">
   <defs>
     ${bank.renderDefs()}
   </defs>
-  <rect width="1000" height="66" fill="#0F0D0C"/>
-  <line x1="32" y1="6" x2="968" y2="6" stroke="{{BORDER}}" stroke-width="1"/>
-  <line x1="32" y1="60" x2="968" y2="60" stroke="{{BORDER}}" stroke-width="1"/>
-  <rect x="32" y="19" width="4" height="28" rx="1" fill="#D4A62A"/>
+  <rect width="760" height="40" fill="#0F0D0C"/>
+  <rect x="16" y="17" width="6" height="6" fill="{{R100}}"/>
   ${headingPath}
-  <rect x="${pillX}" y="19" width="${tagW}" height="26" rx="2" fill="#171211" stroke="{{BORDER}}" stroke-width="1"/>
-  ${tagPath}
-  <circle cx="964" cy="6" r="1.8" fill="#D4A62A"/>
-  <circle cx="32" cy="60" r="1.8" fill="#D4A62A"/>
+  ${cmdPath}
 </svg>
 `;
 }
 
 function buildDividerSvg() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="28" viewBox="0 0 1000 28" role="img" aria-hidden="true">
-  <!-- Self-contained Ink black background -->
-  <rect width="1000" height="28" fill="#0F0D0C"/>
-
-  <!-- Thin ruled lines -->
-  <line x1="32" y1="14" x2="484" y2="14" stroke="{{BORDER}}" stroke-width="1"/>
-  <line x1="516" y1="14" x2="968" y2="14" stroke="{{BORDER}}" stroke-width="1"/>
-  <line x1="32" y1="11" x2="32" y2="17" stroke="#D4A62A" stroke-width="1"/>
-  <line x1="968" y1="11" x2="968" y2="17" stroke="#D4A62A" stroke-width="1"/>
-
-  <!-- Small brass registration mark -->
-  <circle cx="500" cy="14" r="5" fill="none" stroke="#D4A62A" stroke-width="1"/>
-  <line x1="490" y1="14" x2="510" y2="14" stroke="#D4A62A" stroke-width="1"/>
-  <line x1="500" y1="4" x2="500" y2="24" stroke="#D4A62A" stroke-width="1"/>
-  <circle cx="500" cy="14" r="1.5" fill="#D4A62A"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="24" viewBox="0 0 760 24" role="img" aria-hidden="true">
+  <rect width="760" height="24" fill="#0F0D0C"/>
+  <line x1="16" y1="12" x2="368" y2="12" stroke="{{R30}}" stroke-width="1"/>
+  <line x1="392" y1="12" x2="744" y2="12" stroke="{{R30}}" stroke-width="1"/>
+  <circle cx="380" cy="12" r="4" fill="none" stroke="{{R80}}" stroke-width="1"/>
+  <line x1="373" y1="12" x2="387" y2="12" stroke="{{R80}}" stroke-width="1"/>
+  <line x1="380" y1="5" x2="380" y2="19" stroke="{{R80}}" stroke-width="1"/>
+  <circle cx="380" cy="12" r="1.2" fill="{{R80}}"/>
 </svg>
 `;
 }
@@ -894,10 +877,10 @@ function buildLetsBuildSvg() {
     ${bank.renderDefs()}
   </defs>
   <rect width="760" height="44" fill="#0F0D0C"/>
-  <line x1="100" y1="22" x2="238" y2="22" stroke="{{BORDER}}" stroke-width="1"/>
-  <line x1="522" y1="22" x2="660" y2="22" stroke="{{BORDER}}" stroke-width="1"/>
-  <rect x="249" y="19" width="5" height="5" transform="rotate(45 251.5 21.5)" fill="{{ACCENT}}"/>
-  <rect x="506" y="19" width="5" height="5" transform="rotate(45 508.5 21.5)" fill="{{ACCENT}}"/>
+  <line x1="100" y1="22" x2="238" y2="22" stroke="{{R30}}" stroke-width="1"/>
+  <line x1="522" y1="22" x2="660" y2="22" stroke="{{R30}}" stroke-width="1"/>
+  <rect x="249" y="19.5" width="5" height="5" fill="{{R100}}"/>
+  <rect x="506" y="19.5" width="5" height="5" fill="{{R100}}"/>
   ${linePath}
 </svg>
 `;
@@ -927,10 +910,10 @@ writeSvg("projects.svg", buildProjectsFilmStripSvg());
 writeSvg("hackathons.svg", buildHackathonsSvg());
 writeSvg("footer.svg", buildFooterSvg());
 
-writeSvg("heading-about.svg", buildSectionBannerSvg("ABOUT_ME", "DOSSIER"));
-writeSvg("heading-projects.svg", buildSectionBannerSvg("PROJECTS", "FILM_STRIP"));
-writeSvg("heading-contrib.svg", buildSectionBannerSvg("CONTRIBUTION_GRAPH", "ACTIVITY"));
-writeSvg("heading-stack.svg", buildSectionBannerSvg("TECH_STACK", "TOOLS"));
-writeSvg("heading-stats.svg", buildSectionBannerSvg("GITHUB_STATS", "TELEMETRY"));
-writeSvg("heading-hackathons.svg", buildSectionBannerSvg("HACKATHON_LOG", "EVENTS"));
-writeSvg("heading-telegram.svg", buildSectionBannerSvg("TELEGRAM", "CONTACT"));
+writeSvg("heading-about.svg", buildSectionBannerSvg("ABOUT_ME", "cat ~/about"));
+writeSvg("heading-stack.svg", buildSectionBannerSvg("TECH_STACK", "ls ./tools"));
+writeSvg("heading-stats.svg", buildSectionBannerSvg("GITHUB_STATS", "gh api telemetry"));
+writeSvg("heading-contrib.svg", buildSectionBannerSvg("CONTRIBUTION_GRAPH", "git log --graph"));
+writeSvg("heading-projects.svg", buildSectionBannerSvg("PROJECTS", "ls ./missions"));
+writeSvg("heading-hackathons.svg", buildSectionBannerSvg("HACKATHON_LOG", "cat ./hackathons.log"));
+writeSvg("heading-telegram.svg", buildSectionBannerSvg("TELEGRAM", "ping @chz07yon"));

@@ -18,9 +18,9 @@
     <path id="lb15" d="M30 1L30 1Q24 1 22-1Q20-4 20-7L20-7L20-11Q20-14 22-16Q24-19 30-19L30-19Q36-19 38-16Q41-14 41-11L41-11L41-7Q41-4 38-1Q36 1 30 1Z"/>
   </defs>
   <rect width="760" height="44" fill="#0F0D0C"/>
-  <line x1="100" y1="22" x2="238" y2="22" stroke="{{BORDER}}" stroke-width="1"/>
-  <line x1="522" y1="22" x2="660" y2="22" stroke="{{BORDER}}" stroke-width="1"/>
-  <rect x="249" y="19" width="5" height="5" transform="rotate(45 251.5 21.5)" fill="{{ACCENT}}"/>
-  <rect x="506" y="19" width="5" height="5" transform="rotate(45 508.5 21.5)" fill="{{ACCENT}}"/>
+  <line x1="100" y1="22" x2="238" y2="22" stroke="{{R30}}" stroke-width="1"/>
+  <line x1="522" y1="22" x2="660" y2="22" stroke="{{R30}}" stroke-width="1"/>
+  <rect x="249" y="19.5" width="5" height="5" fill="{{R100}}"/>
+  <rect x="506" y="19.5" width="5" height="5" fill="{{R100}}"/>
   <g fill="#EFE3CC" transform="translate(272.9,27) scale(0.14)"><use xlink:href="#lb0"/><use xlink:href="#lb1" x="70"/><use xlink:href="#lb2" x="140"/><use xlink:href="#lb3" x="210"/><use xlink:href="#lb4" x="280"/><use xlink:href="#lb5" x="420"/><use xlink:href="#lb6" x="490"/><use xlink:href="#lb7" x="560"/><use xlink:href="#lb8" x="630"/><use xlink:href="#lb9" x="700"/><use xlink:href="#lb4" x="840"/><use xlink:href="#lb10" x="910"/><use xlink:href="#lb11" x="980"/><use xlink:href="#lb1" x="1050"/><use xlink:href="#lb2" x="1120"/><use xlink:href="#lb12" x="1190"/><use xlink:href="#lb7" x="1260"/><use xlink:href="#lb13" x="1330"/><use xlink:href="#lb14" x="1400"/><use xlink:href="#lb15" x="1470"/></g>
 </svg>

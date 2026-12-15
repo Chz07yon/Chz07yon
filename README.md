@@ -14,7 +14,7 @@
 
 <!-- ==================== ABOUT ==================== -->
 
-<img src="assets/theme/heading-about.svg" width="100%" alt="ABOUT_ME" />
+<img src="assets/theme/heading-about.svg" width="100%" alt="ABOUT_ME — cat ~/about" />
 
 <img src="assets/theme/about.svg" width="100%" alt="chris@redstudios:~/about — About Chris" />
 
@@ -24,23 +24,9 @@
 
 <img src="assets/theme/divider.svg" width="100%" alt="" />
 
-<!-- ==================== PROJECTS ==================== -->
-
-<img src="assets/theme/heading-projects.svg" width="100%" alt="PROJECTS" />
-
-<img src="assets/theme/projects.svg" width="100%" alt="Projects — 01 Smart Disaster Monitoring System, 02 VVCE Connect, 03 THE RED STUDIOS website (RDX 3.0)" />
-
-<img src="assets/theme/divider.svg" width="100%" alt="" />
-
-<!-- ==================== CONTRIBUTION GRAPH ==================== -->
-
-<img src="assets/theme/heading-contrib.svg" width="100%" alt="CONTRIBUTION_GRAPH" />
-
-<img src="https://raw.githubusercontent.com/Chz07yon/Chz07yon/output/github-snake-hud.svg" width="100%" alt="Contribution snake">
-
 <!-- ==================== TECH STACK ==================== -->
 
-<img src="assets/theme/heading-stack.svg" width="100%" alt="TECH_STACK" />
+<img src="assets/theme/heading-stack.svg" width="100%" alt="TECH_STACK — ls ./tools" />
 
 <p>
   <img src="https://img.shields.io/badge/Arduino-0F0D0C?style=for-the-badge&logo=arduino&logoColor=D4A62A" alt="Arduino" />
@@ -61,17 +47,37 @@
   <img src="https://img.shields.io/badge/After%20Effects-0F0D0C?style=for-the-badge" alt="After Effects" />
 </p>
 
+<img src="assets/theme/divider.svg" width="100%" alt="" />
+
 <!-- ==================== GITHUB STATS ==================== -->
 
-<img src="assets/theme/heading-stats.svg" width="100%" alt="GITHUB_STATS" />
+<img src="assets/theme/heading-stats.svg" width="100%" alt="GITHUB_STATS — gh api telemetry" />
 
-<img src="https://raw.githubusercontent.com/Chz07yon/Chz07yon/output/stats-hud.svg" width="100%" alt="GitHub stats">
+<img src="https://raw.githubusercontent.com/Chz07yon/Chz07yon/output/stats-hud.svg" width="100%" alt="GitHub stats" />
 
-<img src="https://raw.githubusercontent.com/Chz07yon/Chz07yon/output/streak-hud.svg" width="100%" alt="GitHub streak">
+<img src="https://raw.githubusercontent.com/Chz07yon/Chz07yon/output/streak-hud.svg" width="100%" alt="GitHub streak" />
+
+<img src="assets/theme/divider.svg" width="100%" alt="" />
+
+<!-- ==================== CONTRIBUTION GRAPH ==================== -->
+
+<img src="assets/theme/heading-contrib.svg" width="100%" alt="CONTRIBUTION_GRAPH — git log --graph" />
+
+<img src="https://raw.githubusercontent.com/Chz07yon/Chz07yon/output/github-snake-hud.svg" width="100%" alt="Contribution snake" />
+
+<img src="assets/theme/divider.svg" width="100%" alt="" />
+
+<!-- ==================== PROJECTS ==================== -->
+
+<img src="assets/theme/heading-projects.svg" width="100%" alt="PROJECTS — ls ./missions" />
+
+<img src="assets/theme/projects.svg" width="100%" alt="Projects — 01 Smart Disaster Monitoring System, 02 VVCE Connect, 03 THE RED STUDIOS website (RDX 3.0)" />
+
+<img src="assets/theme/divider.svg" width="100%" alt="" />
 
 <!-- ==================== HACKATHON LOG ==================== -->
 
-<img src="assets/theme/heading-hackathons.svg" width="100%" alt="HACKATHON_LOG" />
+<img src="assets/theme/heading-hackathons.svg" width="100%" alt="HACKATHON_LOG — cat ./hackathons.log" />
 
 <img src="assets/theme/hackathons.svg" width="100%" alt="HACKATHON_LOG / MISSION_HISTORY" />
 
@@ -79,17 +85,19 @@
 
 <!-- ==================== TELEGRAM ==================== -->
 
-<img src="assets/theme/heading-telegram.svg" width="100%" alt="TELEGRAM — CONTACT" />
+<img src="assets/theme/heading-telegram.svg" width="100%" alt="TELEGRAM — ping @chz07yon" />
 
 <img src="assets/theme/lets-build.svg" width="100%" alt="Let's build something." />
 
 <p>
-  <a href="https://www.instagram.com/z__chris_/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Instagram-0F0D0C?style=for-the-badge&logo=instagram&logoColor=D4A62A" alt="Instagram" /></a>
-  <a href="https://www.instagram.com/rdx._.red/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/THE%20RED%20STUDIOS-0F0D0C?style=for-the-badge&logo=instagram&logoColor=D4A62A" alt="THE RED STUDIOS Instagram" /></a>
-  <a href="https://www.linkedin.com/in/chris-zeyon-pinto-21329a397/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LinkedIn-0F0D0C?style=for-the-badge&logo=linkedin&logoColor=D4A62A" alt="LinkedIn" /></a>
-  <a href="mailto:chz07yon@gmail.com"><img src="https://img.shields.io/badge/Gmail-0F0D0C?style=for-the-badge&logo=gmail&logoColor=D4A62A" alt="Gmail" /></a>
-  <a href="https://github.com/Chz07yon" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/GitHub-0F0D0C?style=for-the-badge&logo=github&logoColor=D4A62A" alt="GitHub" /></a>
+  <a href="https://www.instagram.com/z__chris_/" target="_blank" rel="noopener noreferrer"><img src="assets/theme/btn-instagram.svg" alt="Instagram" /></a>
+  <a href="https://www.instagram.com/rdx._.red/" target="_blank" rel="noopener noreferrer"><img src="assets/theme/btn-red-studios.svg" alt="THE RED STUDIOS Instagram" /></a>
+  <a href="https://www.linkedin.com/in/chris-zeyon-pinto-21329a397/" target="_blank" rel="noopener noreferrer"><img src="assets/theme/btn-linkedin.svg" alt="LinkedIn" /></a>
+  <a href="mailto:chz07yon@gmail.com"><img src="assets/theme/btn-email.svg" alt="Email" /></a>
+  <a href="https://github.com/Chz07yon" target="_blank" rel="noopener noreferrer"><img src="assets/theme/btn-github.svg" alt="GitHub" /></a>
 </p>
+
+<img src="assets/theme/divider.svg" width="100%" alt="" />
 
 <img src="assets/theme/footer.svg" width="100%" alt="END_OF_TRANSMISSION — Built with hardware, code and a camera · THE RED STUDIOS" />
 
