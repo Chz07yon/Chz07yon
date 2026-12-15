@@ -48,7 +48,7 @@
 
 <!-- ==================== PROJECTS ==================== -->
 
-<img src="assets/theme/heading-projects.svg" width="100%" alt="PROJECTS — ls ./missions" />
+<img src="assets/theme/heading-projects.svg" width="100%" alt="PROJECTS — gh repo list --pinned" />
 
 <img src="assets/theme/projects.svg" width="100%" alt="Projects — 01 Smart Disaster Monitoring System, 02 VVCE Connect, 03 THE RED STUDIOS website (RDX 3.0)" />
 
@@ -56,17 +56,15 @@
 
 <!-- ==================== HACKATHON LOG ==================== -->
 
-<img src="assets/theme/heading-hackathons.svg" width="100%" alt="HACKATHON_LOG — cat ./hackathons.log" />
+<img src="assets/theme/heading-hackathons.svg" width="100%" alt="HACKATHON_LOG — git tag --list" />
 
-<img src="assets/theme/hackathons.svg" width="100%" alt="HACKATHON_LOG / MISSION_HISTORY" />
+<img src="assets/theme/hackathons.svg" width="100%" alt="HACKATHON_LOG — Smart India Hackathon, Karnataka Hardware Hackathon, Tech Nova NextGen Build-a-thon (VVCE), Sustain-IQ 24-hour hackathon" />
 
 <img src="assets/theme/divider.svg" width="100%" alt="" />
 
 <!-- ==================== TELEGRAM ==================== -->
 
-<img src="assets/theme/heading-telegram.svg" width="100%" alt="TELEGRAM — ping @chz07yon" />
-
-<img src="assets/theme/lets-build.svg" width="100%" alt="Let's build something." />
+<img src="assets/theme/heading-telegram.svg" width="100%" alt="TELEGRAM — cat contact.txt" />
 
 <p>
   <a href="https://www.instagram.com/z__chris_/" target="_blank" rel="noopener noreferrer"><img src="assets/theme/btn-instagram.svg" alt="Instagram" /></a>
@@ -78,6 +76,6 @@
 
 <img src="assets/theme/divider.svg" width="100%" alt="" />
 
-<img src="assets/theme/footer.svg" width="100%" alt="END_OF_TRANSMISSION — Built with hardware, code and a camera · THE RED STUDIOS" />
+<img src="assets/theme/footer.svg" width="100%" alt="END_OF_TRANSMISSION · built with hardware, code and a camera · THE RED STUDIOS" />
 
 </div>

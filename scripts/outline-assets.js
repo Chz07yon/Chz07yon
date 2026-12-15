@@ -588,136 +588,89 @@ function buildProjectsFilmStripSvg() {
   const bank = createGlyphBank("pg");
 
   const width = 760;
-  const frames = [
+  const entries = [
     {
       num: "01",
       title: [{ text: "Smart Disaster Monitoring System", fill: "#EFE3CC" }],
       desc: "distributed IoT early-warning platform",
+      tags: ["C", "ESP32", "IoT"],
     },
     {
       num: "02",
       title: [{ text: "VVCE Connect", fill: "#EFE3CC" }],
       desc: "campus intelligence platform",
+      tags: ["TypeScript", "Supabase"],
     },
     {
       num: "03",
       title: [
         { text: "THE ", fill: "#EFE3CC" },
-        { text: "RED", fill: "#C0392B" },
+        { text: "RED", fill: "#E30202" },
         { text: " STUDIOS website (RDX 3.0)", fill: "#EFE3CC" },
       ],
       desc: "studio portfolio site",
+      tags: ["HTML", "Tailwind", "Vercel"],
     },
   ];
 
-  const frameH = 68;
-  const frameGap = 10;
-  const topY = 44;
-  const totalFramesH = frames.length * frameH + (frames.length - 1) * frameGap;
-  const stripBottomY = topY + totalFramesH + 8;
-  const totalH = stripBottomY + 38;
+  const rowStep = 64;
+  const topY = 26;
+  const totalH = topY + entries.length * rowStep - 4;
 
-  // Top & bottom 35mm sprocket holes across 760px strip
-  const sprockets = [];
-  for (let x = 34; x <= 714; x += 34) {
-    sprockets.push(`<rect x="${x}" y="20" width="14" height="10" rx="2" fill="#0F0D0C" stroke="{{BORDER}}" stroke-width="1"/>`);
-    sprockets.push(`<rect x="${x}" y="${stripBottomY + 6}" width="14" height="10" rx="2" fill="#0F0D0C" stroke="{{BORDER}}" stroke-width="1"/>`);
-  }
-
-  const framesSvg = frames
-    .map((f, idx) => {
-      const fy = topY + idx * (frameH + frameGap);
-      const fx = 34;
-      const fw = 692;
-      const badgeX = fx + 14;
-      const badgeY = fy + 12;
-      const textX = fx + 68;
-
-      const numBadge = `
-    <rect x="${badgeX}" y="${badgeY}" width="40" height="24" rx="2" fill="#1D1612" stroke="#D4A62A" stroke-opacity="0.65" stroke-width="1"/>
-    ${bank.addText(
-      f.num,
-      { font: "space-bold", x: badgeX + 20, y: badgeY + 16.5, fontSize: 12.7, letterSpacing: 0.6, anchor: "middle" },
-      { fill: "#D4A62A" },
-    )}`;
-
-      const titleSvg = bank.addSpans(f.title, {
-        x: textX,
-        y: fy + 28,
+  const rowsSvg = entries
+    .map((entry, idx) => {
+      const y = topY + idx * rowStep;
+      const numPath = bank.addText(
+        entry.num,
+        { font: "space-bold", x: 16, y, fontSize: 13.5, letterSpacing: 0.4, anchor: "start" },
+        { fill: "{{R100}}" },
+      );
+      const titleSvg = bank.addSpans(entry.title, {
+        x: 52,
+        y,
         anchor: "start",
         defaultFont: "ibm-bold",
         defaultSize: 14.5,
         defaultSpacing: 0.2,
       });
-
+      const tagsSpans = [];
+      entry.tags.forEach((tag, tIdx) => {
+        if (tIdx > 0) tagsSpans.push({ text: "  \u00B7  ", fill: "{{R30}}" });
+        tagsSpans.push({ text: tag, fill: "{{R80}}" });
+      });
+      const tagsSvg = bank.addSpans(tagsSpans, {
+        x: 744,
+        y: y - 1,
+        anchor: "end",
+        defaultFont: "space-regular",
+        defaultSize: 10.5,
+        defaultSpacing: 0.2,
+      });
       const descSvg = bank.addText(
-        f.desc,
-        { font: "space-regular", x: textX, y: fy + 51, fontSize: 12.7, anchor: "start" },
-        { fill: "#EFE3CC", "fill-opacity": "0.82" },
+        entry.desc,
+        { font: "space-regular", x: 52, y: y + 21, fontSize: 12, anchor: "start" },
+        { fill: "{{R55}}" },
       );
-
-      const dividerLine =
-        idx < frames.length - 1
-          ? `\n  <line x1="22" y1="${fy + frameH + frameGap / 2}" x2="738" y2="${fy + frameH + frameGap / 2}" stroke="{{BORDER}}" stroke-width="1"/>`
+      const sepLine =
+        idx < entries.length - 1
+          ? `\n  <line x1="16" y1="${y + 40}" x2="744" y2="${y + 40}" stroke="{{R30}}" stroke-width="1"/>`
           : "";
-
-      return `  <g>
-    <rect x="${fx}" y="${fy}" width="${fw}" height="${frameH}" rx="2" fill="#15110F" stroke="{{BORDER}}" stroke-width="1"/>
-    ${numBadge}
-    ${titleSvg}
-    ${descSvg}
-  </g>${dividerLine}`;
+      return `  ${numPath}\n  ${titleSvg}\n  ${tagsSvg}\n  ${descSvg}${sepLine}`;
     })
     .join("\n");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${totalH}" viewBox="0 0 ${width} ${totalH}" role="img" aria-label="PROJECTS — 01 Smart Disaster Monitoring System, 02 VVCE Connect, 03 THE RED STUDIOS website (RDX 3.0)">
   <defs>
-    <radialGradient id="film-aura" cx="50%" cy="50%" r="58%">
-      <stop offset="0%" stop-color="{{BORDER}}" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="gold-glow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
     ${bank.renderDefs()}
   </defs>
-
   <rect width="${width}" height="${totalH}" fill="#0F0D0C"/>
-  <rect width="${width}" height="${totalH}" fill="url(#film-aura)"/>
-
-  <!-- Brass HUD corner brackets -->
-  <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">
-    <path d="M 10 36 L 10 10 L 36 10"/><path d="M 724 10 L 750 10 L 750 36"/>
-    <path d="M 10 ${totalH - 36} L 10 ${totalH - 10} L 36 ${totalH - 10}"/><path d="M 724 ${totalH - 10} L 750 ${totalH - 10} L 750 ${totalH - 36}"/>
-  </g>
-
-  <!-- Film strip body -->
-  <rect x="22" y="14" width="716" height="${totalH - 28}" rx="3" fill="#120F0E" stroke="{{BORDER}}" stroke-width="1"/>
-  <line x1="22" y1="38" x2="738" y2="38" stroke="{{BORDER}}" stroke-width="1"/>
-  <line x1="22" y1="${stripBottomY}" x2="738" y2="${stripBottomY}" stroke="{{BORDER}}" stroke-width="1"/>
-
-  <!-- Sprocket perforations -->
-  <g>
-    ${sprockets.join("\n    ")}
-  </g>
-
-  <!-- Film frames 01, 02, 03 -->
-${framesSvg}
+${rowsSvg}
 </svg>
 `;
 }
 
 function buildHackathonsSvg() {
   const bank = createGlyphBank("kg");
-  const headerPaths = bank.addSpans(
-    [
-      { text: "HACKATHON_LOG", fill: "#EFE3CC", font: "ibm-bold", fontSize: 14, letterSpacing: 1.0 },
-      { text: " / ", fill: "#8a8a8a", font: "space-regular", fontSize: 12.7 },
-      { text: "MISSION_HISTORY", fill: "#D4A62A", font: "space-bold", fontSize: 12.7, letterSpacing: 0.6 },
-    ],
-    { x: 54, y: 39, anchor: "start" },
-  );
 
   const items = [
     { event: "Smart India Hackathon", desc: "Smart Disaster Monitoring System", chip: "SUBMISSION" },
@@ -726,91 +679,48 @@ function buildHackathonsSvg() {
     { event: "Sustain-IQ 24-hour hackathon", desc: "built the event clock/timer display", chip: "BUILT" },
   ];
 
-  const rowH = 60;
-  const startY = 66;
-  const totalH = startY + items.length * rowH + 14;
+  const rowStep = 34;
+  const startY = 24;
+  const totalH = startY + (items.length - 1) * rowStep + 22;
 
   const rowsSvg = items
     .map((item, i) => {
-      const topY = startY + i * rowH;
-      const evY = topY + 18;
-      const descY = topY + 38;
-      const sepY = topY + rowH - 8;
-
-      const evPath = bank.addText(
-        item.event,
-        { font: "space-bold", x: 52, y: evY, fontSize: 14, anchor: "start" },
-        { fill: "#D4A62A" },
+      const y = startY + i * rowStep;
+      const lineSpans = [
+        { text: item.event, fill: "#EFE3CC", font: "space-bold" },
+        { text: " / ", fill: "{{R30}}" },
+        { text: item.desc, fill: "{{R55}}" },
+      ];
+      const leftPath = bank.addSpans(lineSpans, {
+        x: 26,
+        y,
+        anchor: "start",
+        defaultFont: "space-regular",
+        defaultSize: 11.2,
+        defaultSpacing: 0,
+      });
+      const statusPath = bank.addSpans(
+        [
+          { text: "/ ", fill: "{{R30}}", font: "space-regular" },
+          { text: item.chip, fill: "{{R100}}", font: "space-bold" },
+        ],
+        {
+          x: 744,
+          y,
+          anchor: "end",
+          defaultSize: 11,
+          defaultSpacing: 0.3,
+        },
       );
-      const descPath = bank.addText(
-        item.desc,
-        { font: "space-regular", x: 52, y: descY, fontSize: 12.7, anchor: "start" },
-        { fill: "#EFE3CC" },
-      );
-      const chipPath = bank.addText(
-        item.chip,
-        { font: "space-bold", x: 665, y: evY, fontSize: 12.7, letterSpacing: 0.5, anchor: "middle" },
-        { fill: "#EFE3CC" },
-      );
-      const sepLine =
-        i < items.length - 1
-          ? `\n  <line x1="38" y1="${sepY}" x2="722" y2="${sepY}" stroke="{{BORDER}}" stroke-opacity="0.7" stroke-width="1"/>`
-          : "";
-      return `  <g>
-    <circle cx="40" cy="${evY - 4}" r="2.2" fill="#D4A62A"/>
-    ${evPath}
-    <rect x="608" y="${evY - 16}" width="114" height="23" rx="3" fill="{{ACCENT}}" fill-opacity="0.14" stroke="{{ACCENT}}" stroke-width="1"/>
-    ${chipPath}
-    ${descPath}
-  </g>${sepLine}`;
+      return `  <rect x="16" y="${y - 6.5}" width="4" height="4" fill="{{R80}}"/>\n  ${leftPath}\n  ${statusPath}`;
     })
     .join("\n");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="${totalH}" viewBox="0 0 760 ${totalH}" role="img" aria-label="HACKATHON_LOG / MISSION_HISTORY">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="${totalH}" viewBox="0 0 760 ${totalH}" role="img" aria-label="HACKATHON_LOG — git tag --list">
   <defs>
-    <radialGradient id="hack-aura" cx="50%" cy="52%" r="56%">
-      <stop offset="0%" stop-color="{{BORDER}}" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="hack-glass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#171211" stop-opacity="0.80"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0.88"/>
-    </linearGradient>
-    <pattern id="hack-grid" width="22" height="22" patternUnits="userSpaceOnUse">
-      <path d="M 22 0 L 0 0 0 22" fill="none" stroke="{{BORDER}}" stroke-width="0.5" stroke-opacity="0.16"/>
-    </pattern>
-    <filter id="gold-glow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="red-glow" x="-20%" y="-40%" width="140%" height="180%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
     ${bank.renderDefs()}
   </defs>
-
   <rect width="760" height="${totalH}" fill="#0F0D0C"/>
-  <rect width="760" height="${totalH}" fill="url(#hack-aura)"/>
-
-  <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">
-    <path d="M 10 36 L 10 10 L 36 10"/><path d="M 724 10 L 750 10 L 750 36"/>
-    <path d="M 10 ${totalH - 36} L 10 ${totalH - 10} L 36 ${totalH - 10}"/><path d="M 724 ${totalH - 10} L 750 ${totalH - 10} L 750 ${totalH - 36}"/>
-  </g>
-
-  <rect x="22" y="16" width="716" height="${totalH - 32}" rx="4" fill="url(#hack-glass)" stroke="{{BORDER}}" stroke-width="1"/>
-  <rect x="22" y="16" width="716" height="${totalH - 32}" rx="4" fill="url(#hack-grid)" opacity="0.55"/>
-  <line x1="36" y1="17" x2="724" y2="17" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
-
-  <path d="M 22 20 Q 22 16 26 16 L 734 16 Q 738 16 738 20 L 738 52 L 22 52 Z" fill="#181211" fill-opacity="0.92"/>
-  <line x1="22" y1="52" x2="738" y2="52" stroke="{{BORDER}}" stroke-width="1"/>
-  <rect x="38" y="30" width="7" height="7" rx="1" fill="{{ACCENT}}" filter="url(#red-glow)"/>
-  ${headerPaths}
-  <g fill="none" stroke="#D4A62A" stroke-opacity="0.55" stroke-width="1">
-    <path d="M 640 34 L 684 34 L 694 26 L 718 26"/>
-  </g>
-  <circle cx="718" cy="26" r="2" fill="#D4A62A"/>
-
 ${rowsSvg}
 </svg>
 `;
@@ -818,81 +728,54 @@ ${rowsSvg}
 
 function buildFooterSvg() {
   const bank = createGlyphBank("fg");
-  const headingPath = bank.addText(
-    "END_OF_TRANSMISSION",
-    { font: "ibm-bold", x: 380, y: 50, fontSize: 15, letterSpacing: 3.0, anchor: "middle" },
-    { fill: "#EFE3CC", filter: "url(#gold-glow)" },
-  );
+  const width = 760;
+  const height = 102;
 
-  const taglinePaths = bank.addSpans(
+  const cmdPaths = bank.addSpans(
     [
-      { text: "Built with hardware, code and a camera \u00B7 THE ", fill: "#EFE3CC" },
-      { text: "RED", fill: "#C0392B", font: "space-bold" },
-      { text: " STUDIOS", fill: "#EFE3CC" },
+      { text: "$ ", fill: "{{R100}}", font: "space-bold" },
+      { text: "git push origin main", fill: "#EFE3CC", font: "space-regular" },
     ],
-    { x: 380, y: 92, anchor: "middle", defaultFont: "space-regular", defaultSize: 12.5, defaultSpacing: 0.3 },
+    { x: 16, y: 24, anchor: "start", defaultSize: 11.5, defaultSpacing: 0.2 },
   );
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="128" viewBox="0 0 760 128" role="img" aria-label="END_OF_TRANSMISSION — Built with hardware, code and a camera · THE RED STUDIOS">
+  const pctPath = bank.addText(
+    "100%",
+    { font: "space-bold", x: 744, y: 24, fontSize: 11.5, anchor: "end" },
+    { fill: "{{R100}}" },
+  );
+
+  const ledSteps = ["{{R12}}", "{{R30}}", "{{R55}}", "{{R80}}", "{{R100}}"];
+  const totalLeds = 91; // 16 + 91*8 - 2 = 742 -> symmetric 16px margins
+  const leds = [];
+  for (let i = 0; i < totalLeds; i += 1) {
+    const stepIdx = Math.min(ledSteps.length - 1, Math.floor((i / totalLeds) * ledSteps.length));
+    const lx = 16 + i * 8;
+    leds.push(`<rect x="${lx}" y="36" width="6" height="6" rx="1" fill="${ledSteps[stepIdx]}"/>`);
+  }
+
+  const endLinePaths = bank.addSpans(
+    [
+      { text: "END_OF_TRANSMISSION", fill: "#EFE3CC", font: "space-bold" },
+      { text: " \u00B7 ", fill: "{{R55}}", font: "space-regular" },
+      { text: "built with hardware, code and a camera", fill: "#EFE3CC", font: "space-regular" },
+      { text: " \u00B7 ", fill: "{{R55}}", font: "space-regular" },
+      { text: "THE ", fill: "#EFE3CC", font: "space-regular" },
+      { text: "RED", fill: "#E30202", font: "space-bold" },
+      { text: " STUDIOS", fill: "#EFE3CC", font: "space-regular" },
+    ],
+    { x: 380, y: 74, anchor: "middle", defaultSize: 11.2, defaultSpacing: 0.15 },
+  );
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="END_OF_TRANSMISSION · built with hardware, code and a camera · THE RED STUDIOS">
   <defs>
-    <radialGradient id="footer-aura" cx="50%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="{{BORDER}}" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="footer-glass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#171211" stop-opacity="0.74"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0.88"/>
-    </linearGradient>
-    <linearGradient id="footer-line" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0F0D0C" stop-opacity="0"/>
-      <stop offset="15%" stop-color="{{BORDER}}" stop-opacity="0.8"/>
-      <stop offset="35%" stop-color="{{ACCENT}}" stop-opacity="1"/>
-      <stop offset="50%" stop-color="#D4A62A" stop-opacity="1"/>
-      <stop offset="65%" stop-color="{{ACCENT}}" stop-opacity="1"/>
-      <stop offset="85%" stop-color="{{BORDER}}" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="maroon-circuit" width="120" height="80" patternUnits="userSpaceOnUse">
-      <g fill="none" stroke="{{BORDER}}" stroke-opacity="0.32" stroke-width="1" stroke-linecap="round">
-        <path d="M 0 20 L 32 20 L 44 32 L 82 32"/>
-        <path d="M 60 0 L 60 16 L 72 28 L 120 28"/>
-        <path d="M 18 80 L 18 56 L 30 44 L 68 44 L 80 56 L 104 56"/>
-        <path d="M 96 0 L 96 14 L 108 26"/>
-      </g>
-      <g fill="{{BORDER}}" fill-opacity="0.4">
-        <circle cx="82" cy="32" r="2"/><circle cx="18" cy="56" r="1.8"/>
-        <circle cx="104" cy="56" r="2"/><circle cx="108" cy="26" r="1.8"/>
-      </g>
-    </pattern>
-    <filter id="gold-glow" x="-20%" y="-30%" width="140%" height="160%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="line-glow" x="-5%" y="-200%" width="110%" height="500%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
     ${bank.renderDefs()}
   </defs>
-
-  <rect width="760" height="128" fill="#0F0D0C"/>
-  <rect width="760" height="128" fill="url(#maroon-circuit)"/>
-  <rect width="760" height="128" fill="url(#footer-aura)"/>
-
-  <rect x="22" y="14" width="716" height="100" rx="4" fill="url(#footer-glass)" stroke="{{BORDER}}" stroke-width="1"/>
-  <line x1="36" y1="15" x2="724" y2="15" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
-
-  <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">
-    <path d="M 10 34 L 10 10 L 34 10"/><path d="M 726 10 L 750 10 L 750 34"/>
-    <path d="M 10 94 L 10 118 L 34 118"/><path d="M 726 118 L 750 118 L 750 94"/>
-  </g>
-
-  ${headingPath}
-
-  <line x1="140" y1="67" x2="620" y2="67" stroke="url(#footer-line)" stroke-width="1.5" filter="url(#line-glow)"/>
-  <circle cx="380" cy="67" r="2.2" fill="#D4A62A" filter="url(#gold-glow)"/>
-
-  ${taglinePaths}
+  <rect width="${width}" height="${height}" fill="#0F0D0C"/>
+  ${cmdPaths}
+  ${pctPath}
+  <g>${leds.join("")}</g>
+  ${endLinePaths}
 </svg>
 `;
 }
@@ -970,6 +853,6 @@ writeSvg("heading-about.svg", buildSectionBannerSvg("ABOUT_ME", "git log --graph
 writeSvg("heading-stack.svg", buildSectionBannerSvg("TECH_STACK", "ls ~/stack | wc -l", "15"));
 writeSvg("heading-stats.svg", buildSectionBannerSvg("GITHUB_STATS", "gh api telemetry"));
 writeSvg("heading-contrib.svg", buildSectionBannerSvg("CONTRIBUTION_GRAPH", "gh contribution --year"));
-writeSvg("heading-projects.svg", buildSectionBannerSvg("PROJECTS", "ls ./missions"));
-writeSvg("heading-hackathons.svg", buildSectionBannerSvg("HACKATHON_LOG", "cat ./hackathons.log"));
-writeSvg("heading-telegram.svg", buildSectionBannerSvg("TELEGRAM", "ping @chz07yon"));
+writeSvg("heading-projects.svg", buildSectionBannerSvg("PROJECTS", "gh repo list --pinned"));
+writeSvg("heading-hackathons.svg", buildSectionBannerSvg("HACKATHON_LOG", "git tag --list"));
+writeSvg("heading-telegram.svg", buildSectionBannerSvg("TELEGRAM", "cat contact.txt"));
