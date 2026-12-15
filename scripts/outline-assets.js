@@ -35,9 +35,9 @@ function writeSvg(filename, content) {
 
 function buildSectionBannerSvg(headingText, commandText, countText = "") {
   const bank = createGlyphBank("bn");
-  const nameOpts = { font: "ibm-bold", x: 30, y: 25.5, fontSize: 16, letterSpacing: 1.5, anchor: "start" };
+  const nameOpts = { font: "ibm-bold", x: 30, y: 25.5, fontSize: 15, letterSpacing: 1.4, anchor: "start" };
   const headingPath = bank.addText(headingText, nameOpts, { fill: "#EFE3CC" });
-  const nameW = measureTextWidth(headingText, { font: "ibm-bold", fontSize: 16, letterSpacing: 1.5 });
+  const nameW = measureTextWidth(headingText, { font: "ibm-bold", fontSize: 15, letterSpacing: 1.4 });
   const cmdX = Math.round(30 + nameW + 16);
   const cmdPath = bank.addText(
     commandText,
@@ -174,7 +174,7 @@ function buildHeaderSvg() {
       { text: "RED", fill: "#E30202", font: "space-bold" },
       { text: " STUDIOS", fill: "#EFE3CC" },
     ],
-    { x: 258, y: 210, anchor: "start", defaultFont: "space-regular", defaultSize: 13.4, defaultSpacing: 0.35 },
+    { x: 258, y: 210, anchor: "start", defaultFont: "space-regular", defaultSize: 13, defaultSpacing: 0.35 },
   );
 
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="256" viewBox="0 0 760 256" role="img" aria-label="CHRIS — ECE · EMBEDDED · CREATIVE STUDIO · THE RED STUDIOS">
@@ -221,7 +221,7 @@ const SOCIAL_ICONS = {
 
 function buildButtonSvg(filename, iconKey, spans, ariaLabel) {
   const font = "space-bold";
-  const fontSize = 11.2;
+  const fontSize = 11;
   const letterSpacing = 0.55;
   const fullText = spans.map((s) => s.text).join("");
   const textW = measureTextWidth(fullText, { font, fontSize, letterSpacing });
@@ -474,7 +474,7 @@ function buildProjectsFilmStripSvg() {
       const y = topY + idx * rowStep;
       const numPath = bank.addText(
         entry.num,
-        { font: "space-bold", x: 16, y, fontSize: 13.5, letterSpacing: 0.4, anchor: "start" },
+        { font: "space-bold", x: 16, y, fontSize: 13, letterSpacing: 0.4, anchor: "start" },
         { fill: "{{R100}}" },
       );
       const titleSvg = bank.addSpans(entry.title, {
@@ -482,7 +482,7 @@ function buildProjectsFilmStripSvg() {
         y,
         anchor: "start",
         defaultFont: "ibm-bold",
-        defaultSize: 14.5,
+        defaultSize: 13,
         defaultSpacing: 0.2,
       });
       const tagsSpans = [];
@@ -548,7 +548,7 @@ function buildHackathonsSvg() {
         y,
         anchor: "start",
         defaultFont: "space-regular",
-        defaultSize: 11.2,
+        defaultSize: 12,
         defaultSpacing: 0,
       });
       const statusPath = bank.addSpans(
@@ -588,12 +588,12 @@ function buildFooterSvg() {
       { text: "$ ", fill: "{{R100}}", font: "space-bold" },
       { text: "git push origin main", fill: "#EFE3CC", font: "space-regular" },
     ],
-    { x: 16, y: 24, anchor: "start", defaultSize: 11.5, defaultSpacing: 0.2 },
+    { x: 16, y: 24, anchor: "start", defaultSize: 11, defaultSpacing: 0.2 },
   );
 
   const pctPath = bank.addText(
     "100%",
-    { font: "space-bold", x: 744, y: 24, fontSize: 11.5, anchor: "end" },
+    { font: "space-bold", x: 744, y: 24, fontSize: 11, anchor: "end" },
     { fill: "{{R100}}" },
   );
 
@@ -616,7 +616,7 @@ function buildFooterSvg() {
       { text: "RED", fill: "#E30202", font: "space-bold" },
       { text: " STUDIOS", fill: "#EFE3CC", font: "space-regular" },
     ],
-    { x: 380, y: 74, anchor: "middle", defaultSize: 11.2, defaultSpacing: 0.15 },
+    { x: 380, y: 74, anchor: "middle", defaultSize: 12, defaultSpacing: 0.1 },
   );
 
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="END_OF_TRANSMISSION · built with hardware, code and a camera · THE RED STUDIOS">

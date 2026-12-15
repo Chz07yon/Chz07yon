@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="110" height="30" viewBox="0 0 110 30" role="img" aria-label="Instagram">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="108" height="30" viewBox="0 0 108 30" role="img" aria-label="Instagram">
   <defs>
     <path id="bt0" d="M54 0L7 0L7-13L24-13L24-57L7-57L7-70L54-70L54-57L37-57L37-13L54-13L54 0Z"/>
     <path id="bt1" d="M20 0L8 0L8-50L20-50L20-42L22-42Q24-46 28-49Q32-51 37-51L37-51Q41-51 45-49Q49-47 52-43Q54-38 54-31L54-31L54 0L41 0L41-28Q41-34 39-37Q36-40 32-40L32-40Q26-40 23-36Q20-32 20-26L20-26L20 0Z"/>
@@ -9,7 +9,7 @@
     <path id="bt6" d="M38 0L4 0L4-12L14-12L14-38L5-38L5-50L26-50L26-42L28-42Q30-47 33-49Q36-51 41-51L41-51Q48-51 53-46Q57-42 57-32L57-32L57-30L44-29L44-30Q44-34 42-37Q40-39 36-39L36-39Q32-39 29-36Q27-33 27-28L27-28L27-12L38-12L38 0Z"/>
     <path id="bt7" d="M16 0L4 0L4-50L16-50L16-45L18-45Q19-48 21-49Q23-51 26-51L26-51Q30-51 32-49Q34-48 35-45L35-45L37-45Q38-48 40-49Q43-51 47-51L47-51Q52-51 55-48Q58-44 58-38L58-38L58 0L45 0L45-35Q45-37 44-38Q43-39 41-39L41-39Q39-39 38-38Q37-37 37-34L37-34L37 0L24 0L24-35Q24-37 23-38Q22-39 20-39L20-39Q19-39 17-38Q16-37 16-34L16-34L16 0Z"/>
   </defs>
-  <rect width="110" height="30" fill="#0F0D0C"/>
+  <rect width="108" height="30" fill="#0F0D0C"/>
   <g transform="translate(11,8)">
     <g transform="translate(0,0)" fill="none" stroke="#EFE3CC" stroke-width="1.35">
     <rect x="1.5" y="1.5" width="11" height="11" rx="3"/>
@@ -17,7 +17,7 @@
     <circle cx="10.1" cy="3.9" r="0.75" fill="#EFE3CC" stroke="none"/>
   </g>
   </g>
-  <g fill="#EFE3CC" transform="translate(32,19) scale(0.112)"><use xlink:href="#bt0"/><use xlink:href="#bt1" x="66"/><use xlink:href="#bt2" x="132"/><use xlink:href="#bt3" x="198"/><use xlink:href="#bt4" x="264"/><use xlink:href="#bt5" x="331"/><use xlink:href="#bt6" x="397"/><use xlink:href="#bt4" x="463"/><use xlink:href="#bt7" x="529"/></g>
+  <g fill="#EFE3CC" transform="translate(32,19) scale(0.11)"><use xlink:href="#bt0"/><use xlink:href="#bt1" x="66"/><use xlink:href="#bt2" x="132"/><use xlink:href="#bt3" x="199"/><use xlink:href="#bt4" x="265"/><use xlink:href="#bt5" x="331"/><use xlink:href="#bt6" x="397"/><use xlink:href="#bt4" x="463"/><use xlink:href="#bt7" x="530"/></g>
   <rect x="11" y="25" width="4" height="4" fill="#17A1A6"/>
-  <line x1="17" y1="27" x2="99" y2="27" stroke="#11393A" stroke-width="1"/>
+  <line x1="17" y1="27" x2="97" y2="27" stroke="#11393A" stroke-width="1"/>
 </svg>

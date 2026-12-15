@@ -327,7 +327,7 @@ function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString()) {
         font: isToday ? "space-bold" : "space-regular",
         x: sx + sqSize / 2,
         y: sqY + sqSize + 15,
-        fontSize: 9.5,
+        fontSize: 10,
         anchor: "middle",
       },
       { fill: isToday ? "#EFE3CC" : theme.r80 },

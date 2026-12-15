@@ -130,6 +130,24 @@ def verify_theme_parity(config: dict | None = None) -> int:
                         f"{fname} element #{idx} @{attr}: division colour {r_val} must not use a theme token."
                     )
 
+    # Verify portrait-red.svg vs portrait-cyan.svg differ only in the 5 ramp colours
+    pr = ASSETS_DIR / "portrait-red.svg"
+    pc = ASSETS_DIR / "portrait-cyan.svg"
+    if pr.exists() and pc.exists():
+        pr_elems = list(ET.fromstring(pr.read_text(encoding="utf-8")).iter())
+        pc_elems = list(ET.fromstring(pc.read_text(encoding="utf-8")).iter())
+        if len(pr_elems) != len(pc_elems):
+            raise ValueError("portrait-red.svg and portrait-cyan.svg element counts differ.")
+        for idx, (re_el, ce_el) in enumerate(zip(pr_elems, pc_elems)):
+            if re_el.tag != ce_el.tag or set(re_el.attrib.keys()) != set(ce_el.attrib.keys()):
+                raise ValueError(f"portrait element #{idx} structure differs between red and cyan.")
+            for attr, r_val in re_el.attrib.items():
+                c_val = ce_el.attrib[attr]
+                if r_val != c_val and attr != "aria-label" and (r_val, c_val) not in expected_pairs:
+                    raise ValueError(
+                        f"portrait element #{idx} @{attr}: unexpected colour pair ({r_val!r} vs {c_val!r})."
+                    )
+
     return len(red_files)
 
 
