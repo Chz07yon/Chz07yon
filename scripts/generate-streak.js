@@ -257,11 +257,7 @@ function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString(), expli
   const theme = resolvePalette(explicitTheme, explicitMode);
   const bank = createGlyphBank("st");
   const rngBuild = createRng("streak-hud-b");
-  const rngClear = createRng("streak-hud-c");
-  const wrapCell = (bi, content) => {
-    const ci = Math.floor(rngClear() * 16);
-    return `<g class="skb${bi}"><g class="skc${ci}">${content}</g></g>`;
-  };
+  const wrapCell = (bi, content) => `<g class="skb skb${bi}">${content}</g>`;
   const scatterCell = (el) => wrapCell(Math.floor(rngBuild() * 15), el);
 
   const width = 760;

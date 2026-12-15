@@ -105,7 +105,6 @@ function buildHeaderSvg() {
   const dmW = (29 + padCols * 2 - 1) * pitch + cellSize; // 590
   const dmX = Number(((760 - dmW) / 2).toFixed(1)); // 85
   const rngBuild = createRng("header-chris-b");
-  const rngClear = createRng("header-chris-c");
 
   const dm = renderDotMatrix({
     text: "CHRIS",
@@ -123,8 +122,7 @@ function buildHeaderSvg() {
     unitId: "hd-dc",
     wrapCellFn: (el) => {
       const bi = Math.floor(rngBuild() * 14);
-      const ci = Math.floor(rngClear() * 16);
-      return `<g class="hdb${bi}"><g class="hdc${ci}">${el}</g></g>`;
+      return `<g class="hdb hdb${bi}">${el}</g>`;
     },
   });
 
@@ -752,15 +750,13 @@ function buildFooterSvg() {
 
   const ledSteps = ["{{R12}}", "{{R30}}", "{{R55}}", "{{R80}}", "{{R100}}"];
   const totalLeds = 91; // 16 + 91*8 - 2 = 742 -> symmetric 16px margins
-  const ledClearBuckets = shuffledBuckets(totalLeds + 1, 16, "footer-led-clear");
   const leds = [];
   for (let i = 0; i < totalLeds; i += 1) {
     const stepIdx = Math.min(ledSteps.length - 1, Math.floor((i / totalLeds) * ledSteps.length));
     const lx = 16 + i * 8;
     const bi = Math.min(20, Math.floor((i / totalLeds) * 21));
-    const ci = ledClearBuckets[i];
     leds.push(
-      `<g class="fgb${bi}"><rect class="fgc${ci}" x="${lx}" y="36" width="6" height="6" rx="1" fill="${ledSteps[stepIdx]}"/></g>`,
+      `<rect class="fgb fgb${bi}" x="${lx}" y="36" width="6" height="6" rx="1" fill="${ledSteps[stepIdx]}"/>`,
     );
   }
 
@@ -802,8 +798,6 @@ function buildFooterSvg() {
     seedName: "footer-text",
     mode: "wipe-ltr",
   });
-  const pctC = ledClearBuckets[totalLeds];
-
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="END_OF_TRANSMISSION · built with hardware, code and a camera · THE RED STUDIOS">
   <defs>
     ${bank.renderDefs()}
@@ -815,7 +809,7 @@ function buildFooterSvg() {
     ${cmdPaths}
     ${endLinePaths}
   </g>
-  <g class="fgb21"><g class="fgc${pctC}">${pctPath}</g></g>
+  <g class="fgb fgb21">${pctPath}</g>
   <g>${leds.join("")}</g>
 </svg>
 `;

@@ -1,8 +1,8 @@
 /**
  * Shared deterministic seeded SVG animation helper for Chz07yon/Chz07yon.
  *
- * Implements the ~11s BUILD (~2s) -> HOLD (~7s) -> CLEAR (~1.5s) -> PAUSE (~0.5s)
- * infinite cycle using pure CSS @keyframes inside @media (prefers-reduced-motion: no-preference),
+ * Implements a one-shot BUILD (~2s) animation that freezes in the built state (`forwards`)
+ * using pure CSS @keyframes inside @media (prefers-reduced-motion: no-preference),
  * leaving the fully built static state as default styling.
  */
 
@@ -47,36 +47,19 @@ function fmtPct(v) {
 
 function buildCycleCss({
   prefix,
-  cycleMs = 11000,
   buildBuckets = 16,
-  clearBuckets = 16,
   buildStartMs = 150,
   buildEndMs = 2000,
-  clearStartMs = 9000,
-  clearEndMs = 10500,
-  stepFadePct = 0.85,
+  fadeMs = 90,
   extraRules = "",
 }) {
-  const holdEndPct = fmtPct(((clearEndMs + 120) / cycleMs) * 100);
-  const resetPct = fmtPct(Math.min(99.4, holdEndPct + 0.8));
-
-  const lines = [];
+  const lines = [
+    `.${prefix}b{opacity:0;animation:${prefix}in ${fadeMs}ms linear forwards}`,
+    `@keyframes ${prefix}in{0%{opacity:0}100%{opacity:1} }`,
+  ];
   for (let i = 0; i < buildBuckets; i += 1) {
     const tMs = buildBuckets === 1 ? buildStartMs : buildStartMs + (i / (buildBuckets - 1)) * (buildEndMs - buildStartMs);
-    const startPct = fmtPct((tMs / cycleMs) * 100);
-    const onPct = fmtPct(startPct + stepFadePct);
-    lines.push(
-      `.${prefix}b${i}{opacity:0;animation:${prefix}bf${i} ${cycleMs}ms linear infinite}@keyframes ${prefix}bf${i}{0%,${startPct}%{opacity:0}${onPct}%,${holdEndPct}%{opacity:1}${resetPct}%,100%{opacity:0} }`,
-    );
-  }
-
-  for (let j = 0; j < clearBuckets; j += 1) {
-    const tMs = clearBuckets === 1 ? clearStartMs : clearStartMs + (j / (clearBuckets - 1)) * (clearEndMs - clearStartMs);
-    const cStartPct = fmtPct((tMs / cycleMs) * 100);
-    const cOffPct = fmtPct(Math.min(holdEndPct - 0.25, cStartPct + stepFadePct));
-    lines.push(
-      `.${prefix}c${j}{opacity:0;animation:${prefix}cf${j} ${cycleMs}ms linear infinite}@keyframes ${prefix}cf${j}{0%{opacity:0}0.8%,${cStartPct}%{opacity:1}${cOffPct}%,100%{opacity:0} }`,
-    );
+    lines.push(`.${prefix}b${i}{animation-delay:${Math.round(tMs)}ms}`);
   }
 
   if (extraRules) {
@@ -138,11 +121,10 @@ function buildSquareMask({
     }
   }
 
-  const clearAssign = shuffledBuckets(cells.length, clearBuckets, `${seedName}:clear`);
   const maskBody = cells
     .map(
-      (cell, idx) =>
-        `<g class="${prefix}b${cell.bi}"><rect class="${prefix}c${clearAssign[idx]}" x="${cell.cx}" y="${cell.cy}" width="${cell.cw}" height="${cell.ch}"/></g>`,
+      (cell) =>
+        `<rect class="${prefix}b ${prefix}b${cell.bi}" x="${cell.cx}" y="${cell.cy}" width="${cell.cw}" height="${cell.ch}"/>`,
     )
     .join("");
 

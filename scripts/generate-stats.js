@@ -9,7 +9,7 @@
 const fs = require("fs");
 const path = require("path");
 const { createGlyphBank } = require("./text-to-path");
-const { createRng, buildCycleCss } = require("./anim-cycle");
+const { buildCycleCss } = require("./anim-cycle");
 const themesConfig = require("./themes.json");
 
 const USERNAME = process.env.GITHUB_USERNAME || "Chz07yon";
@@ -215,9 +215,7 @@ function allocateWaffleCounts(languages) {
 function renderSvg(stats, explicitTheme, explicitMode) {
   const theme = resolvePalette(explicitTheme, explicitMode);
   const bank = createGlyphBank("sg");
-  const rngClear = createRng("stats-hud-clear");
-  const nextClear = () => Math.floor(rngClear() * 16);
-  const wrapCell = (bi, content) => `<g class="sgb${bi}"><g class="sgc${nextClear()}">${content}</g></g>`;
+  const wrapCell = (bi, content) => `<g class="sgb sgb${bi}">${content}</g>`;
 
   const width = 760;
   const height = 224;
