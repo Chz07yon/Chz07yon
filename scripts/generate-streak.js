@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 /**
  * Fetches contribution calendar data for Chz07yon via the GitHub GraphQL API
- * (using IST / Asia/Kolkata dates) and writes streak-hud.svg.
+ * (using IST / Asia/Kolkata dates) and writes a minimal 760px streak strip (streak-hud.svg).
  *
  * Design rules:
- * - Slim strip matching stats-hud.svg width, #0F0D0C self-contained background
- * - Left: odometer-style cream digit boxes on ink #0F0D0C with 1px theme accent border + brass DAY STREAK label
- * - Right: LONGEST STREAK and THIS YEAR ledger rows with dotted leaders
- * - Bottom edge: 7 squares for the last 7 days (filled = theme accent, unfilled = outline only)
- * - No glow, no gradients, no flame icons, no emoji, zero <text> elements
+ * - #0F0D0C self-contained background, zero boxes, zero brackets, zero glow, zero gradients, zero <text>
+ * - Dot-matrix 5x7 numerals for current streak (100% accent), longest streak & contributions this year (cream)
+ * - 7 small LED squares for the last 7 days labelled by IST weekday initial (oldest to newest):
+ *   filled 100% when contributed, outlined 30% when not, and today outlined in cream #EFE3CC
  */
 
 const fs = require("fs");
 const path = require("path");
-const { createGlyphBank, measureTextWidth, loadFont } = require("./text-to-path");
+const { createGlyphBank } = require("./text-to-path");
+const { renderDotMatrix, buildTextBitmap } = require("./dot-matrix");
 const themesConfig = require("./themes.json");
 
 const USERNAME = process.env.GITHUB_USERNAME || "Chz07yon";
@@ -194,178 +194,167 @@ function computeStreakMetrics(dayMap, todayIst) {
   };
 }
 
-function getCapBaselineOffset(fontKey, fontSize) {
-  const f = loadFont(fontKey);
-  const glyph = f.charToGlyph("0");
-  const bbox = glyph.getBoundingBox();
-  const scale = fontSize / f.unitsPerEm;
-  return ((bbox.y1 + bbox.y2) / 2) * scale;
+function getWeekdayInitialIst(dateStr) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const utcDay = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  return ["S", "M", "T", "W", "T", "F", "S"][utcDay];
 }
 
-function buildDottedLeaderRow(bank, { label, value, x, endX, y, fontSize, labelColor, dotColor, valueColor }) {
-  const valueStr = String(value);
-  const labelPath = bank.addText(
-    label,
-    { font: "space-bold", x, y, fontSize, anchor: "start" },
-    { fill: labelColor },
-  );
-  const valuePath = bank.addText(
-    valueStr,
-    { font: "space-bold", x: endX, y, fontSize, anchor: "end" },
-    { fill: valueColor },
-  );
+function renderCenteredDotNumeral({ valueStr, centerX, baseY, onFill, offFill, unitId, patternId }) {
+  const digits = valueStr.length;
+  let cellSize = 4.3;
+  let pitch = 5.5;
+  let rx = 1.0;
+  if (digits === 4) {
+    cellSize = 3.5;
+    pitch = 4.5;
+    rx = 0.8;
+  } else if (digits >= 5) {
+    cellSize = 2.8;
+    pitch = 3.6;
+    rx = 0.65;
+  }
 
-  const labelW = measureTextWidth(label, { font: "space-bold", fontSize });
-  const valueW = measureTextWidth(valueStr, { font: "space-bold", fontSize });
-  const dotAdvance = measureTextWidth(".", { font: "space-regular", fontSize });
+  const padCols = 1;
+  const padRows = 1;
+  const { cols, rows } = buildTextBitmap(valueStr, 1);
+  const totalCols = cols + padCols * 2;
+  const totalRows = rows + padRows * 2;
+  const totalW = (totalCols - 1) * pitch + cellSize;
+  const totalH = (totalRows - 1) * pitch + cellSize;
+  const x = Number((centerX - totalW / 2).toFixed(1));
+  const y = Number((baseY - totalH / 2).toFixed(1));
 
-  const gapPad = Math.max(10, Math.round(fontSize * 0.45));
-  const dotsStart = x + labelW + gapPad;
-  const dotsEnd = endX - valueW - gapPad;
-  const availableW = Math.max(0, dotsEnd - dotsStart);
-  const dotCount = Math.max(2, Math.floor(availableW / dotAdvance));
-  const dotsText = ".".repeat(dotCount);
-  const dotsWidth = dotCount * dotAdvance;
-  const dotsCenterX = dotsStart + availableW / 2;
-
-  const dotsPath = bank.addText(
-    dotsText,
-    { font: "space-regular", x: dotsCenterX - dotsWidth / 2, y, fontSize, anchor: "start" },
-    { fill: dotColor, "fill-opacity": "0.65" },
-  );
-
-  return `${labelPath}\n    ${dotsPath}\n    ${valuePath}`;
+  return renderDotMatrix({
+    text: valueStr,
+    x,
+    y,
+    cellSize,
+    pitch,
+    rx,
+    onFill,
+    offFill,
+    gapCols: 1,
+    padCols,
+    padRows,
+    patternId,
+    unitId,
+  });
 }
 
-function renderSvg(metrics, explicitTheme) {
+function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString()) {
   const themeName = resolveActiveTheme(explicitTheme);
   const theme = themesConfig.themes[themeName];
   const bank = createGlyphBank("st");
 
   const width = 760;
-  const height = 124;
+  const height = 98;
+  const metricBaseY = 37;
+  const labelY = 81;
 
-  // Left zone: odometer digit boxes (x: 22..246, center: 134)
-  const leftCenterX = 134;
-  const maxBoxStripW = 198;
-  const digits = String(Math.max(0, metrics.currentStreak)).split("");
-  const nDigits = digits.length;
+  const dmCurrent = renderCenteredDotNumeral({
+    valueStr: String(Math.max(0, metrics.currentStreak || 0)),
+    centerX: 96,
+    baseY: metricBaseY,
+    onFill: theme.r100,
+    offFill: theme.r12,
+    unitId: "stk-c1",
+    patternId: "stk-p1",
+  });
+  const dmLongest = renderCenteredDotNumeral({
+    valueStr: String(Math.max(0, metrics.longestStreak || 0)),
+    centerX: 276,
+    baseY: metricBaseY,
+    onFill: "#EFE3CC",
+    offFill: theme.r12,
+    unitId: "stk-c2",
+    patternId: "stk-p2",
+  });
+  const dmYear = renderCenteredDotNumeral({
+    valueStr: String(Math.max(0, metrics.contributionsThisYear || 0)),
+    centerX: 458,
+    baseY: metricBaseY,
+    onFill: "#EFE3CC",
+    offFill: theme.r12,
+    unitId: "stk-c3",
+    patternId: "stk-p3",
+  });
 
-  let boxW = 36;
-  let boxGap = 8;
-  let digitFontSize = 26;
-  if (nDigits === 4) {
-    boxW = 34;
-    boxGap = 6;
-    digitFontSize = 24;
-  } else if (nDigits >= 5) {
-    boxGap = 5;
-    boxW = Math.max(22, Math.floor((maxBoxStripW - boxGap * (nDigits - 1)) / nDigits));
-    digitFontSize = Math.max(15, Math.round(boxW * 0.72));
-  }
-
-  const boxH = 40;
-  const boxY = 18;
-  const stripW = nDigits * boxW + (nDigits - 1) * boxGap;
-  const stripStartX = leftCenterX - stripW / 2;
-  const digitBaselineY = boxY + boxH / 2 + getCapBaselineOffset("ibm-bold", digitFontSize);
-
-  const boxesSvg = digits
-    .map((ch, idx) => {
-      const bx = Number((stripStartX + idx * (boxW + boxGap)).toFixed(1));
-      const digitPath = bank.addText(
-        ch,
-        { font: "ibm-bold", x: bx + boxW / 2, y: digitBaselineY, fontSize: digitFontSize, anchor: "middle" },
-        { fill: "#EFE3CC" },
-      );
-      return `<rect x="${bx}" y="${boxY}" width="${boxW}" height="${boxH}" rx="3" fill="#0F0D0C" stroke="${theme.accent}" stroke-width="1"/>\n    ${digitPath}`;
-    })
-    .join("\n    ");
-
-  const dayStreakLabel = bank.addText(
+  const lblCurrent = bank.addText(
     "CURRENT STREAK",
-    { font: "space-bold", x: leftCenterX, y: 76, fontSize: 11, letterSpacing: 1.0, anchor: "middle" },
-    { fill: "#D4A62A" },
+    { font: "space-regular", x: 96, y: labelY, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
+    { fill: "#EFE3CC" },
+  );
+  const lblLongest = bank.addText(
+    "LONGEST STREAK",
+    { font: "space-regular", x: 276, y: labelY, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
+    { fill: "#EFE3CC" },
+  );
+  const lblYear = bank.addText(
+    "THIS YEAR",
+    { font: "space-regular", x: 458, y: labelY, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
+    { fill: "#EFE3CC" },
+  );
+  const lblLast7 = bank.addText(
+    "LAST 7 DAYS",
+    { font: "space-regular", x: 655, y: labelY, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
+    { fill: "#EFE3CC" },
   );
 
-  // Right zone: two ledger rows with dotted leaders (x: 274..714)
-  const rowFontSize = 12.5;
-  const longestRow = buildDottedLeaderRow(bank, {
-    label: "LONGEST STREAK",
-    value: metrics.longestStreak,
-    x: 274,
-    endX: 714,
-    y: 39,
-    fontSize: rowFontSize,
-    labelColor: "#D4A62A",
-    dotColor: "#8A8A8A",
-    valueColor: "#EFE3CC",
-  });
-  const yearRow = buildDottedLeaderRow(bank, {
-    label: "CONTRIBUTIONS THIS YEAR",
-    value: metrics.contributionsThisYear,
-    x: 274,
-    endX: 714,
-    y: 68,
-    fontSize: rowFontSize,
-    labelColor: "#D4A62A",
-    dotColor: "#8A8A8A",
-    valueColor: "#EFE3CC",
-  });
-
-  // Bottom edge: 7 small squares for the last 7 days
-  const sqSize = 12;
-  const sqGap = 10;
+  const sqSize = 15;
+  const sqGap = 9;
   const sqTotalW = 7 * sqSize + 6 * sqGap;
-  const sqStartX = (width - sqTotalW) / 2;
-  const sqY = 95;
-  const daysSvg = metrics.last7Days
-    .map((active, i) => {
-      const sx = sqStartX + i * (sqSize + sqGap);
-      const fill = active ? theme.accent : "none";
-      return `<rect x="${sx}" y="${sqY}" width="${sqSize}" height="${sqSize}" rx="2" fill="${fill}" stroke="${theme.accent}" stroke-width="1"/>`;
-    })
-    .join("\n    ");
+  const sqStartX = 655 - sqTotalW / 2;
+  const sqY = 24;
+
+  const daysSvg = Array.from({ length: 7 }, (_, i) => {
+    const active = Boolean(metrics.last7Days && metrics.last7Days[i]);
+    const isToday = i === 6;
+    const dateStr = addDays(todayIst, i - 6);
+    const dayLetter = getWeekdayInitialIst(dateStr);
+    const sx = Number((sqStartX + i * (sqSize + sqGap)).toFixed(1));
+
+    const fill = active ? theme.r100 : "none";
+    const strokeAttr = isToday
+      ? ` stroke="#EFE3CC" stroke-width="1.5"`
+      : active
+        ? ""
+        : ` stroke="${theme.r30}" stroke-width="1.1"`;
+
+    const dayLabel = bank.addText(
+      dayLetter,
+      {
+        font: isToday ? "space-bold" : "space-regular",
+        x: sx + sqSize / 2,
+        y: sqY + sqSize + 15,
+        fontSize: 9.5,
+        anchor: "middle",
+      },
+      { fill: isToday ? "#EFE3CC" : theme.r80 },
+    );
+
+    return `<rect x="${sx}" y="${sqY}" width="${sqSize}" height="${sqSize}" rx="2.5" fill="${fill}"${strokeAttr}/>\n    ${dayLabel}`;
+  }).join("\n    ");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="GitHub streak: current streak ${metrics.currentStreak}, longest ${metrics.longestStreak}, contributions this year ${metrics.contributionsThisYear}">
   <defs>
+    ${dmCurrent.defs}
+    ${dmLongest.defs}
+    ${dmYear.defs}
     ${bank.renderDefs()}
   </defs>
-
-  <!-- Self-contained solid Ink background -->
   <rect width="${width}" height="${height}" fill="#0F0D0C"/>
-
-  <!-- Brass HUD corner brackets (no glow) -->
-  <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square">
-    <path d="M 10 30 L 10 7 L 32 7"/>
-    <path d="M 728 7 L 750 7 L 750 30"/>
-    <path d="M 10 94 L 10 117 L 32 117"/>
-    <path d="M 728 117 L 750 117 L 750 94"/>
-  </g>
-
-  <!-- Flat panel container (no gradients, no glow) -->
-  <rect x="22" y="10" width="716" height="104" rx="4" fill="#120F0E" stroke="${theme.border}" stroke-width="1"/>
-
-  <!-- Vertical divider between odometer and ledger -->
-  <line x1="248" y1="18" x2="248" y2="82" stroke="${theme.border}" stroke-width="1"/>
-
-  <!-- Left: Odometer current streak -->
-  <g>
-    ${boxesSvg}
-    ${dayStreakLabel}
-  </g>
-
-  <!-- Right: Ledger rows -->
-  <g>
-    ${longestRow}
-    ${yearRow}
-  </g>
-
-  <!-- Bottom separator + 7-day activity squares -->
-  <line x1="40" y1="88" x2="720" y2="88" stroke="${theme.border}" stroke-width="1"/>
-  <g>
-    ${daysSvg}
-  </g>
+  ${dmCurrent.markup}
+  ${lblCurrent}
+  <line x1="186" y1="16" x2="186" y2="84" stroke="${theme.r30}" stroke-width="1"/>
+  ${dmLongest.markup}
+  ${lblLongest}
+  <line x1="366" y1="16" x2="366" y2="84" stroke="${theme.r30}" stroke-width="1"/>
+  ${dmYear.markup}
+  ${lblYear}
+  <line x1="550" y1="16" x2="550" y2="84" stroke="${theme.r30}" stroke-width="1"/>
+  ${daysSvg}
+  ${lblLast7}
 </svg>
 `;
 }
@@ -396,7 +385,7 @@ async function main() {
     }
   }
 
-  const svg = renderSvg(metrics);
+  const svg = renderSvg(metrics, undefined, todayIst);
 
   if (/<text\b|<script\b|<foreignObject\b|<linearGradient\b|<radialGradient\b|<filter\b/i.test(svg)) {
     throw new Error("Disallowed tag (<text>, <script>, <foreignObject>, gradient, or filter) detected in streak-hud.svg");
