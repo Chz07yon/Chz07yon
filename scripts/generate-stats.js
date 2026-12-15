@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
- * Fetches GitHub statistics and top 5 languages for chz07yon via the
- * GitHub GraphQL API and writes a static 1000x220 HUD SVG (stats-hud.svg).
+ * Fetches GitHub statistics and top 5 languages for Chz07yon via the
+ * GitHub GraphQL API and writes a static 760x224 two-column SVG (stats-hud.svg).
+ * Left column: stacked LED-block bars for stats.
+ * Right column: 10x10 waffle grid + legend for top 5 languages.
  */
 
 const fs = require("fs");
@@ -11,7 +13,7 @@ const themesConfig = require("./themes.json");
 
 const USERNAME = process.env.GITHUB_USERNAME || "Chz07yon";
 const OUTPUT_PATH = process.argv[2] || "out/stats-hud.svg";
-// Matches entries listed in assets/templates/hackathons.svg (4) and projects.svg (3)
+// Matches entries listed in hackathons.svg (4) and projects.svg (3)
 const HACKATHONS_ENTERED = 4;
 const LIVE_PROJECTS = 3;
 
@@ -163,11 +165,41 @@ function escapeXml(str) {
 
 function truncateLabel(str, maxLen) {
   if (str.length <= maxLen) return str;
-  return str.slice(0, maxLen - 1) + "…";
+  return str.slice(0, maxLen - 1) + "\u2026";
 }
 
 function formatNumber(n) {
   return Number(n || 0).toLocaleString("en-US");
+}
+
+function computeScaleMax(values) {
+  const sorted = [...values].map((v) => Math.max(0, Number(v) || 0)).sort((a, b) => b - a);
+  const largest = sorted[0] || 0;
+  const second = sorted[1] || 0;
+  // Cap outliers when the largest exceeds 2.5x the second-largest so small metrics remain legible
+  if (largest > Math.max(14, second * 2.5)) {
+    return Math.max(14, Math.ceil(second * 1.5));
+  }
+  return Math.max(14, largest);
+}
+
+function allocateWaffleCounts(languages) {
+  if (!languages || languages.length === 0) return [];
+  const weights = languages.map((l) => Math.max(0, Number(l.pct) || 0));
+  const sum = weights.reduce((a, b) => a + b, 0);
+  if (sum <= 0) return languages.map(() => 0);
+
+  const exact = weights.map((w) => (w / sum) * 100);
+  const counts = exact.map((e) => Math.floor(e));
+  let remainder = 100 - counts.reduce((a, b) => a + b, 0);
+
+  const order = exact
+    .map((e, i) => ({ i, frac: e - counts[i] }))
+    .sort((a, b) => b.frac - a.frac);
+  for (let k = 0; k < remainder; k += 1) {
+    counts[order[k % order.length].i] += 1;
+  }
+  return counts;
 }
 
 function renderSvg(stats, explicitTheme) {
@@ -176,165 +208,156 @@ function renderSvg(stats, explicitTheme) {
   const bank = createGlyphBank("sg");
 
   const width = 760;
-  const height = 346;
+  const height = 224;
 
-  const statRows = [
-    ["PUBLIC REPOS", formatNumber(stats.publicRepos)],
-    ["HACKATHONS ENTERED", formatNumber(stats.hackathonsEntered ?? HACKATHONS_ENTERED)],
-    ["COMMITS THIS YEAR", formatNumber(stats.commitsThisYear)],
-    ["PULL REQUESTS", formatNumber(stats.pullRequests)],
-    ["LIVE PROJECTS", formatNumber(stats.liveProjects ?? LIVE_PROJECTS)],
+  // Sub-labels for the two columns
+  const statsHeading = bank.addText(
+    "stats",
+    { font: "space-bold", x: 26, y: 24, fontSize: 11, letterSpacing: 0.8, anchor: "start" },
+    { fill: theme.r55 },
+  );
+  const langsHeading = bank.addText(
+    "languages",
+    { font: "space-bold", x: 422, y: 24, fontSize: 11, letterSpacing: 0.8, anchor: "start" },
+    { fill: theme.r55 },
+  );
+
+  // Left column: 5 stacked LED-block bars (blocks 6px, 2px gap -> 8px pitch)
+  const metrics = [
+    { label: "COMMITS", value: Number(stats.commitsThisYear) || 0 },
+    { label: "PRs", value: Number(stats.pullRequests) || 0 },
+    { label: "REPOS", value: Number(stats.publicRepos) || 0 },
+    { label: "HACKS", value: Number(stats.hackathonsEntered ?? HACKATHONS_ENTERED) || 0 },
+    { label: "LIVE", value: Number(stats.liveProjects ?? LIVE_PROJECTS) || 0 },
   ];
 
-  const statRowsSvg = statRows
-    .map(([label, value], i) => {
-      const y = 66 + i * 21;
-      const lineSvg =
-        i < statRows.length - 1
-          ? `<line x1="44" y1="${y + 7}" x2="716" y2="${y + 7}" stroke="${theme.border}" stroke-opacity="0.38" stroke-width="1"/>`
-          : "";
-      const labelPath = bank.addText(
-        label,
-        { font: "space-bold", x: 44, y, fontSize: 12.7, letterSpacing: 0.2, anchor: "start" },
-        { fill: "#D4A62A" },
-      );
-      const colonPath = bank.addText(
-        ":",
-        { font: "space-regular", x: 204, y, fontSize: 12.7, anchor: "start" },
-        { fill: "#8a8a8a" },
-      );
-      const valPath = bank.addText(
-        value,
-        { font: "space-bold", x: 716, y, fontSize: 13, anchor: "end" },
+  const maxRows = 14;
+  const blockSize = 6;
+  const blockGap = 2;
+  const pitch = blockSize + blockGap; // 8px
+  const colsPerBar = 3; // 3x6 + 2x2 = 22px bar width
+  const barBottomY = 186;
+  const scaleMax = computeScaleMax(metrics.map((m) => m.value));
+
+  const leftAreaX = 16;
+  const leftAreaW = 360;
+  const slotW = leftAreaW / metrics.length; // 72px
+
+  const barsSvg = metrics
+    .map((m, idx) => {
+      const cx = Number((leftAreaX + slotW * (idx + 0.5)).toFixed(1));
+      const barLeft = Number((cx - (colsPerBar * pitch - blockGap) / 2).toFixed(1));
+      const rowsFilled =
+        m.value <= 0
+          ? 0
+          : Math.min(maxRows, Math.max(1, Math.round((Math.min(m.value, scaleMax) / scaleMax) * maxRows)));
+
+      const blocks = [];
+      for (let r = 0; r < rowsFilled; r += 1) {
+        const y = barBottomY - (r + 1) * blockSize - r * blockGap;
+        const ratio = rowsFilled <= 1 ? 1 : r / (rowsFilled - 1);
+        let fill = theme.r55;
+        if (ratio >= 0.68) fill = theme.r100;
+        else if (ratio >= 0.34) fill = theme.r80;
+
+        for (let c = 0; c < colsPerBar; c += 1) {
+          const x = Number((barLeft + c * pitch).toFixed(1));
+          blocks.push(`<rect x="${x}" y="${y}" width="${blockSize}" height="${blockSize}" rx="1" fill="${fill}"/>`);
+        }
+      }
+
+      const barTopY =
+        rowsFilled > 0
+          ? barBottomY - rowsFilled * blockSize - (rowsFilled - 1) * blockGap
+          : barBottomY - 2;
+      const numPath = bank.addText(
+        formatNumber(m.value),
+        { font: "ibm-bold", x: cx, y: barTopY - 8, fontSize: 13.5, anchor: "middle" },
         { fill: "#EFE3CC" },
       );
-      return `
-    ${labelPath}
-    ${colonPath}
-    ${valPath}
-    ${lineSvg}`;
+      const lblPath = bank.addText(
+        m.label,
+        { font: "space-regular", x: cx, y: barBottomY + 18, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
+        { fill: "#EFE3CC" },
+      );
+
+      return `  ${blocks.join("")}\n  ${numPath}\n  ${lblPath}`;
     })
-    .join("");
+    .join("\n");
 
-  // Theme border-to-accent rank ramp (rank 0 = brightest accent, rank 4 = deep border)
-  const rampColors = theme.statsRamp;
-  const trackX = 186;
-  const trackW = 468;
+  // Right column: 10x10 waffle grid + Space Mono legend
+  const waffleSteps = [theme.r100, theme.r80, theme.r55, theme.r30, theme.r12];
+  const langs = (stats.topLanguages || []).slice(0, 5);
+  const cellCounts = allocateWaffleCounts(langs);
 
-  let langsSvg = "";
-  if (stats.topLanguages.length === 0) {
-    langsSvg = bank.addText(
-      "No public language data available",
-      { font: "space-regular", x: 380, y: 274, fontSize: 12, anchor: "middle" },
-      { fill: "#8a8a8a" },
+  const cellFills = [];
+  cellCounts.forEach((count, langIdx) => {
+    const color = waffleSteps[langIdx] || theme.r12;
+    for (let k = 0; k < count; k += 1) {
+      cellFills.push(color);
+    }
+  });
+  while (cellFills.length < 100) {
+    cellFills.push(theme.r12);
+  }
+
+  const waffleX = 412;
+  const waffleY = 50;
+  const wCell = 11;
+  const wGap = 3;
+  const wPitch = wCell + wGap; // 14px -> 137x137
+
+  const waffleCells = [];
+  for (let row = 0; row < 10; row += 1) {
+    for (let col = 0; col < 10; col += 1) {
+      const idx = row * 10 + col;
+      const x = waffleX + col * wPitch;
+      const y = waffleY + row * wPitch;
+      waffleCells.push(`<rect x="${x}" y="${y}" width="${wCell}" height="${wCell}" rx="1.8" fill="${cellFills[idx]}"/>`);
+    }
+  }
+
+  let legendSvg = "";
+  if (langs.length === 0) {
+    legendSvg = bank.addText(
+      "No public language data",
+      { font: "space-regular", x: 568, y: 120, fontSize: 10.5, anchor: "start" },
+      { fill: theme.r55 },
     );
   } else {
-    langsSvg = stats.topLanguages
+    legendSvg = langs
       .map((lang, i) => {
-        const y = 232 + i * 21;
-        const barY = y - 9;
-        const fillW = Math.max(6, Math.round((lang.pct / 100) * (trackW - 2)));
-        const pctLabel = `${lang.pct.toFixed(1)}%`;
-        const barColor = rampColors[i] || theme.border;
-        const glowAttr = i <= 1 ? ' filter="url(#accent-glow)"' : "";
-        const langPath = bank.addText(
-          truncateLabel(lang.name, 14),
-          { font: "space-bold", x: 44, y, fontSize: 12.7, anchor: "start" },
+        const y = 66 + i * 26;
+        const swatchFill = waffleSteps[i] || theme.r12;
+        const namePath = bank.addText(
+          truncateLabel(lang.name, 12),
+          { font: "space-regular", x: 584, y, fontSize: 11, anchor: "start" },
           { fill: "#EFE3CC" },
         );
         const pctPath = bank.addText(
-          pctLabel,
-          { font: "space-regular", x: 716, y, fontSize: 12.7, anchor: "end" },
+          `${lang.pct.toFixed(1)}%`,
+          { font: "space-bold", x: 744, y, fontSize: 11, anchor: "end" },
           { fill: "#EFE3CC" },
         );
-        return `
-    ${langPath}
-    <rect x="${trackX}" y="${barY}" width="${trackW}" height="10" rx="2" fill="#15100F" stroke="${theme.border}" stroke-width="1"/>
-    <rect x="${trackX + 1}" y="${barY + 1}" width="${fillW}" height="8" rx="1.5" fill="${barColor}"${glowAttr}/>
-    ${pctPath}`;
+        return `  <rect x="568" y="${y - 8.5}" width="9" height="9" rx="1.5" fill="${swatchFill}"/>\n  ${namePath}\n  ${pctPath}`;
       })
-      .join("");
+      .join("\n");
   }
-
-  const statsHeading = bank.addText(
-    "STATS",
-    { font: "ibm-bold", x: 56, y: 36, fontSize: 14.5, letterSpacing: 1.2, anchor: "start" },
-    { fill: "#EFE3CC" },
-  );
-  const handlePath = bank.addText(
-    `@${USERNAME}`,
-    { font: "space-regular", x: 716, y: 35, fontSize: 12.7, anchor: "end" },
-    { fill: "#D4A62A" },
-  );
-  const langsHeading = bank.addText(
-    "TOP_LANGUAGES",
-    { font: "ibm-bold", x: 56, y: 202, fontSize: 14.5, letterSpacing: 1.2, anchor: "start" },
-    { fill: "#EFE3CC" },
-  );
 
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="GitHub Stats and Top Languages for ${escapeXml(USERNAME)}">
   <defs>
-    <radialGradient id="stats-aura" cx="50%" cy="50%" r="58%">
-      <stop offset="0%" stop-color="${theme.border}" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="panel-glass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#171211" stop-opacity="0.78"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0.88"/>
-    </linearGradient>
-    <filter id="gold-glow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="accent-glow" x="-15%" y="-60%" width="130%" height="220%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
     ${bank.renderDefs()}
   </defs>
-
-  <!-- Self-contained solid background -->
   <rect width="${width}" height="${height}" fill="#0F0D0C"/>
-  <rect width="${width}" height="${height}" fill="url(#stats-aura)"/>
-
-  <!-- Brass HUD corner brackets -->
-  <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">
-    <path d="M 10 36 L 10 10 L 36 10"/>
-    <path d="M 724 10 L 750 10 L 750 36"/>
-    <path d="M 10 ${height - 36} L 10 ${height - 10} L 36 ${height - 10}"/>
-    <path d="M 724 ${height - 10} L 750 ${height - 10} L 750 ${height - 36}"/>
-  </g>
-
-  <!-- Top Panel: STATS -->
-  <g>
-    <rect x="22" y="14" width="716" height="152" rx="4" fill="url(#panel-glass)" stroke="${theme.border}" stroke-width="1"/>
-    <line x1="36" y1="15" x2="724" y2="15" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
-    <rect x="44" y="23" width="3.5" height="15" rx="1" fill="#D4A62A" filter="url(#gold-glow)"/>
-    ${statsHeading}
-    ${handlePath}
-    <line x1="44" y1="47" x2="716" y2="47" stroke="${theme.border}" stroke-width="1"/>
-    ${statRowsSvg}
-  </g>
-
-  <!-- Center bridge link -->
-  <line x1="36" y1="173" x2="724" y2="173" stroke="${theme.border}" stroke-opacity="0.55" stroke-width="1"/>
-  <circle cx="380" cy="173" r="2.2" fill="#D4A62A"/>
-
-  <!-- Bottom Panel: TOP_LANGUAGES -->
-  <g>
-    <rect x="22" y="180" width="716" height="152" rx="4" fill="url(#panel-glass)" stroke="${theme.border}" stroke-width="1"/>
-    <line x1="36" y1="181" x2="724" y2="181" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
-    <rect x="44" y="189" width="3.5" height="15" rx="1" fill="${theme.accent}" filter="url(#accent-glow)"/>
-    ${langsHeading}
-    <line x1="44" y1="213" x2="716" y2="213" stroke="${theme.border}" stroke-width="1"/>
-    ${langsSvg}
-  </g>
+  <rect x="16" y="17.5" width="5" height="5" fill="${theme.r100}"/>
+  ${statsHeading}
+  <line x1="20" y1="${barBottomY + 2}" x2="372" y2="${barBottomY + 2}" stroke="${theme.r30}" stroke-width="1"/>
+${barsSvg}
+  <line x1="392" y1="18" x2="392" y2="206" stroke="${theme.r30}" stroke-width="1"/>
+  <rect x="412" y="17.5" width="5" height="5" fill="${theme.r100}"/>
+  ${langsHeading}
+  ${waffleCells.join("")}
+${legendSvg}
 </svg>
 `;
 }
@@ -366,4 +389,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { renderSvg };
+module.exports = { renderSvg, computeScaleMax, allocateWaffleCounts };
