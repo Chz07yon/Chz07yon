@@ -14,13 +14,9 @@
 
 <!-- ==================== ABOUT ==================== -->
 
-<img src="assets/theme/heading-about.svg" width="100%" alt="ABOUT_ME — cat ~/about" />
+<img src="assets/theme/heading-about.svg" width="100%" alt="ABOUT_ME — git log --graph" />
 
-<img src="assets/theme/about.svg" width="100%" alt="chris@redstudios:~/about — About Chris" />
-
-<!-- ==================== LANES ==================== -->
-
-<img src="assets/theme/lanes.svg" width="100%" alt="ENGINEER and STUDIO lanes" />
+<img src="assets/theme/about.svg" width="100%" alt="git log --graph — About Chris commit timeline" />
 
 <img src="assets/theme/divider.svg" width="100%" alt="" />
 
@@ -61,7 +57,7 @@
 
 <!-- ==================== CONTRIBUTION GRAPH ==================== -->
 
-<img src="assets/theme/heading-contrib.svg" width="100%" alt="CONTRIBUTION_GRAPH — git log --graph" />
+<img src="assets/theme/heading-contrib.svg" width="100%" alt="CONTRIBUTION_GRAPH — gh contribution --year" />
 
 <img src="https://raw.githubusercontent.com/Chz07yon/Chz07yon/output/github-snake-hud.svg" width="100%" alt="Contribution snake" />
 

@@ -251,132 +251,100 @@ function buildButtonSvg(filename, iconKey, spans, ariaLabel) {
 
 function buildAboutSvg() {
   const bank = createGlyphBank("ag");
-  const titleBar = bank.addText(
-    "chris@redstudios:~/about",
-    { font: "space-regular", x: 380, y: 34, fontSize: 12.5, letterSpacing: 0.3, anchor: "middle" },
-    { fill: "#8a8a8a" },
-  );
-
-  const rows = [
-    { key: "NAME", spans: [{ text: "Chris", fill: "#EFE3CC" }] },
-    { key: "ROLE", spans: [{ text: "ECE Undergraduate | Embedded + Web | Creative Studio Founder", fill: "#EFE3CC" }] },
-    { key: "INSTITUTION", spans: [{ text: "Vidyavardhaka College of Engineering, Mysuru", fill: "#EFE3CC" }] },
-    { key: "STATUS", spans: [{ text: "[ ONLINE ]", fill: "#EFE3CC" }], statusDot: true },
-    { key: "HARDWARE", spans: [{ text: "Arduino \u00B7 ESP32 \u00B7 IR / LDR / Ultrasonic sensors", fill: "#EFE3CC" }] },
+  const commits = [
     {
-      key: "STUDIO",
+      hash: "f8a2",
+      head: true,
+      spans: [{ text: "joined the Media Committee, ICYM Kokkada Parish", fill: "#EFE3CC" }],
+    },
+    {
+      hash: "d4c1",
+      spans: [{ text: "built the Sustain-IQ 24-hour hackathon event clock", fill: "#EFE3CC" }],
+    },
+    {
+      hash: "b93e",
+      spans: [{ text: "entered Tech Nova NextGen Build-a-thon: smart drainage", fill: "#EFE3CC" }],
+    },
+    {
+      hash: "9e70",
+      spans: [{ text: "entered Karnataka Hardware Hackathon: AI Road Health Scanner", fill: "#EFE3CC" }],
+    },
+    {
+      hash: "7a14",
+      spans: [{ text: "shipped VVCE Connect, campus platform on Supabase", fill: "#EFE3CC" }],
+    },
+    {
+      hash: "5c8b",
+      spans: [{ text: "built Smart Disaster Monitoring System for Smart India Hackathon", fill: "#EFE3CC" }],
+    },
+    {
+      hash: "3f29",
       spans: [
-        { text: "THE ", fill: "#EFE3CC" },
-        { text: "RED", fill: "#C0392B", font: "space-bold" },
-        { text: " STUDIOS \u2192 ", fill: "#EFE3CC" },
-        { text: "RED", fill: "#C0392B", font: "space-bold" },
-        { text: " (photo/video) + ", fill: "#EFE3CC" },
-        { text: "CYAN", fill: "#2A7F9E", font: "space-bold" },
-        { text: " (digital design)", fill: "#EFE3CC" },
+        { text: "founded THE ", fill: "#EFE3CC" },
+        { text: "RED", fill: "#E30202", font: "space-bold" },
+        { text: " STUDIOS (", fill: "#EFE3CC" },
+        { text: "RED", fill: "#E30202", font: "space-bold" },
+        { text: " photo/video + ", fill: "#EFE3CC" },
+        { text: "CYAN", fill: "#17A1A6", font: "space-bold" },
+        { text: " digital design)", fill: "#EFE3CC" },
       ],
     },
-    { key: "COMMUNITY", spans: [{ text: "Media Committee, ICYM Kokkada Parish", fill: "#EFE3CC" }] },
-    { key: "MISSION", spans: [{ text: "Merging hardware, software and visual storytelling", fill: "#EFE3CC" }] },
+    {
+      hash: "1a00",
+      spans: [{ text: "init: ECE student, VVCE Mysuru", fill: "#EFE3CC" }],
+    },
   ];
 
-  const keyX = 42;
-  const colonX = 138;
-  const valX = 154;
-  const rowStep = 27;
-  const startY = 78;
+  const railX = 24;
+  const hashX = 42;
+  const msgX = 88;
+  const startY = 28;
+  const rowStep = 34;
+  const totalH = startY + (commits.length - 1) * rowStep + 22;
 
-  const rowsSvg = rows
-    .map((r, i) => {
-      const y = startY + i * rowStep;
-      const keyPath = bank.addText(
-        r.key,
-        { font: "space-bold", x: keyX, y, fontSize: 12.5, letterSpacing: 0.2, anchor: "start" },
-        { fill: "#D4A62A" },
-      );
-      const sepPath = bank.addText(
-        ":",
-        { font: "space-bold", x: colonX, y, fontSize: 12.5, anchor: "start" },
-        { fill: "#8a8a8a" },
-      );
-      const valPaths = bank.addSpans(r.spans, {
-        x: valX,
-        y,
-        anchor: "start",
-        defaultFont: "space-regular",
-        defaultSize: 13,
-        defaultSpacing: 0,
-      });
-      const dotSvg = r.statusDot
-        ? `\n  <circle cx="246" cy="${y - 4}" r="4.5" fill="#5FB36B" fill-opacity="0.25" filter="url(#green-glow)"/>\n  <circle cx="246" cy="${y - 4}" r="3.4" fill="#5FB36B" filter="url(#green-glow)"/>`
-        : "";
-      return `  ${keyPath}\n  ${sepPath}\n  ${valPaths}${dotSvg}`;
+  const spineSegments = commits
+    .slice(0, -1)
+    .map((_, i) => {
+      const y1 = startY - 4 + i * rowStep + 6;
+      const y2 = startY - 4 + (i + 1) * rowStep - 6;
+      return `  <line x1="${railX}" y1="${y1}" x2="${railX}" y2="${y2}" stroke="{{R30}}" stroke-width="1"/>`;
     })
     .join("\n");
 
-  const totalH = 312;
-  const panelH = totalH - 32;
-  const barY = totalH - 28;
+  const rowsSvg = commits
+    .map((c, i) => {
+      const y = startY + i * rowStep;
+      const cy = y - 4;
+      const sqSize = c.head ? 7 : 6;
+      const sqFill = c.head ? "{{R100}}" : "{{R80}}";
+      const nodeSq = `  <rect x="${railX - sqSize / 2}" y="${cy - sqSize / 2}" width="${sqSize}" height="${sqSize}" fill="${sqFill}"/>`;
+      const hashPath = bank.addText(
+        c.hash,
+        { font: "space-regular", x: hashX, y, fontSize: 12, letterSpacing: 0.4, anchor: "start" },
+        { fill: "{{R30}}" },
+      );
+      const rowSpans = c.head
+        ? [{ text: "(HEAD -> main) ", fill: "{{R100}}", font: "space-bold" }, ...c.spans]
+        : c.spans;
+      const msgPath = bank.addSpans(rowSpans, {
+        x: msgX,
+        y,
+        anchor: "start",
+        defaultFont: "space-regular",
+        defaultSize: 12.8,
+        defaultSpacing: 0,
+      });
+      return `${nodeSq}\n  ${hashPath}\n  ${msgPath}`;
+    })
+    .join("\n");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="${totalH}" viewBox="0 0 760 ${totalH}" role="img" aria-label="chris@redstudios:~/about — Chris profile terminal">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="${totalH}" viewBox="0 0 760 ${totalH}" role="img" aria-label="git log --graph — About Chris commit history">
   <defs>
-    <radialGradient id="term-aura" cx="50%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="{{BORDER}}" stop-opacity="0.34"/>
-      <stop offset="65%" stop-color="#1A1110" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="term-glass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#171211" stop-opacity="0.80"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0.88"/>
-    </linearGradient>
-    <linearGradient id="titlebar-fill" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#201513" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#15100F" stop-opacity="0.92"/>
-    </linearGradient>
-    <pattern id="term-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="{{BORDER}}" stroke-width="0.5" stroke-opacity="0.18"/>
-    </pattern>
-    <filter id="gold-glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="green-glow" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
     ${bank.renderDefs()}
   </defs>
-
   <rect width="760" height="${totalH}" fill="#0F0D0C"/>
-  <rect width="760" height="${totalH}" fill="url(#term-aura)"/>
-
-  <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#gold-glow)">
-    <path d="M 10 36 L 10 10 L 36 10"/><path d="M 724 10 L 750 10 L 750 36"/>
-    <path d="M 10 ${totalH - 36} L 10 ${totalH - 10} L 36 ${totalH - 10}"/><path d="M 724 ${totalH - 10} L 750 ${totalH - 10} L 750 ${totalH - 36}"/>
-  </g>
-  <g fill="none" stroke="#D4A62A" stroke-width="1" stroke-opacity="0.35">
-    <path d="M 14 104 L 14 146 L 22 154"/><path d="M 746 104 L 746 146 L 738 154"/>
-  </g>
-  <g fill="#D4A62A" fill-opacity="0.5">
-    <circle cx="14" cy="104" r="1.8"/><circle cx="746" cy="104" r="1.8"/>
-  </g>
-
-  <rect x="22" y="16" width="716" height="${panelH}" rx="6" fill="url(#term-glass)" stroke="{{BORDER}}" stroke-width="1"/>
-  <rect x="22" y="16" width="716" height="${panelH}" rx="6" fill="url(#term-grid)" opacity="0.55"/>
-
-  <path d="M 22 22 Q 22 16 28 16 L 732 16 Q 738 16 738 22 L 738 46 L 22 46 Z" fill="url(#titlebar-fill)"/>
-  <line x1="22" y1="46" x2="738" y2="46" stroke="{{BORDER}}" stroke-width="1"/>
-  <line x1="34" y1="17" x2="726" y2="17" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
-
-  <circle cx="42" cy="31" r="4.8" fill="{{ACCENT}}"/>
-  <circle cx="60" cy="31" r="4.8" fill="#D4A62A"/>
-  <circle cx="78" cy="31" r="4.8" fill="#5FB36B"/>
-  ${titleBar}
-
+${spineSegments}
 ${rowsSvg}
-
-  <line x1="44" y1="${barY}" x2="716" y2="${barY}" stroke="{{BORDER}}" stroke-width="1" stroke-opacity="0.55"/>
-  <rect x="44" y="${barY - 1}" width="36" height="2" fill="{{ACCENT}}"/>
-  <rect x="698" y="${barY - 1}" width="18" height="2" fill="#D4A62A"/>
 </svg>
 `;
 }
@@ -910,10 +878,10 @@ writeSvg("projects.svg", buildProjectsFilmStripSvg());
 writeSvg("hackathons.svg", buildHackathonsSvg());
 writeSvg("footer.svg", buildFooterSvg());
 
-writeSvg("heading-about.svg", buildSectionBannerSvg("ABOUT_ME", "cat ~/about"));
+writeSvg("heading-about.svg", buildSectionBannerSvg("ABOUT_ME", "git log --graph"));
 writeSvg("heading-stack.svg", buildSectionBannerSvg("TECH_STACK", "ls ./tools"));
 writeSvg("heading-stats.svg", buildSectionBannerSvg("GITHUB_STATS", "gh api telemetry"));
-writeSvg("heading-contrib.svg", buildSectionBannerSvg("CONTRIBUTION_GRAPH", "git log --graph"));
+writeSvg("heading-contrib.svg", buildSectionBannerSvg("CONTRIBUTION_GRAPH", "gh contribution --year"));
 writeSvg("heading-projects.svg", buildSectionBannerSvg("PROJECTS", "ls ./missions"));
 writeSvg("heading-hackathons.svg", buildSectionBannerSvg("HACKATHON_LOG", "cat ./hackathons.log"));
 writeSvg("heading-telegram.svg", buildSectionBannerSvg("TELEGRAM", "ping @chz07yon"));
