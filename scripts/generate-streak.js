@@ -14,6 +14,7 @@ const fs = require("fs");
 const path = require("path");
 const { createGlyphBank } = require("./text-to-path");
 const { renderDotMatrix, buildTextBitmap } = require("./dot-matrix");
+const { createRng, buildCycleCss } = require("./anim-cycle");
 const themesConfig = require("./themes.json");
 
 const USERNAME = process.env.GITHUB_USERNAME || "Chz07yon";
@@ -209,7 +210,7 @@ function getWeekdayInitialIst(dateStr) {
   return ["S", "M", "T", "W", "T", "F", "S"][utcDay];
 }
 
-function renderCenteredDotNumeral({ valueStr, centerX, baseY, onFill, offFill, unitId, patternId }) {
+function renderCenteredDotNumeral({ valueStr, centerX, baseY, onFill, offFill, unitId, patternId, wrapCellFn = null }) {
   const digits = valueStr.length;
   let cellSize = 4.3;
   let pitch = 5.5;
@@ -248,12 +249,20 @@ function renderCenteredDotNumeral({ valueStr, centerX, baseY, onFill, offFill, u
     padRows,
     patternId,
     unitId,
+    wrapCellFn,
   });
 }
 
 function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString(), explicitMode) {
   const theme = resolvePalette(explicitTheme, explicitMode);
   const bank = createGlyphBank("st");
+  const rngBuild = createRng("streak-hud-b");
+  const rngClear = createRng("streak-hud-c");
+  const wrapCell = (bi, content) => {
+    const ci = Math.floor(rngClear() * 16);
+    return `<g class="skb${bi}"><g class="skc${ci}">${content}</g></g>`;
+  };
+  const scatterCell = (el) => wrapCell(Math.floor(rngBuild() * 15), el);
 
   const width = 760;
   const height = 98;
@@ -268,6 +277,7 @@ function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString(), expli
     offFill: theme.r12,
     unitId: "stk-c1",
     patternId: "stk-p1",
+    wrapCellFn: scatterCell,
   });
   const dmLongest = renderCenteredDotNumeral({
     valueStr: String(Math.max(0, metrics.longestStreak || 0)),
@@ -277,6 +287,7 @@ function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString(), expli
     offFill: theme.r12,
     unitId: "stk-c2",
     patternId: "stk-p2",
+    wrapCellFn: scatterCell,
   });
   const dmYear = renderCenteredDotNumeral({
     valueStr: String(Math.max(0, metrics.contributionsThisYear || 0)),
@@ -286,27 +297,40 @@ function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString(), expli
     offFill: theme.r12,
     unitId: "stk-c3",
     patternId: "stk-p3",
+    wrapCellFn: scatterCell,
   });
 
-  const lblCurrent = bank.addText(
-    "CURRENT STREAK",
-    { font: "space-regular", x: 96, y: labelY, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
-    { fill: theme.fg },
+  const lblCurrent = wrapCell(
+    3,
+    bank.addText(
+      "CURRENT STREAK",
+      { font: "space-regular", x: 96, y: labelY, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
+      { fill: theme.fg },
+    ),
   );
-  const lblLongest = bank.addText(
-    "LONGEST STREAK",
-    { font: "space-regular", x: 276, y: labelY, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
-    { fill: theme.fg },
+  const lblLongest = wrapCell(
+    6,
+    bank.addText(
+      "LONGEST STREAK",
+      { font: "space-regular", x: 276, y: labelY, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
+      { fill: theme.fg },
+    ),
   );
-  const lblYear = bank.addText(
-    "THIS YEAR",
-    { font: "space-regular", x: 458, y: labelY, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
-    { fill: theme.fg },
+  const lblYear = wrapCell(
+    9,
+    bank.addText(
+      "THIS YEAR",
+      { font: "space-regular", x: 458, y: labelY, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
+      { fill: theme.fg },
+    ),
   );
-  const lblLast7 = bank.addText(
-    "LAST 7 DAYS",
-    { font: "space-regular", x: 655, y: labelY, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
-    { fill: theme.fg },
+  const lblLast7 = wrapCell(
+    12,
+    bank.addText(
+      "LAST 7 DAYS",
+      { font: "space-regular", x: 655, y: labelY, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
+      { fill: theme.fg },
+    ),
   );
 
   const sqSize = 15;
@@ -341,8 +365,23 @@ function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString(), expli
       { fill: isToday ? theme.fg : theme.r80 },
     );
 
-    return `<rect x="${sx}" y="${sqY}" width="${sqSize}" height="${sqSize}" rx="2.5" fill="${fill}"${strokeAttr}/>\n    ${dayLabel}`;
+    const bi = Math.min(19, 6 + i * 2);
+    return wrapCell(
+      bi,
+      `<rect x="${sx}" y="${sqY}" width="${sqSize}" height="${sqSize}" rx="2.5" fill="${fill}"${strokeAttr}/>\n    ${dayLabel}`,
+    );
   }).join("\n    ");
+
+  const css = buildCycleCss({
+    prefix: "sk",
+    cycleMs: 10800,
+    buildBuckets: 20,
+    clearBuckets: 16,
+    buildStartMs: 150,
+    buildEndMs: 1950,
+    clearStartMs: 8800,
+    clearEndMs: 10250,
+  });
 
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="GitHub streak: current streak ${metrics.currentStreak}, longest ${metrics.longestStreak}, contributions this year ${metrics.contributionsThisYear}">
   <defs>
@@ -351,16 +390,17 @@ function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString(), expli
     ${dmYear.defs}
     ${bank.renderDefs()}
   </defs>
+  ${css}
   <rect width="${width}" height="${height}" fill="${theme.bg}"/>
   ${dmCurrent.markup}
   ${lblCurrent}
-  <line x1="186" y1="16" x2="186" y2="84" stroke="${theme.r30}" stroke-width="1"/>
+  ${wrapCell(1, `<line x1="186" y1="16" x2="186" y2="84" stroke="${theme.r30}" stroke-width="1"/>`)}
   ${dmLongest.markup}
   ${lblLongest}
-  <line x1="366" y1="16" x2="366" y2="84" stroke="${theme.r30}" stroke-width="1"/>
+  ${wrapCell(4, `<line x1="366" y1="16" x2="366" y2="84" stroke="${theme.r30}" stroke-width="1"/>`)}
   ${dmYear.markup}
   ${lblYear}
-  <line x1="550" y1="16" x2="550" y2="84" stroke="${theme.r30}" stroke-width="1"/>
+  ${wrapCell(8, `<line x1="550" y1="16" x2="550" y2="84" stroke="${theme.r30}" stroke-width="1"/>`)}
   ${daysSvg}
   ${lblLast7}
 </svg>

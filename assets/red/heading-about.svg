@@ -20,13 +20,13 @@
     <path id="bn17" d="M17 0L9 0L9-70L17-70L17-41L18-41Q20-45 24-48Q28-51 34-51L34-51Q42-51 47-46Q53-40 53-30L53-30L53 0L45 0L45-28Q45-36 41-40Q38-44 32-44L32-44Q25-44 21-39Q17-34 17-26L17-26L17 0Z"/>
   </defs>
   <style>
-    .hk-cur { animation: hkBlink 1s steps(1, end) infinite; }
-    @keyframes hkBlink {
-      0% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hk-cur { animation: none !important; opacity: 1 !important; }
+    .hk-cur { opacity: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hk-cur { animation: hkBlink 1s steps(1, end) infinite; }
+      @keyframes hkBlink {
+        0% { opacity: 1; }
+        50% { opacity: 0; }
+      }
     }
   </style>
   <rect width="760" height="40" fill="#0F0D0C"/>

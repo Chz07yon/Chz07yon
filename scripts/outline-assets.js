@@ -11,6 +11,7 @@ const fs = require("fs");
 const path = require("path");
 const { textToPathElement, createGlyphBank, measureTextWidth } = require("./text-to-path");
 const { renderDotMatrix } = require("./dot-matrix");
+const { createRng, shuffledBuckets, buildCycleCss, buildSquareMask } = require("./anim-cycle");
 
 const ASSETS_DIR = path.resolve(__dirname, "..", "assets", "templates");
 fs.mkdirSync(ASSETS_DIR, { recursive: true });
@@ -26,8 +27,8 @@ function writeSvg(filename, content) {
   fs.writeFileSync(outPath, content, "utf8");
   const bytes = Buffer.byteLength(content, "utf8");
   console.log(`${filename}: ${bytes} bytes`);
-  if (bytes > 40 * 1024) {
-    console.warn(`WARNING: ${filename} exceeds 40 KB (${bytes} bytes)`);
+  if (bytes > 120 * 1024) {
+    console.warn(`WARNING: ${filename} exceeds 120 KB (${bytes} bytes)`);
   }
 }
 
@@ -59,13 +60,13 @@ function buildSectionBannerSvg(headingText, commandText, countText = "", blinkCu
     const curX = Math.round(cmdX + cmdW + 5);
     cursorCss = `
   <style>
-    .hk-cur { animation: hkBlink 1s steps(1, end) infinite; }
-    @keyframes hkBlink {
-      0% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hk-cur { animation: none !important; opacity: 1 !important; }
+    .hk-cur { opacity: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hk-cur { animation: hkBlink 1s steps(1, end) infinite; }
+      @keyframes hkBlink {
+        0% { opacity: 1; }
+        50% { opacity: 0; }
+      }
     }
   </style>`;
     cursorMarkup = `\n  <rect class="hk-cur" x="${curX}" y="25" width="7" height="2" fill="{{R100}}"/>`;
@@ -103,6 +104,8 @@ function buildHeaderSvg() {
   const padCols = 2;
   const dmW = (29 + padCols * 2 - 1) * pitch + cellSize; // 590
   const dmX = Number(((760 - dmW) / 2).toFixed(1)); // 85
+  const rngBuild = createRng("header-chris-b");
+  const rngClear = createRng("header-chris-c");
 
   const dm = renderDotMatrix({
     text: "CHRIS",
@@ -118,16 +121,12 @@ function buildHeaderSvg() {
     padRows: 1,
     patternId: "hd-dm12",
     unitId: "hd-dc",
-    groupByCol: true,
-    colClassPrefix: "hd-c",
+    wrapCellFn: (el) => {
+      const bi = Math.floor(rngBuild() * 14);
+      const ci = Math.floor(rngClear() * 16);
+      return `<g class="hdb${bi}"><g class="hdc${ci}">${el}</g></g>`;
+    },
   });
-
-  const colDelays = dm.activeCols
-    .map((c) => {
-      const delay = ((c / Math.max(1, dm.cols - 1)) * 1.42).toFixed(2);
-      return `.hd-c${c}{animation-delay:${delay}s}`;
-    })
-    .join("");
 
   const taglineText = "ECE \u00B7 EMBEDDED \u00B7 CREATIVE STUDIO \u00B7 THE RED STUDIOS";
   const taglineW = measureTextWidth(taglineText, { font: "space-regular", fontSize: 13, letterSpacing: 0.35 });
@@ -143,27 +142,43 @@ function buildHeaderSvg() {
     { x: sqX + 14, y: 217, anchor: "start", defaultFont: "space-regular", defaultSize: 13, defaultSpacing: 0.35 },
   );
 
+  const css = buildCycleCss({
+    prefix: "hd",
+    cycleMs: 11000,
+    buildBuckets: 20,
+    clearBuckets: 16,
+    buildStartMs: 150,
+    buildEndMs: 2050,
+    clearStartMs: 9000,
+    clearEndMs: 10500,
+  });
+  const tagMask = buildSquareMask({
+    maskId: "hd-tm",
+    prefix: "hd",
+    bands: [{ x: dmX, y: 190, w: dmW, h: 38, rowIdx: 0, rowCount: 1 }],
+    cellSize: 13,
+    buildBuckets: 20,
+    clearBuckets: 16,
+    buildBucketOffset: 12,
+    buildBucketSpan: 8,
+    seedName: "header-tag",
+    mode: "wipe-ltr",
+  });
+
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="240" viewBox="0 0 760 240" role="img" aria-label="CHRIS — ECE · EMBEDDED · CREATIVE STUDIO · THE RED STUDIOS">
   <defs>
     ${dm.defs}
     ${bank.renderDefs()}
+    ${tagMask}
   </defs>
-  <style>
-    .hd-c { opacity: 0; animation: hdColOn 0.08s linear forwards; }
-    ${colDelays}
-    @keyframes hdColOn {
-      0% { opacity: 0; }
-      100% { opacity: 1; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hd-c { animation: none !important; opacity: 1 !important; }
-    }
-  </style>
+  ${css}
   <rect width="760" height="240" fill="{{BG}}"/>
   ${dm.markup}
-  <line x1="${dmX}" y1="194" x2="${dmX + dmW}" y2="194" stroke="{{R30}}" stroke-width="1"/>
-  <rect x="${sqX}" y="209.5" width="6" height="6" fill="{{R100}}"/>
-  ${subtitlePaths}
+  <g mask="url(#hd-tm)">
+    <line x1="${dmX}" y1="194" x2="${dmX + dmW}" y2="194" stroke="{{R30}}" stroke-width="1"/>
+    <rect x="${sqX}" y="209.5" width="6" height="6" fill="{{R100}}"/>
+    ${subtitlePaths}
+  </g>
 </svg>
 `;
 }
@@ -187,7 +202,7 @@ const SOCIAL_ICONS = {
   github: `<path fill="{{FG}}" fill-rule="evenodd" clip-rule="evenodd" transform="translate(0.5,0.5) scale(0.5417)" d="M12 1.27a11 11 0 0 0-3.48 21.46c.55.1.73-.24.73-.53v-1.85c-3.03.66-3.67-1.45-3.67-1.45-.5-1.26-1.2-1.6-1.2-1.6-.98-.67.07-.66.07-.66 1.09.08 1.66 1.12 1.66 1.12.97 1.66 2.54 1.18 3.16.9.1-.7.38-1.18.69-1.45-2.42-.27-4.96-1.21-4.96-5.4 0-1.19.43-2.17 1.12-2.93-.11-.28-.49-1.39.11-2.89 0 0 .92-.3 3 1.12a10.4 10.4 0 0 1 5.46 0c2.08-1.42 3-1.12 3-1.12.6 1.5.22 2.61.11 2.89.7.76 1.12 1.74 1.12 2.93 0 4.2-2.55 5.12-4.98 5.39.39.34.74 1.01.74 2.04v3.02c0 .29.19.63.74.53A11 11 0 0 0 12 1.27z"/>`,
 };
 
-function buildButtonSvg(filename, iconKey, spans, ariaLabel) {
+function buildButtonSvg(filename, iconKey, spans, ariaLabel, btnIdx = 0) {
   const font = "space-bold";
   const fontSize = 11;
   const letterSpacing = 0.55;
@@ -212,17 +227,42 @@ function buildButtonSvg(filename, iconKey, spans, ariaLabel) {
     defaultSpacing: letterSpacing,
   });
 
+  const css = buildCycleCss({
+    prefix: "bt",
+    cycleMs: 10600,
+    buildBuckets: 10,
+    clearBuckets: 10,
+    buildStartMs: 150 + btnIdx * 200,
+    buildEndMs: 1050 + btnIdx * 200,
+    clearStartMs: 8650 + btnIdx * 130,
+    clearEndMs: 9550 + btnIdx * 130,
+  });
+  const mask = buildSquareMask({
+    maskId: "bt-m",
+    prefix: "bt",
+    bands: [{ x: 0, y: 0, w: width, h: height, rowIdx: 0, rowCount: 1 }],
+    cellSize: 10,
+    buildBuckets: 10,
+    clearBuckets: 10,
+    seedName: filename,
+    mode: "scatter",
+  });
+
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${ariaLabel}">
   <defs>
     ${bank.renderDefs()}
+    ${mask}
   </defs>
+  ${css}
   <rect width="${width}" height="${height}" fill="{{BG}}"/>
-  <g transform="translate(${padX},${iconY})">
-    ${SOCIAL_ICONS[iconKey]}
+  <g mask="url(#bt-m)">
+    <g transform="translate(${padX},${iconY})">
+      ${SOCIAL_ICONS[iconKey]}
+    </g>
+    ${labelPaths}
+    <rect x="${padX}" y="25" width="4" height="4" fill="{{R100}}"/>
+    <line x1="${padX + 6}" y1="27" x2="${width - padX}" y2="27" stroke="{{R30}}" stroke-width="1"/>
   </g>
-  ${labelPaths}
-  <rect x="${padX}" y="25" width="4" height="4" fill="{{R100}}"/>
-  <line x1="${padX + 6}" y1="27" x2="${width - padX}" y2="27" stroke="{{R30}}" stroke-width="1"/>
 </svg>
 `;
   writeSvg(filename, svg);
@@ -317,13 +357,46 @@ function buildAboutSvg() {
     })
     .join("\n");
 
+  const css = buildCycleCss({
+    prefix: "ag",
+    cycleMs: 11400,
+    buildBuckets: 24,
+    clearBuckets: 16,
+    buildStartMs: 150,
+    buildEndMs: 2050,
+    clearStartMs: 9250,
+    clearEndMs: 10850,
+  });
+  const bands = commits.map((_, i) => ({
+    x: 14,
+    y: 11 + i * rowStep,
+    w: 732,
+    h: rowStep,
+    rowIdx: i,
+    rowCount: commits.length,
+  }));
+  const mask = buildSquareMask({
+    maskId: "ag-m",
+    prefix: "ag",
+    bands,
+    cellSize: 17,
+    buildBuckets: 24,
+    clearBuckets: 16,
+    seedName: "about-rows",
+    mode: "row-stagger",
+  });
+
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="${totalH}" viewBox="0 0 760 ${totalH}" role="img" aria-label="git log --graph — About Chris commit history">
   <defs>
     ${bank.renderDefs()}
+    ${mask}
   </defs>
+  ${css}
   <rect width="760" height="${totalH}" fill="{{BG}}"/>
+  <g mask="url(#ag-m)">
 ${spineSegments}
 ${rowsSvg}
+  </g>
 </svg>
 `;
 }
@@ -393,13 +466,59 @@ function buildStackSvg() {
     })
     .join("\n");
 
+  const totalItems = rows[0].length + rows[1].length;
+  const orderPerm = shuffledBuckets(totalItems, totalItems, "stack-order");
+  const bands = [];
+  let flatIdx = 0;
+  rows.forEach((row, rIdx) => {
+    const topY = rowTops[rIdx];
+    const step = usableW / row.length;
+    row.forEach((_, cIdx) => {
+      const cx = Number((leftMargin + step * (cIdx + 0.5)).toFixed(1));
+      bands.push({
+        x: Number((cx - 45).toFixed(1)),
+        y: topY - 4,
+        w: 90,
+        h: 54,
+        rowIdx: orderPerm[flatIdx],
+        rowCount: totalItems,
+      });
+      flatIdx += 1;
+    });
+  });
+
+  const css = buildCycleCss({
+    prefix: "st",
+    cycleMs: 11800,
+    buildBuckets: 20,
+    clearBuckets: 16,
+    buildStartMs: 150,
+    buildEndMs: 2050,
+    clearStartMs: 9550,
+    clearEndMs: 11150,
+  });
+  const mask = buildSquareMask({
+    maskId: "st-m",
+    prefix: "st",
+    bands,
+    cellSize: 15,
+    buildBuckets: 20,
+    clearBuckets: 16,
+    seedName: "stack-grid",
+    mode: "row-stagger",
+  });
+
   const totalH = 148;
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="${totalH}" viewBox="0 0 760 ${totalH}" role="img" aria-label="Tech Stack — 15 tools: Arduino, ESP32, C, Python, MATLAB, TypeScript, JavaScript, HTML, Tailwind, Supabase, Vercel, GitHub, Logisim, Canva, After Effects">
   <defs>
     ${bank.renderDefs()}
+    ${mask}
   </defs>
+  ${css}
   <rect width="760" height="${totalH}" fill="{{BG}}"/>
+  <g mask="url(#st-m)">
 ${itemsSvg}
+  </g>
 </svg>
 `;
 }
@@ -479,12 +598,45 @@ function buildProjectsFilmStripSvg() {
     })
     .join("\n");
 
+  const css = buildCycleCss({
+    prefix: "pg",
+    cycleMs: 11200,
+    buildBuckets: 18,
+    clearBuckets: 16,
+    buildStartMs: 150,
+    buildEndMs: 2000,
+    clearStartMs: 9100,
+    clearEndMs: 10650,
+  });
+  const bands = entries.map((_, idx) => ({
+    x: 14,
+    y: 6 + idx * rowStep,
+    w: 732,
+    h: rowStep,
+    rowIdx: idx,
+    rowCount: entries.length,
+  }));
+  const mask = buildSquareMask({
+    maskId: "pg-m",
+    prefix: "pg",
+    bands,
+    cellSize: 16,
+    buildBuckets: 18,
+    clearBuckets: 16,
+    seedName: "projects-rows",
+    mode: "row-stagger",
+  });
+
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${totalH}" viewBox="0 0 ${width} ${totalH}" role="img" aria-label="PROJECTS — 01 Smart Disaster Monitoring System, 02 VVCE Connect, 03 THE RED STUDIOS website (RDX 3.0)">
   <defs>
     ${bank.renderDefs()}
+    ${mask}
   </defs>
+  ${css}
   <rect width="${width}" height="${totalH}" fill="{{BG}}"/>
+  <g mask="url(#pg-m)">
 ${rowsSvg}
+  </g>
 </svg>
 `;
 }
@@ -536,12 +688,45 @@ function buildHackathonsSvg() {
     })
     .join("\n");
 
+  const css = buildCycleCss({
+    prefix: "kg",
+    cycleMs: 11600,
+    buildBuckets: 20,
+    clearBuckets: 16,
+    buildStartMs: 150,
+    buildEndMs: 2050,
+    clearStartMs: 9450,
+    clearEndMs: 11050,
+  });
+  const bands = items.map((_, i) => ({
+    x: 14,
+    y: 7 + i * rowStep,
+    w: 732,
+    h: rowStep,
+    rowIdx: i,
+    rowCount: items.length,
+  }));
+  const mask = buildSquareMask({
+    maskId: "kg-m",
+    prefix: "kg",
+    bands,
+    cellSize: 17,
+    buildBuckets: 20,
+    clearBuckets: 16,
+    seedName: "hackathons-rows",
+    mode: "row-stagger",
+  });
+
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="${totalH}" viewBox="0 0 760 ${totalH}" role="img" aria-label="HACKATHON_LOG — git tag --list">
   <defs>
     ${bank.renderDefs()}
+    ${mask}
   </defs>
+  ${css}
   <rect width="760" height="${totalH}" fill="{{BG}}"/>
+  <g mask="url(#kg-m)">
 ${rowsSvg}
+  </g>
 </svg>
 `;
 }
@@ -567,11 +752,16 @@ function buildFooterSvg() {
 
   const ledSteps = ["{{R12}}", "{{R30}}", "{{R55}}", "{{R80}}", "{{R100}}"];
   const totalLeds = 91; // 16 + 91*8 - 2 = 742 -> symmetric 16px margins
+  const ledClearBuckets = shuffledBuckets(totalLeds + 1, 16, "footer-led-clear");
   const leds = [];
   for (let i = 0; i < totalLeds; i += 1) {
     const stepIdx = Math.min(ledSteps.length - 1, Math.floor((i / totalLeds) * ledSteps.length));
     const lx = 16 + i * 8;
-    leds.push(`<rect x="${lx}" y="36" width="6" height="6" rx="1" fill="${ledSteps[stepIdx]}"/>`);
+    const bi = Math.min(20, Math.floor((i / totalLeds) * 21));
+    const ci = ledClearBuckets[i];
+    leds.push(
+      `<g class="fgb${bi}"><rect class="fgc${ci}" x="${lx}" y="36" width="6" height="6" rx="1" fill="${ledSteps[stepIdx]}"/></g>`,
+    );
   }
 
   const endLinePaths = bank.addSpans(
@@ -587,21 +777,52 @@ function buildFooterSvg() {
     { x: 380, y: 74, anchor: "middle", defaultSize: 12, defaultSpacing: 0.1 },
   );
 
+  const css = buildCycleCss({
+    prefix: "fg",
+    cycleMs: 12000,
+    buildBuckets: 24,
+    clearBuckets: 16,
+    buildStartMs: 150,
+    buildEndMs: 2050,
+    clearStartMs: 9800,
+    clearEndMs: 11400,
+  });
+  const textMask = buildSquareMask({
+    maskId: "fg-m",
+    prefix: "fg",
+    bands: [
+      { x: 14, y: 6, w: 680, h: 26, rowIdx: 0, rowCount: 1 },
+      { x: 90, y: 54, w: 580, h: 28, rowIdx: 0, rowCount: 1 },
+    ],
+    cellSize: 14,
+    buildBuckets: 24,
+    clearBuckets: 16,
+    buildBucketOffset: 2,
+    buildBucketSpan: 20,
+    seedName: "footer-text",
+    mode: "wipe-ltr",
+  });
+  const pctC = ledClearBuckets[totalLeds];
+
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="END_OF_TRANSMISSION · built with hardware, code and a camera · THE RED STUDIOS">
   <defs>
     ${bank.renderDefs()}
+    ${textMask}
   </defs>
+  ${css}
   <rect width="${width}" height="${height}" fill="{{BG}}"/>
-  ${cmdPaths}
-  ${pctPath}
+  <g mask="url(#fg-m)">
+    ${cmdPaths}
+    ${endLinePaths}
+  </g>
+  <g class="fgb21"><g class="fgc${pctC}">${pctPath}</g></g>
   <g>${leds.join("")}</g>
-  ${endLinePaths}
 </svg>
 `;
 }
 
 writeSvg("header.svg", buildHeaderSvg());
-buildButtonSvg("btn-instagram.svg", "instagram", [{ text: "Instagram", fill: "{{FG}}" }], "Instagram");
+buildButtonSvg("btn-instagram.svg", "instagram", [{ text: "Instagram", fill: "{{FG}}" }], "Instagram", 0);
 buildButtonSvg(
   "btn-red-studios.svg",
   "instagram",
@@ -611,10 +832,11 @@ buildButtonSvg(
     { text: " STUDIOS", fill: "{{FG}}" },
   ],
   "THE RED STUDIOS Instagram",
+  1,
 );
-buildButtonSvg("btn-linkedin.svg", "linkedin", [{ text: "LinkedIn", fill: "{{FG}}" }], "LinkedIn");
-buildButtonSvg("btn-email.svg", "email", [{ text: "Email", fill: "{{FG}}" }], "Email");
-buildButtonSvg("btn-github.svg", "github", [{ text: "GitHub", fill: "{{FG}}" }], "GitHub");
+buildButtonSvg("btn-linkedin.svg", "linkedin", [{ text: "LinkedIn", fill: "{{FG}}" }], "LinkedIn", 2);
+buildButtonSvg("btn-email.svg", "email", [{ text: "Email", fill: "{{FG}}" }], "Email", 3);
+buildButtonSvg("btn-github.svg", "github", [{ text: "GitHub", fill: "{{FG}}" }], "GitHub", 4);
 writeSvg("divider.svg", buildDividerSvg());
 writeSvg("about.svg", buildAboutSvg());
 writeSvg("stack.svg", buildStackSvg());

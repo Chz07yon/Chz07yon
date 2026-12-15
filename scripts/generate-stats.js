@@ -9,6 +9,7 @@
 const fs = require("fs");
 const path = require("path");
 const { createGlyphBank } = require("./text-to-path");
+const { createRng, buildCycleCss } = require("./anim-cycle");
 const themesConfig = require("./themes.json");
 
 const USERNAME = process.env.GITHUB_USERNAME || "Chz07yon";
@@ -214,6 +215,9 @@ function allocateWaffleCounts(languages) {
 function renderSvg(stats, explicitTheme, explicitMode) {
   const theme = resolvePalette(explicitTheme, explicitMode);
   const bank = createGlyphBank("sg");
+  const rngClear = createRng("stats-hud-clear");
+  const nextClear = () => Math.floor(rngClear() * 16);
+  const wrapCell = (bi, content) => `<g class="sgb${bi}"><g class="sgc${nextClear()}">${content}</g></g>`;
 
   const width = 760;
   const height = 224;
@@ -270,7 +274,15 @@ function renderSvg(stats, explicitTheme, explicitMode) {
 
         for (let c = 0; c < colsPerBar; c += 1) {
           const x = Number((barLeft + c * pitch).toFixed(1));
-          blocks.push(`<rect x="${x}" y="${y}" width="${blockSize}" height="${blockSize}" rx="1" fill="${fill}"/>`);
+          const colStart = idx * 2;
+          const rowSpan = rowsFilled <= 1 ? 0 : Math.round((r / (rowsFilled - 1)) * 12);
+          const bi = Math.min(22, colStart + rowSpan);
+          blocks.push(
+            wrapCell(
+              bi,
+              `<rect x="${x}" y="${y}" width="${blockSize}" height="${blockSize}" rx="1" fill="${fill}"/>`,
+            ),
+          );
         }
       }
 
@@ -278,15 +290,22 @@ function renderSvg(stats, explicitTheme, explicitMode) {
         rowsFilled > 0
           ? barBottomY - rowsFilled * blockSize - (rowsFilled - 1) * blockGap
           : barBottomY - 2;
-      const numPath = bank.addText(
-        formatNumber(m.value),
-        { font: "ibm-bold", x: cx, y: barTopY - 8, fontSize: 13.5, anchor: "middle" },
-        { fill: theme.fg },
+      const numBucket = Math.min(23, idx * 2 + (rowsFilled > 0 ? 13 : 4));
+      const numPath = wrapCell(
+        numBucket,
+        bank.addText(
+          formatNumber(m.value),
+          { font: "ibm-bold", x: cx, y: barTopY - 8, fontSize: 13.5, anchor: "middle" },
+          { fill: theme.fg },
+        ),
       );
-      const lblPath = bank.addText(
-        m.label,
-        { font: "space-regular", x: cx, y: barBottomY + 18, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
-        { fill: theme.fg },
+      const lblPath = wrapCell(
+        idx * 2,
+        bank.addText(
+          m.label,
+          { font: "space-regular", x: cx, y: barBottomY + 18, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
+          { fill: theme.fg },
+        ),
       );
 
       return `  ${blocks.join("")}\n  ${numPath}\n  ${lblPath}`;
@@ -321,16 +340,25 @@ function renderSvg(stats, explicitTheme, explicitMode) {
       const idx = row * 10 + col;
       const x = waffleX + col * wPitch;
       const y = waffleY + row * wPitch;
-      waffleCells.push(`<rect x="${x}" y="${y}" width="${wCell}" height="${wCell}" rx="1.8" fill="${cellFills[idx]}"/>`);
+      const bi = Math.min(23, Math.floor((idx / 100) * 24));
+      waffleCells.push(
+        wrapCell(
+          bi,
+          `<rect x="${x}" y="${y}" width="${wCell}" height="${wCell}" rx="1.8" fill="${cellFills[idx]}"/>`,
+        ),
+      );
     }
   }
 
   let legendSvg = "";
   if (langs.length === 0) {
-    legendSvg = bank.addText(
-      "No public language data",
-      { font: "space-regular", x: 568, y: 120, fontSize: 10.5, anchor: "start" },
-      { fill: theme.r55 },
+    legendSvg = wrapCell(
+      2,
+      bank.addText(
+        "No public language data",
+        { font: "space-regular", x: 568, y: 120, fontSize: 10.5, anchor: "start" },
+        { fill: theme.r55 },
+      ),
     );
   } else {
     legendSvg = langs
@@ -347,23 +375,33 @@ function renderSvg(stats, explicitTheme, explicitMode) {
           { font: "space-bold", x: 744, y, fontSize: 11, anchor: "end" },
           { fill: theme.fg },
         );
-        return `  <rect x="568" y="${y - 8.5}" width="9" height="9" rx="1.5" fill="${swatchFill}"/>\n  ${namePath}\n  ${pctPath}`;
+        const bi = Math.min(23, 2 + i * 4);
+        return `  ${wrapCell(bi, `<rect x="568" y="${y - 8.5}" width="9" height="9" rx="1.5" fill="${swatchFill}"/>\n  ${namePath}\n  ${pctPath}`)}`;
       })
       .join("\n");
   }
+
+  const css = buildCycleCss({
+    prefix: "sg",
+    cycleMs: 12200,
+    buildBuckets: 24,
+    clearBuckets: 16,
+    buildStartMs: 150,
+    buildEndMs: 2050,
+    clearStartMs: 10000,
+    clearEndMs: 11600,
+  });
 
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="GitHub Stats and Top Languages for ${escapeXml(USERNAME)}">
   <defs>
     ${bank.renderDefs()}
   </defs>
+  ${css}
   <rect width="${width}" height="${height}" fill="${theme.bg}"/>
-  <rect x="16" y="17.5" width="5" height="5" fill="${theme.r100}"/>
-  ${statsHeading}
-  <line x1="20" y1="${barBottomY + 2}" x2="372" y2="${barBottomY + 2}" stroke="${theme.r30}" stroke-width="1"/>
+  ${wrapCell(0, `<rect x="16" y="17.5" width="5" height="5" fill="${theme.r100}"/>\n  ${statsHeading}\n  <line x1="20" y1="${barBottomY + 2}" x2="372" y2="${barBottomY + 2}" stroke="${theme.r30}" stroke-width="1"/>`)}
 ${barsSvg}
-  <line x1="392" y1="18" x2="392" y2="206" stroke="${theme.r30}" stroke-width="1"/>
-  <rect x="412" y="17.5" width="5" height="5" fill="${theme.r100}"/>
-  ${langsHeading}
+  ${wrapCell(1, `<line x1="392" y1="18" x2="392" y2="206" stroke="${theme.r30}" stroke-width="1"/>`)}
+  ${wrapCell(0, `<rect x="412" y="17.5" width="5" height="5" fill="${theme.r100}"/>\n  ${langsHeading}`)}
   ${waffleCells.join("")}
 ${legendSvg}
 </svg>

@@ -82,6 +82,7 @@ function renderDotMatrix({
   unitId = "dm-cell",
   groupByCol = false,
   colClassPrefix = "dm-c",
+  wrapCellFn = null,
 }) {
   const { cols, rows, bitmap } = buildTextBitmap(text, gapCols);
   const totalCols = cols + padCols * 2;
@@ -120,12 +121,15 @@ function renderDotMatrix({
       }
     }
   } else {
+    let idx = 0;
     for (let r = 0; r < rows; r += 1) {
       const cy = Number((y + (r + padRows) * pitch).toFixed(1));
       for (let c = 0; c < cols; c += 1) {
         if (bitmap[r][c] === 1) {
           const cx = Number((x + (c + padCols) * pitch).toFixed(1));
-          litCells.push(`<use href="#${unitId}" x="${cx}" y="${cy}"/>`);
+          const el = `<use href="#${unitId}" x="${cx}" y="${cy}"/>`;
+          litCells.push(wrapCellFn ? wrapCellFn(el, { r, c, cx, cy, index: idx }) : el);
+          idx += 1;
         }
       }
     }

@@ -6,12 +6,39 @@
     <path id="bt3" d="M19 0L6 0L6-70L19-70L19-41L42-41L42-70L55-70L55 0L42 0L42-29L19-29L19 0Z"/>
     <path id="bt4" d="M25 1L25 1Q21 1 17-1Q13-3 10-7Q8-12 8-19L8-19L8-50L20-50L20-21Q20-16 23-13Q26-10 30-10L30-10Q36-10 39-14Q41-17 41-24L41-24L41-50L54-50L54 0L41 0L41-7L40-7Q36 1 25 1Z"/>
     <path id="bt5" d="M36 1L36 1Q29 1 25-1Q22-4 20-7L20-7L18-7L18 0L6 0L6-70L18-70L18-42L20-42Q22-47 26-49Q30-51 36-51L36-51Q42-51 46-48Q51-45 54-39Q57-34 57-26L57-26L57-24Q57-16 54-10Q52-5 47-2Q42 1 36 1ZM32-11L32-11Q37-11 41-14Q45-18 45-24L45-24L45-25Q45-32 41-35Q37-39 32-39L32-39Q26-39 22-35Q18-32 18-25L18-25L18-24Q18-18 22-14Q26-11 32-11Z"/>
+    <mask id="bt-m" fill="#fff"><g class="btb6"><rect class="btc5" x="0" y="0" width="10.3" height="10.3"/></g><g class="btb3"><rect class="btc4" x="10" y="0" width="10.3" height="10.3"/></g><g class="btb5"><rect class="btc7" x="20" y="0" width="10.3" height="10.3"/></g><g class="btb8"><rect class="btc6" x="30" y="0" width="10.3" height="10.3"/></g><g class="btb6"><rect class="btc3" x="40" y="0" width="10.3" height="10.3"/></g><g class="btb6"><rect class="btc1" x="50" y="0" width="10.3" height="10.3"/></g><g class="btb2"><rect class="btc7" x="60" y="0" width="10.3" height="10.3"/></g><g class="btb9"><rect class="btc0" x="70" y="0" width="10.3" height="10.3"/></g><g class="btb1"><rect class="btc5" x="80" y="0" width="7.3" height="10.3"/></g><g class="btb7"><rect class="btc0" x="0" y="10" width="10.3" height="10.3"/></g><g class="btb0"><rect class="btc2" x="10" y="10" width="10.3" height="10.3"/></g><g class="btb8"><rect class="btc8" x="20" y="10" width="10.3" height="10.3"/></g><g class="btb7"><rect class="btc6" x="30" y="10" width="10.3" height="10.3"/></g><g class="btb9"><rect class="btc8" x="40" y="10" width="10.3" height="10.3"/></g><g class="btb8"><rect class="btc8" x="50" y="10" width="10.3" height="10.3"/></g><g class="btb1"><rect class="btc9" x="60" y="10" width="10.3" height="10.3"/></g><g class="btb9"><rect class="btc5" x="70" y="10" width="10.3" height="10.3"/></g><g class="btb8"><rect class="btc4" x="80" y="10" width="7.3" height="10.3"/></g><g class="btb2"><rect class="btc4" x="0" y="20" width="10.3" height="10.3"/></g><g class="btb1"><rect class="btc2" x="10" y="20" width="10.3" height="10.3"/></g><g class="btb6"><rect class="btc2" x="20" y="20" width="10.3" height="10.3"/></g><g class="btb1"><rect class="btc3" x="30" y="20" width="10.3" height="10.3"/></g><g class="btb5"><rect class="btc0" x="40" y="20" width="10.3" height="10.3"/></g><g class="btb3"><rect class="btc1" x="50" y="20" width="10.3" height="10.3"/></g><g class="btb5"><rect class="btc9" x="60" y="20" width="10.3" height="10.3"/></g><g class="btb5"><rect class="btc7" x="70" y="20" width="10.3" height="10.3"/></g><g class="btb1"><rect class="btc1" x="80" y="20" width="7.3" height="10.3"/></g></mask>
   </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .btb0{opacity:0;animation:btbf0 10600ms linear infinite}@keyframes btbf0{0%,8.96%{opacity:0}9.81%,96.13%{opacity:1}96.93%,100%{opacity:0} }
+      .btb1{opacity:0;animation:btbf1 10600ms linear infinite}@keyframes btbf1{0%,9.91%{opacity:0}10.76%,96.13%{opacity:1}96.93%,100%{opacity:0} }
+      .btb2{opacity:0;animation:btbf2 10600ms linear infinite}@keyframes btbf2{0%,10.85%{opacity:0}11.7%,96.13%{opacity:1}96.93%,100%{opacity:0} }
+      .btb3{opacity:0;animation:btbf3 10600ms linear infinite}@keyframes btbf3{0%,11.79%{opacity:0}12.64%,96.13%{opacity:1}96.93%,100%{opacity:0} }
+      .btb4{opacity:0;animation:btbf4 10600ms linear infinite}@keyframes btbf4{0%,12.74%{opacity:0}13.59%,96.13%{opacity:1}96.93%,100%{opacity:0} }
+      .btb5{opacity:0;animation:btbf5 10600ms linear infinite}@keyframes btbf5{0%,13.68%{opacity:0}14.53%,96.13%{opacity:1}96.93%,100%{opacity:0} }
+      .btb6{opacity:0;animation:btbf6 10600ms linear infinite}@keyframes btbf6{0%,14.62%{opacity:0}15.47%,96.13%{opacity:1}96.93%,100%{opacity:0} }
+      .btb7{opacity:0;animation:btbf7 10600ms linear infinite}@keyframes btbf7{0%,15.57%{opacity:0}16.42%,96.13%{opacity:1}96.93%,100%{opacity:0} }
+      .btb8{opacity:0;animation:btbf8 10600ms linear infinite}@keyframes btbf8{0%,16.51%{opacity:0}17.36%,96.13%{opacity:1}96.93%,100%{opacity:0} }
+      .btb9{opacity:0;animation:btbf9 10600ms linear infinite}@keyframes btbf9{0%,17.45%{opacity:0}18.3%,96.13%{opacity:1}96.93%,100%{opacity:0} }
+      .btc0{opacity:0;animation:btcf0 10600ms linear infinite}@keyframes btcf0{0%{opacity:0}0.8%,86.51%{opacity:1}87.36%,100%{opacity:0} }
+      .btc1{opacity:0;animation:btcf1 10600ms linear infinite}@keyframes btcf1{0%{opacity:0}0.8%,87.45%{opacity:1}88.3%,100%{opacity:0} }
+      .btc2{opacity:0;animation:btcf2 10600ms linear infinite}@keyframes btcf2{0%{opacity:0}0.8%,88.4%{opacity:1}89.25%,100%{opacity:0} }
+      .btc3{opacity:0;animation:btcf3 10600ms linear infinite}@keyframes btcf3{0%{opacity:0}0.8%,89.34%{opacity:1}90.19%,100%{opacity:0} }
+      .btc4{opacity:0;animation:btcf4 10600ms linear infinite}@keyframes btcf4{0%{opacity:0}0.8%,90.28%{opacity:1}91.13%,100%{opacity:0} }
+      .btc5{opacity:0;animation:btcf5 10600ms linear infinite}@keyframes btcf5{0%{opacity:0}0.8%,91.23%{opacity:1}92.08%,100%{opacity:0} }
+      .btc6{opacity:0;animation:btcf6 10600ms linear infinite}@keyframes btcf6{0%{opacity:0}0.8%,92.17%{opacity:1}93.02%,100%{opacity:0} }
+      .btc7{opacity:0;animation:btcf7 10600ms linear infinite}@keyframes btcf7{0%{opacity:0}0.8%,93.11%{opacity:1}93.96%,100%{opacity:0} }
+      .btc8{opacity:0;animation:btcf8 10600ms linear infinite}@keyframes btcf8{0%{opacity:0}0.8%,94.06%{opacity:1}94.91%,100%{opacity:0} }
+      .btc9{opacity:0;animation:btcf9 10600ms linear infinite}@keyframes btcf9{0%{opacity:0}0.8%,95%{opacity:1}95.85%,100%{opacity:0} }
+    }
+  </style>
   <rect width="87" height="30" fill="#0F0D0C"/>
-  <g transform="translate(11,8)">
-    <path fill="#EFE3CC" fill-rule="evenodd" clip-rule="evenodd" transform="translate(0.5,0.5) scale(0.5417)" d="M12 1.27a11 11 0 0 0-3.48 21.46c.55.1.73-.24.73-.53v-1.85c-3.03.66-3.67-1.45-3.67-1.45-.5-1.26-1.2-1.6-1.2-1.6-.98-.67.07-.66.07-.66 1.09.08 1.66 1.12 1.66 1.12.97 1.66 2.54 1.18 3.16.9.1-.7.38-1.18.69-1.45-2.42-.27-4.96-1.21-4.96-5.4 0-1.19.43-2.17 1.12-2.93-.11-.28-.49-1.39.11-2.89 0 0 .92-.3 3 1.12a10.4 10.4 0 0 1 5.46 0c2.08-1.42 3-1.12 3-1.12.6 1.5.22 2.61.11 2.89.7.76 1.12 1.74 1.12 2.93 0 4.2-2.55 5.12-4.98 5.39.39.34.74 1.01.74 2.04v3.02c0 .29.19.63.74.53A11 11 0 0 0 12 1.27z"/>
+  <g mask="url(#bt-m)">
+    <g transform="translate(11,8)">
+      <path fill="#EFE3CC" fill-rule="evenodd" clip-rule="evenodd" transform="translate(0.5,0.5) scale(0.5417)" d="M12 1.27a11 11 0 0 0-3.48 21.46c.55.1.73-.24.73-.53v-1.85c-3.03.66-3.67-1.45-3.67-1.45-.5-1.26-1.2-1.6-1.2-1.6-.98-.67.07-.66.07-.66 1.09.08 1.66 1.12 1.66 1.12.97 1.66 2.54 1.18 3.16.9.1-.7.38-1.18.69-1.45-2.42-.27-4.96-1.21-4.96-5.4 0-1.19.43-2.17 1.12-2.93-.11-.28-.49-1.39.11-2.89 0 0 .92-.3 3 1.12a10.4 10.4 0 0 1 5.46 0c2.08-1.42 3-1.12 3-1.12.6 1.5.22 2.61.11 2.89.7.76 1.12 1.74 1.12 2.93 0 4.2-2.55 5.12-4.98 5.39.39.34.74 1.01.74 2.04v3.02c0 .29.19.63.74.53A11 11 0 0 0 12 1.27z"/>
+    </g>
+    <g fill="#EFE3CC" transform="translate(32,19) scale(0.11)"><use xlink:href="#bt0"/><use xlink:href="#bt1" x="66"/><use xlink:href="#bt2" x="132"/><use xlink:href="#bt3" x="199"/><use xlink:href="#bt4" x="265"/><use xlink:href="#bt5" x="331"/></g>
+    <rect x="11" y="25" width="4" height="4" fill="#17A1A6"/>
+    <line x1="17" y1="27" x2="76" y2="27" stroke="#11393A" stroke-width="1"/>
   </g>
-  <g fill="#EFE3CC" transform="translate(32,19) scale(0.11)"><use xlink:href="#bt0"/><use xlink:href="#bt1" x="66"/><use xlink:href="#bt2" x="132"/><use xlink:href="#bt3" x="199"/><use xlink:href="#bt4" x="265"/><use xlink:href="#bt5" x="331"/></g>
-  <rect x="11" y="25" width="4" height="4" fill="#17A1A6"/>
-  <line x1="17" y1="27" x2="76" y2="27" stroke="#11393A" stroke-width="1"/>
 </svg>
