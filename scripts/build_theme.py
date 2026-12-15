@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
 Renders themed SVG asset sets from assets/templates/*.svg using 5-step ramp
-definitions in scripts/themes.json into assets/red/ and assets/cyan/.
+definitions in scripts/themes.json into dark (assets/red/, assets/cyan/) and
+light (assets/red-light/, assets/cyan-light/) directories.
 
-Only {{R12}}, {{R30}}, {{R55}}, {{R80}}, and {{R100}} tokens are substituted
-so layout, text outlines, and constant/division colours stay identical.
+Only {{BG}}, {{FG}}, {{R12}}, {{R30}}, {{R55}}, {{R80}}, and {{R100}} tokens
+are substituted so layout, text outlines, and division colours stay identical.
 """
 
 from __future__ import annotations
@@ -23,8 +24,7 @@ ASSETS_DIR = ROOT / "assets"
 
 
 TOKEN_PATTERN = re.compile(r"\{\{[^}]+\}\}")
-RAMP_TOKENS = ("{{R12}}", "{{R30}}", "{{R55}}", "{{R80}}", "{{R100}}")
-ALLOWED_TOKENS = set(RAMP_TOKENS)
+ALLOWED_TOKENS = {"{{BG}}", "{{FG}}", "{{R12}}", "{{R30}}", "{{R55}}", "{{R80}}", "{{R100}}"}
 
 
 def load_theme_config() -> dict:
@@ -35,18 +35,20 @@ def load_themes() -> dict[str, dict]:
     return load_theme_config()["themes"]
 
 
-def render_template(raw: str, theme: dict, name: str) -> str:
+def render_template(raw: str, palette: dict, name: str) -> str:
     found_tokens = set(TOKEN_PATTERN.findall(raw))
     disallowed = found_tokens - ALLOWED_TOKENS
     if disallowed:
         raise ValueError(f"{name}: disallowed template token(s) {sorted(disallowed)}; only {sorted(ALLOWED_TOKENS)} allowed.")
 
     rendered = (
-        raw.replace("{{R12}}", theme["r12"])
-        .replace("{{R30}}", theme["r30"])
-        .replace("{{R55}}", theme["r55"])
-        .replace("{{R80}}", theme["r80"])
-        .replace("{{R100}}", theme["r100"])
+        raw.replace("{{BG}}", palette["bg"])
+        .replace("{{FG}}", palette["fg"])
+        .replace("{{R12}}", palette["r12"])
+        .replace("{{R30}}", palette["r30"])
+        .replace("{{R55}}", palette["r55"])
+        .replace("{{R80}}", palette["r80"])
+        .replace("{{R100}}", palette["r100"])
     )
     if re.search(r"<text\b", rendered, re.IGNORECASE):
         raise ValueError(f"{name}: <text> element found; all text must be outlined paths.")
@@ -56,79 +58,90 @@ def render_template(raw: str, theme: dict, name: str) -> str:
     return rendered
 
 
+def _verify_pair(
+    fname: str,
+    tpl_elems: list[ET.Element],
+    a_dir: Path,
+    b_dir: Path,
+    expected_pairs: set[tuple[str, str]],
+    division_colors: set[str],
+    label: str,
+    check_division: bool = True,
+) -> None:
+    a_raw = (a_dir / fname).read_text(encoding="utf-8")
+    b_raw = (b_dir / fname).read_text(encoding="utf-8")
+
+    if re.search(r"<text\b", a_raw, re.IGNORECASE) or re.search(r"<text\b", b_raw, re.IGNORECASE):
+        raise ValueError(f"{fname} ({label}): <text> element found in rendered output.")
+
+    a_elems = list(ET.fromstring(a_raw).iter())
+    b_elems = list(ET.fromstring(b_raw).iter())
+    if not (len(tpl_elems) == len(a_elems) == len(b_elems)):
+        raise ValueError(f"{fname} ({label}): XML element count mismatch.")
+
+    for idx, (te, ae, be) in enumerate(zip(tpl_elems, a_elems, b_elems)):
+        if not (te.tag == ae.tag == be.tag):
+            raise ValueError(f"{fname} ({label}) element #{idx}: tag mismatch.")
+        if (ae.text or "").strip() != (be.text or "").strip():
+            raise ValueError(f"{fname} ({label}) element #{idx}: text content differs.")
+        if set(ae.attrib.keys()) != set(be.attrib.keys()):
+            raise ValueError(f"{fname} ({label}) element #{idx}: attribute keys differ.")
+
+        for attr, a_val in ae.attrib.items():
+            b_val = be.attrib[attr]
+            t_val = te.attrib.get(attr, "")
+            if a_val != b_val:
+                if not any(tok in t_val for tok in ALLOWED_TOKENS):
+                    raise ValueError(
+                        f"{fname} ({label}) element #{idx} @{attr}: non-token difference ({a_val!r} vs {b_val!r})."
+                    )
+                if (a_val, b_val) not in expected_pairs:
+                    raise ValueError(
+                        f"{fname} ({label}) element #{idx} @{attr}: unexpected colour pair ({a_val!r} vs {b_val!r})."
+                    )
+            elif check_division and a_val in division_colors and any(tok in t_val for tok in ALLOWED_TOKENS):
+                raise ValueError(
+                    f"{fname} ({label}) element #{idx} @{attr}: division colour {a_val} must not use a theme token."
+                )
+
+
 def verify_theme_parity(config: dict | None = None) -> int:
-    """Verify assets/red and assets/cyan differ only in approved 5-step ramp tokens."""
+    """Verify dark & light RED/CYAN sets differ only in approved palette tokens."""
     if config is None:
         config = load_theme_config()
     themes = config["themes"]
     constants = config.get("constants", {})
-    red_theme = themes["red"]
-    cyan_theme = themes["cyan"]
+    red_dark = themes["red"]
+    cyan_dark = themes["cyan"]
+    red_light = red_dark["light"]
+    cyan_light = cyan_dark["light"]
 
-    expected_pairs = {
-        (red_theme["r12"], cyan_theme["r12"]),
-        (red_theme["r30"], cyan_theme["r30"]),
-        (red_theme["r55"], cyan_theme["r55"]),
-        (red_theme["r80"], cyan_theme["r80"]),
-        (red_theme["r100"], cyan_theme["r100"]),
-    }
+    keys = ("bg", "fg", "r12", "r30", "r55", "r80", "r100")
+    dark_pairs = {(red_dark[k], cyan_dark[k]) for k in keys}
+    light_pairs = {(red_light[k], cyan_light[k]) for k in keys}
+    dark_to_light_red = {(red_dark[k], red_light[k]) for k in keys}
+
     division_colors = {
         c for c in (constants.get("divisionRed"), constants.get("divisionCyan")) if c
     }
 
-    red_dir = ASSETS_DIR / "red"
-    cyan_dir = ASSETS_DIR / "cyan"
-    red_files = sorted(p.name for p in red_dir.glob("*.svg"))
-    cyan_files = sorted(p.name for p in cyan_dir.glob("*.svg"))
+    dirs = {
+        "red": ASSETS_DIR / "red",
+        "cyan": ASSETS_DIR / "cyan",
+        "red-light": ASSETS_DIR / "red-light",
+        "cyan-light": ASSETS_DIR / "cyan-light",
+    }
     tpl_files = sorted(p.name for p in TEMPLATES_DIR.glob("*.svg"))
+    for name, d in dirs.items():
+        files = sorted(p.name for p in d.glob("*.svg"))
+        if files != tpl_files:
+            raise ValueError(f"Asset mismatch between templates ({len(tpl_files)}) and {name} ({len(files)}).")
 
-    if red_files != cyan_files or red_files != tpl_files:
-        raise ValueError(
-            f"Asset mismatch across templates ({len(tpl_files)}), red ({len(red_files)}), and cyan ({len(cyan_files)})."
-        )
-
-    for fname in red_files:
-        tpl_raw = (TEMPLATES_DIR / fname).read_text(encoding="utf-8")
-        red_raw = (red_dir / fname).read_text(encoding="utf-8")
-        cyan_raw = (cyan_dir / fname).read_text(encoding="utf-8")
-
-        if re.search(r"<text\b", red_raw, re.IGNORECASE) or re.search(r"<text\b", cyan_raw, re.IGNORECASE):
-            raise ValueError(f"{fname}: <text> element found in rendered output.")
-
-        tpl_root = ET.fromstring(tpl_raw)
-        red_root = ET.fromstring(red_raw)
-        cyan_root = ET.fromstring(cyan_raw)
-
-        tpl_elems = list(tpl_root.iter())
-        red_elems = list(red_root.iter())
-        cyan_elems = list(cyan_root.iter())
-        if not (len(tpl_elems) == len(red_elems) == len(cyan_elems)):
-            raise ValueError(f"{fname}: XML element count mismatch between template, red, and cyan.")
-
-        for idx, (te, re_el, ce_el) in enumerate(zip(tpl_elems, red_elems, cyan_elems)):
-            if not (te.tag == re_el.tag == ce_el.tag):
-                raise ValueError(f"{fname} element #{idx}: tag mismatch ({te.tag}, {re_el.tag}, {ce_el.tag}).")
-            if (re_el.text or "").strip() != (ce_el.text or "").strip():
-                raise ValueError(f"{fname} element #{idx}: text content differs between red and cyan.")
-            if set(re_el.attrib.keys()) != set(ce_el.attrib.keys()):
-                raise ValueError(f"{fname} element #{idx}: attribute keys differ between red and cyan.")
-
-            for attr, r_val in re_el.attrib.items():
-                c_val = ce_el.attrib[attr]
-                t_val = te.attrib.get(attr, "")
-                if r_val != c_val:
-                    if not any(tok in t_val for tok in ALLOWED_TOKENS):
-                        raise ValueError(
-                            f"{fname} element #{idx} @{attr}: non-token difference ({r_val!r} vs {c_val!r})."
-                        )
-                    if (r_val, c_val) not in expected_pairs:
-                        raise ValueError(
-                            f"{fname} element #{idx} @{attr}: unexpected colour pair ({r_val!r} vs {c_val!r})."
-                        )
-                elif r_val in division_colors and any(tok in t_val for tok in ALLOWED_TOKENS):
-                    raise ValueError(
-                        f"{fname} element #{idx} @{attr}: division colour {r_val} must not use a theme token."
-                    )
+    for fname in tpl_files:
+        tpl_elems = list(ET.fromstring((TEMPLATES_DIR / fname).read_text(encoding="utf-8")).iter())
+        _verify_pair(fname, tpl_elems, dirs["red"], dirs["cyan"], dark_pairs, division_colors, "red vs cyan dark", True)
+        _verify_pair(fname, tpl_elems, dirs["red-light"], dirs["cyan-light"], light_pairs, division_colors, "red vs cyan light", True)
+        _verify_pair(fname, tpl_elems, dirs["red"], dirs["red-light"], dark_to_light_red, division_colors, "dark vs light red", False)
 
     # Verify portrait-red.svg vs portrait-cyan.svg differ only in the 5 ramp colours
     pr = ASSETS_DIR / "portrait-red.svg"
@@ -143,12 +156,12 @@ def verify_theme_parity(config: dict | None = None) -> int:
                 raise ValueError(f"portrait element #{idx} structure differs between red and cyan.")
             for attr, r_val in re_el.attrib.items():
                 c_val = ce_el.attrib[attr]
-                if r_val != c_val and attr != "aria-label" and (r_val, c_val) not in expected_pairs:
+                if r_val != c_val and attr != "aria-label" and (r_val, c_val) not in dark_pairs:
                     raise ValueError(
                         f"portrait element #{idx} @{attr}: unexpected colour pair ({r_val!r} vs {c_val!r})."
                     )
 
-    return len(red_files)
+    return len(tpl_files)
 
 
 def build_all(active_theme: str | None = None) -> None:
@@ -159,43 +172,57 @@ def build_all(active_theme: str | None = None) -> None:
         raise FileNotFoundError(f"No SVG templates found in {TEMPLATES_DIR}")
 
     tpl_names = {tpl.name for tpl in templates}
+    targets = []
     for theme_key in ("red", "cyan"):
-        theme = themes[theme_key]
-        out_dir = ASSETS_DIR / theme_key
+        targets.append((f"{theme_key}", themes[theme_key]))
+        targets.append((f"{theme_key}-light", themes[theme_key]["light"]))
+
+    for dir_name, palette in targets:
+        out_dir = ASSETS_DIR / dir_name
         out_dir.mkdir(parents=True, exist_ok=True)
         for old_svg in out_dir.glob("*.svg"):
             if old_svg.name not in tpl_names:
                 old_svg.unlink()
         for tpl in templates:
             raw = tpl.read_text(encoding="utf-8")
-            svg = render_template(raw, theme, f"{theme_key}/{tpl.name}")
+            svg = render_template(raw, palette, f"{dir_name}/{tpl.name}")
             (out_dir / tpl.name).write_text(svg, encoding="utf-8")
 
     verified_count = verify_theme_parity(config)
-    print(f"Built and verified {verified_count} SVGs each into assets/red/ and assets/cyan/ (only theme tokens differ).")
+    print(f"Built and verified {verified_count} SVGs across dark and light RED/CYAN sets.")
 
     if active_theme:
         if active_theme not in themes:
             raise ValueError(f"Unknown active theme '{active_theme}'. Expected one of: {', '.join(themes)}")
-        src_dir = ASSETS_DIR / active_theme
-        theme_dir = ASSETS_DIR / "theme"
-        theme_dir.mkdir(parents=True, exist_ok=True)
-        for old_svg in theme_dir.glob("*.svg"):
+        dark_src = ASSETS_DIR / active_theme
+        light_src = ASSETS_DIR / f"{active_theme}-light"
+        theme_dark_dir = ASSETS_DIR / "theme"
+        theme_light_dir = ASSETS_DIR / "theme" / "light"
+        theme_dark_dir.mkdir(parents=True, exist_ok=True)
+        theme_light_dir.mkdir(parents=True, exist_ok=True)
+
+        for old_svg in theme_dark_dir.glob("*.svg"):
             if old_svg.name not in tpl_names:
                 old_svg.unlink()
-        for svg_file in sorted(src_dir.glob("*.svg")):
-            shutil.copy2(svg_file, theme_dir / svg_file.name)
-        print(f"Synced {active_theme} theme into assets/theme/.")
+        for old_svg in theme_light_dir.glob("*.svg"):
+            if old_svg.name not in tpl_names:
+                old_svg.unlink()
+
+        for svg_file in sorted(dark_src.glob("*.svg")):
+            shutil.copy2(svg_file, theme_dark_dir / svg_file.name)
+        for svg_file in sorted(light_src.glob("*.svg")):
+            shutil.copy2(svg_file, theme_light_dir / svg_file.name)
+        print(f"Synced {active_theme} (dark + light) into assets/theme/.")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build RED and CYAN SVG theme sets.")
+    parser = argparse.ArgumentParser(description="Build dark & light RED and CYAN SVG theme sets.")
     parser.add_argument("--active", choices=["red", "cyan"], default=None, help="Optional active theme to copy to assets/theme/")
-    parser.add_argument("--verify", action="store_true", help="Verify assets/red and assets/cyan parity without rebuilding")
+    parser.add_argument("--verify", action="store_true", help="Verify parity across all dark & light RED/CYAN sets")
     args = parser.parse_args()
     if args.verify:
         count = verify_theme_parity()
-        print(f"Verified parity across {count} SVGs in assets/red/ and assets/cyan/.")
+        print(f"Verified parity across {count} SVGs in dark & light RED/CYAN sets.")
     else:
         build_all(active_theme=args.active)
 

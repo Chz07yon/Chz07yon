@@ -13,7 +13,9 @@ const path = require("path");
 const themesConfig = require("./themes.json");
 
 const USERNAME = process.env.GITHUB_USERNAME || "Chz07yon";
-const OUTPUT_PATH = process.argv[2] || "out/github-snake-hud.svg";
+const POSITIONAL_ARGS = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const OUTPUT_PATH = POSITIONAL_ARGS[0] || "out/github-snake-hud.svg";
+const DEFAULT_LIGHT = process.argv.includes("--light") || (process.env.THEME_MODE || "").toLowerCase() === "light";
 const GRAPHQL_ENDPOINT = "https://api.github.com/graphql";
 
 // Calm linear pacing (~6 cells/sec, 165ms per grid step) clamped to [36s, 60s]
@@ -54,6 +56,13 @@ function resolveActiveTheme(explicitTheme) {
     // Default to red if assets/theme is unavailable
   }
   return "red";
+}
+
+function resolvePalette(explicitTheme, explicitMode) {
+  const themeName = resolveActiveTheme(explicitTheme);
+  const themeObj = themesConfig.themes[themeName];
+  const isLight = explicitMode ? explicitMode.toLowerCase() === "light" : DEFAULT_LIGHT;
+  return isLight ? themeObj.light : themeObj;
 }
 
 const CALENDAR_QUERY = `
@@ -378,7 +387,7 @@ function assembleMinimalSvg({
 }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${ariaLabel}">
 ${styleBlock}
-  <rect width="${width}" height="${height}" fill="#0F0D0C"/>
+  <rect width="${width}" height="${height}" fill="${theme.bg}"/>
   <g id="rs-grid">
     ${cellRects.join("\n    ")}
   </g>
@@ -391,9 +400,8 @@ ${styleBlock}
 `;
 }
 
-function renderSvg(weeks, explicitTheme) {
-  const themeName = resolveActiveTheme(explicitTheme);
-  const theme = themesConfig.themes[themeName];
+function renderSvg(weeks, explicitTheme, explicitMode) {
+  const theme = resolvePalette(explicitTheme, explicitMode);
   const rampLevels = {
     1: theme.r30,
     2: theme.r55,
@@ -518,9 +526,8 @@ function renderSvg(weeks, explicitTheme) {
   throw new Error(`Generated github-snake-hud.svg exceeds ${MAX_SVG_BYTES} bytes even after compacting segments.`);
 }
 
-function renderFallbackSvg(explicitTheme) {
-  const themeName = resolveActiveTheme(explicitTheme);
-  const theme = themesConfig.themes[themeName];
+function renderFallbackSvg(explicitTheme, explicitMode) {
+  const theme = resolvePalette(explicitTheme, explicitMode);
 
   const width = 760;
   const height = 132;

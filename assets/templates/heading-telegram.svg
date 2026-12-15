@@ -15,8 +15,8 @@
     <path id="bn12" d="M31 1L31 1Q28 1 26-1Q24-3 24-6L24-6Q24-9 26-11Q28-13 31-13L31-13Q34-13 36-11Q38-9 38-6L38-6Q38-3 36-1Q34 1 31 1Z"/>
     <path id="bn13" d="M16 0L7 0L23-25L23-26L8-50L17-50L30-29L32-29L44-50L53-50L38-26L38-25L54 0L45 0L32-22L30-22L16 0Z"/>
   </defs>
-  <rect width="760" height="40" fill="#0F0D0C"/>
+  <rect width="760" height="40" fill="{{BG}}"/>
   <rect x="16" y="17" width="6" height="6" fill="{{R100}}"/>
-  <g fill="#EFE3CC" transform="translate(30,25.5) scale(0.15)"><use xlink:href="#bn0"/><use xlink:href="#bn1" x="69"/><use xlink:href="#bn2" x="139"/><use xlink:href="#bn1" x="208"/><use xlink:href="#bn3" x="277"/><use xlink:href="#bn4" x="347"/><use xlink:href="#bn5" x="416"/><use xlink:href="#bn6" x="485"/></g>
+  <g fill="{{FG}}" transform="translate(30,25.5) scale(0.15)"><use xlink:href="#bn0"/><use xlink:href="#bn1" x="69"/><use xlink:href="#bn2" x="139"/><use xlink:href="#bn1" x="208"/><use xlink:href="#bn3" x="277"/><use xlink:href="#bn4" x="347"/><use xlink:href="#bn5" x="416"/><use xlink:href="#bn6" x="485"/></g>
   <g fill="{{R55}}" transform="translate(128,25) scale(0.105)"><use xlink:href="#bn7"/><use xlink:href="#bn8" x="65"/><use xlink:href="#bn9" x="131"/><use xlink:href="#bn7" x="262"/><use xlink:href="#bn10" x="327"/><use xlink:href="#bn11" x="393"/><use xlink:href="#bn9" x="458"/><use xlink:href="#bn8" x="524"/><use xlink:href="#bn7" x="589"/><use xlink:href="#bn9" x="655"/><use xlink:href="#bn12" x="720"/><use xlink:href="#bn9" x="786"/><use xlink:href="#bn13" x="851"/><use xlink:href="#bn9" x="917"/></g>
 </svg>

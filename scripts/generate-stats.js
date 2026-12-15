@@ -12,7 +12,9 @@ const { createGlyphBank } = require("./text-to-path");
 const themesConfig = require("./themes.json");
 
 const USERNAME = process.env.GITHUB_USERNAME || "Chz07yon";
-const OUTPUT_PATH = process.argv[2] || "out/stats-hud.svg";
+const POSITIONAL_ARGS = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const OUTPUT_PATH = POSITIONAL_ARGS[0] || "out/stats-hud.svg";
+const DEFAULT_LIGHT = process.argv.includes("--light") || (process.env.THEME_MODE || "").toLowerCase() === "light";
 // Matches entries listed in hackathons.svg (4) and projects.svg (3)
 const HACKATHONS_ENTERED = 4;
 const LIVE_PROJECTS = 3;
@@ -28,6 +30,13 @@ function resolveActiveTheme(explicitTheme) {
     // Default to red if assets/theme is unavailable
   }
   return "red";
+}
+
+function resolvePalette(explicitTheme, explicitMode) {
+  const themeName = resolveActiveTheme(explicitTheme);
+  const themeObj = themesConfig.themes[themeName];
+  const isLight = explicitMode ? explicitMode.toLowerCase() === "light" : DEFAULT_LIGHT;
+  return isLight ? themeObj.light : themeObj;
 }
 
 const GRAPHQL_ENDPOINT = "https://api.github.com/graphql";
@@ -202,9 +211,8 @@ function allocateWaffleCounts(languages) {
   return counts;
 }
 
-function renderSvg(stats, explicitTheme) {
-  const themeName = resolveActiveTheme(explicitTheme);
-  const theme = themesConfig.themes[themeName];
+function renderSvg(stats, explicitTheme, explicitMode) {
+  const theme = resolvePalette(explicitTheme, explicitMode);
   const bank = createGlyphBank("sg");
 
   const width = 760;
@@ -273,12 +281,12 @@ function renderSvg(stats, explicitTheme) {
       const numPath = bank.addText(
         formatNumber(m.value),
         { font: "ibm-bold", x: cx, y: barTopY - 8, fontSize: 13.5, anchor: "middle" },
-        { fill: "#EFE3CC" },
+        { fill: theme.fg },
       );
       const lblPath = bank.addText(
         m.label,
         { font: "space-regular", x: cx, y: barBottomY + 18, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
-        { fill: "#EFE3CC" },
+        { fill: theme.fg },
       );
 
       return `  ${blocks.join("")}\n  ${numPath}\n  ${lblPath}`;
@@ -332,12 +340,12 @@ function renderSvg(stats, explicitTheme) {
         const namePath = bank.addText(
           truncateLabel(lang.name, 12),
           { font: "space-regular", x: 584, y, fontSize: 11, anchor: "start" },
-          { fill: "#EFE3CC" },
+          { fill: theme.fg },
         );
         const pctPath = bank.addText(
           `${lang.pct.toFixed(1)}%`,
           { font: "space-bold", x: 744, y, fontSize: 11, anchor: "end" },
-          { fill: "#EFE3CC" },
+          { fill: theme.fg },
         );
         return `  <rect x="568" y="${y - 8.5}" width="9" height="9" rx="1.5" fill="${swatchFill}"/>\n  ${namePath}\n  ${pctPath}`;
       })
@@ -348,7 +356,7 @@ function renderSvg(stats, explicitTheme) {
   <defs>
     ${bank.renderDefs()}
   </defs>
-  <rect width="${width}" height="${height}" fill="#0F0D0C"/>
+  <rect width="${width}" height="${height}" fill="${theme.bg}"/>
   <rect x="16" y="17.5" width="5" height="5" fill="${theme.r100}"/>
   ${statsHeading}
   <line x1="20" y1="${barBottomY + 2}" x2="372" y2="${barBottomY + 2}" stroke="${theme.r30}" stroke-width="1"/>

@@ -22,8 +22,8 @@
     <path id="bn19" d="M17 0L9 0L9-50L17-50L17-41L18-41Q22-51 34-51L34-51Q42-51 47-46Q53-40 53-30L53-30L53 0L45 0L45-28Q45-36 41-40Q38-44 32-44L32-44Q25-44 21-39Q17-34 17-26L17-26L17 0Z"/>
     <path id="bn20" d="M30 1L30 1Q23 1 18-2Q12-5 9-10Q6-16 6-24L6-24L6-26Q6-34 9-39Q12-45 18-48Q23-51 30-51L30-51Q35-51 39-49Q44-47 46-42L46-42L47-42L47-70L55-70L55 0L47 0L47-8L46-8Q44-3 39-1Q34 1 30 1ZM31-6L31-6Q35-6 39-8Q43-11 45-15Q47-19 47-24L47-24L47-25Q47-31 45-35Q43-39 39-41Q35-44 31-44L31-44Q26-44 22-41Q18-39 16-35Q14-31 14-26L14-26L14-24Q14-19 16-14Q18-10 22-8Q26-6 31-6Z"/>
   </defs>
-  <rect width="760" height="40" fill="#0F0D0C"/>
+  <rect width="760" height="40" fill="{{BG}}"/>
   <rect x="16" y="17" width="6" height="6" fill="{{R100}}"/>
-  <g fill="#EFE3CC" transform="translate(30,25.5) scale(0.15)"><use xlink:href="#bn0"/><use xlink:href="#bn1" x="69"/><use xlink:href="#bn2" x="139"/><use xlink:href="#bn3" x="208"/><use xlink:href="#bn4" x="277"/><use xlink:href="#bn5" x="347"/><use xlink:href="#bn6" x="416"/><use xlink:href="#bn7" x="485"/></g>
+  <g fill="{{FG}}" transform="translate(30,25.5) scale(0.15)"><use xlink:href="#bn0"/><use xlink:href="#bn1" x="69"/><use xlink:href="#bn2" x="139"/><use xlink:href="#bn3" x="208"/><use xlink:href="#bn4" x="277"/><use xlink:href="#bn5" x="347"/><use xlink:href="#bn6" x="416"/><use xlink:href="#bn7" x="485"/></g>
   <g fill="{{R55}}" transform="translate(128,25) scale(0.105)"><use xlink:href="#bn8"/><use xlink:href="#bn9" x="65"/><use xlink:href="#bn10" x="196"/><use xlink:href="#bn11" x="262"/><use xlink:href="#bn12" x="327"/><use xlink:href="#bn13" x="393"/><use xlink:href="#bn14" x="524"/><use xlink:href="#bn15" x="589"/><use xlink:href="#bn16" x="655"/><use xlink:href="#bn17" x="720"/><use xlink:href="#bn18" x="851"/><use xlink:href="#bn18" x="917"/><use xlink:href="#bn12" x="982"/><use xlink:href="#bn15" x="1048"/><use xlink:href="#bn19" x="1113"/><use xlink:href="#bn19" x="1179"/><use xlink:href="#bn11" x="1244"/><use xlink:href="#bn20" x="1310"/></g>
 </svg>

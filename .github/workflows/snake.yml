@@ -69,20 +69,26 @@ jobs:
             git archive FETCH_HEAD | tar -x -C out || true
           fi
 
-      - name: Generate dual-snake contribution HUD
-        run: node scripts/generate-snake.js out/github-snake-hud.svg
+      - name: Generate contribution snake HUD (dark + light)
+        run: |
+          node scripts/generate-snake.js out/github-snake-hud.svg
+          node scripts/generate-snake.js out/github-snake-hud-light.svg --light
         env:
           GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           THEME: ${{ steps.theme.outputs.theme }}
 
-      - name: Generate GitHub stats HUD card
-        run: node scripts/generate-stats.js out/stats-hud.svg
+      - name: Generate GitHub stats HUD card (dark + light)
+        run: |
+          node scripts/generate-stats.js out/stats-hud.svg
+          node scripts/generate-stats.js out/stats-hud-light.svg --light
         env:
           GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           THEME: ${{ steps.theme.outputs.theme }}
 
-      - name: Generate GitHub streak HUD strip
-        run: node scripts/generate-streak.js out/streak-hud.svg
+      - name: Generate GitHub streak HUD strip (dark + light)
+        run: |
+          node scripts/generate-streak.js out/streak-hud.svg
+          node scripts/generate-streak.js out/streak-hud-light.svg --light
         env:
           GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           THEME: ${{ steps.theme.outputs.theme }}

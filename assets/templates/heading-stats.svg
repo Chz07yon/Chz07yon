@@ -21,8 +21,8 @@
     <path id="bn18" d="M37 0L5 0L5-7L16-7L16-42L6-42L6-50L24-50L24-43L25-43Q27-47 31-49Q34-51 39-51L39-51Q46-51 51-46Q55-41 56-32L56-32L47-31Q47-38 44-41Q41-44 36-44L36-44Q30-44 27-39Q24-35 24-28L24-28L24-7L37-7L37 0Z"/>
     <path id="bn19" d="M45 20L17 20L17 13L42 13Q45 13 45 10L45 10L45-9L44-9Q41-4 37-1Q33 1 27 1L27 1Q19 1 14-4Q9-9 9-20L9-20L9-50L17-50L17-21Q17-13 20-10Q23-6 30-6L30-6Q37-6 41-11Q45-16 45-24L45-24L45-50L53-50L53 12Q53 16 50 18Q48 20 45 20L45 20Z"/>
   </defs>
-  <rect width="760" height="40" fill="#0F0D0C"/>
+  <rect width="760" height="40" fill="{{BG}}"/>
   <rect x="16" y="17" width="6" height="6" fill="{{R100}}"/>
-  <g fill="#EFE3CC" transform="translate(30,25.5) scale(0.15)"><use xlink:href="#bn0"/><use xlink:href="#bn1" x="69"/><use xlink:href="#bn2" x="139"/><use xlink:href="#bn3" x="208"/><use xlink:href="#bn4" x="277"/><use xlink:href="#bn5" x="347"/><use xlink:href="#bn6" x="416"/><use xlink:href="#bn7" x="485"/><use xlink:href="#bn2" x="555"/><use xlink:href="#bn8" x="624"/><use xlink:href="#bn2" x="693"/><use xlink:href="#bn7" x="763"/></g>
+  <g fill="{{FG}}" transform="translate(30,25.5) scale(0.15)"><use xlink:href="#bn0"/><use xlink:href="#bn1" x="69"/><use xlink:href="#bn2" x="139"/><use xlink:href="#bn3" x="208"/><use xlink:href="#bn4" x="277"/><use xlink:href="#bn5" x="347"/><use xlink:href="#bn6" x="416"/><use xlink:href="#bn7" x="485"/><use xlink:href="#bn2" x="555"/><use xlink:href="#bn8" x="624"/><use xlink:href="#bn2" x="693"/><use xlink:href="#bn7" x="763"/></g>
   <g fill="{{R55}}" transform="translate(169,25) scale(0.105)"><use xlink:href="#bn9"/><use xlink:href="#bn10" x="65"/><use xlink:href="#bn11" x="196"/><use xlink:href="#bn12" x="262"/><use xlink:href="#bn13" x="327"/><use xlink:href="#bn14" x="458"/><use xlink:href="#bn15" x="524"/><use xlink:href="#bn16" x="589"/><use xlink:href="#bn15" x="655"/><use xlink:href="#bn17" x="720"/><use xlink:href="#bn15" x="786"/><use xlink:href="#bn14" x="851"/><use xlink:href="#bn18" x="917"/><use xlink:href="#bn19" x="982"/></g>
 </svg>

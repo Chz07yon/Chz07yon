@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="152" height="30" viewBox="0 0 152 30" role="img" aria-label="THE RED STUDIOS Instagram">
+  <defs>
+    <path id="bt0" d="M37 0L24 0L24-57L5-57L5-70L56-70L56-57L37-57L37 0Z"/>
+    <path id="bt1" d="M19 0L6 0L6-70L19-70L19-41L42-41L42-70L55-70L55 0L42 0L42-29L19-29L19 0Z"/>
+    <path id="bt2" d="M54 0L8 0L8-70L52-70L52-57L21-57L21-41L51-41L51-29L21-29L21-13L54-13L54 0Z"/>
+    <path id="bt3" d="M21 0L7 0L7-70L34-70Q41-70 46-67Q51-65 54-60Q56-56 56-51L56-51L56-48Q56-44 54-40Q51-37 47-35L47-35L47-33Q50-32 52-30Q54-28 54-24L54-24L54 0L41 0L41-21Q41-23 40-25Q39-26 36-26L36-26L21-26L21 0ZM21-57L21-39L33-39Q38-39 40-41Q43-44 43-48L43-48L43-49Q43-52 40-55Q38-57 33-57L33-57L21-57Z"/>
+    <path id="bt4" d="M30 0L5 0L5-13L11-13L11-57L5-57L5-70L30-70Q43-70 49-64Q56-58 56-45L56-45L56-25Q56-12 49-6Q43 0 30 0L30 0ZM24-57L24-13L30-13Q37-13 40-16Q42-19 42-26L42-26L42-45Q42-51 40-54Q37-57 30-57L30-57L24-57Z"/>
+    <path id="bt5" d="M32 1L32 1Q22 1 16-2Q10-5 7-11Q4-17 4-24L4-24L4-27L17-27L17-25Q17-19 21-15Q24-11 32-11L32-11Q38-11 41-14Q44-16 44-20L44-20Q44-22 43-24Q41-26 39-27Q36-29 30-30L30-30Q23-31 18-33Q12-36 9-40Q6-44 6-51L6-51L6-51Q6-57 9-62Q12-66 17-69Q23-71 30-71L30-71Q39-71 44-68Q50-65 53-60Q56-56 56-50L56-50L56-46L43-46L43-49Q43-53 39-56Q36-59 30-59L30-59Q25-59 22-57Q19-55 19-51L19-51Q19-48 23-46Q26-43 34-42L34-42Q45-40 51-35Q57-30 57-21L57-21L57-20Q57-10 50-4Q43 1 32 1Z"/>
+    <path id="bt6" d="M31 1L31 1Q18 1 12-5Q5-12 5-24L5-24L5-70L19-70L19-24Q19-18 22-15Q25-11 31-11L31-11Q37-11 40-15Q43-18 43-24L43-24L43-70L56-70L56-24Q56-12 49-5Q43 1 31 1Z"/>
+    <path id="bt7" d="M54 0L7 0L7-13L24-13L24-57L7-57L7-70L54-70L54-57L37-57L37-13L54-13L54 0Z"/>
+    <path id="bt8" d="M31 1L31 1Q19 1 12-6Q5-13 5-27L5-27L5-43Q5-56 12-64Q19-71 31-71L31-71Q43-71 50-64Q56-56 56-43L56-43L56-27Q56-13 50-6Q43 1 31 1ZM31-11L31-11Q38-11 41-15Q43-19 43-26L43-26L43-44Q43-48 42-52Q41-55 38-57Q35-59 31-59L31-59Q26-59 23-57Q21-55 19-52Q18-48 18-44L18-44L18-26Q18-19 21-15Q23-11 31-11Z"/>
+  </defs>
+  <rect width="152" height="30" fill="#EFE3CC"/>
+  <g transform="translate(11,8)">
+    <g transform="translate(0,0)" fill="none" stroke="#1C1814" stroke-width="1.35">
+    <rect x="1.5" y="1.5" width="11" height="11" rx="3"/>
+    <circle cx="7" cy="7" r="2.7"/>
+    <circle cx="10.1" cy="3.9" r="0.75" fill="#1C1814" stroke="none"/>
+  </g>
+  </g>
+  <g fill="#1C1814" transform="translate(32,19) scale(0.11)"><use xlink:href="#bt0"/><use xlink:href="#bt1" x="66"/><use xlink:href="#bt2" x="132"/></g>
+  <g fill="#E30202" transform="translate(60.6,19) scale(0.11)"><use xlink:href="#bt3"/><use xlink:href="#bt2" x="66"/><use xlink:href="#bt4" x="132"/></g>
+  <g fill="#1C1814" transform="translate(81.9,19) scale(0.11)"><use xlink:href="#bt5" x="66"/><use xlink:href="#bt0" x="132"/><use xlink:href="#bt6" x="199"/><use xlink:href="#bt4" x="265"/><use xlink:href="#bt7" x="331"/><use xlink:href="#bt8" x="397"/><use xlink:href="#bt5" x="463"/></g>
+  <rect x="11" y="25" width="4" height="4" fill="#E30202"/>
+  <line x1="17" y1="27" x2="141" y2="27" stroke="#EBA08F" stroke-width="1"/>
+</svg>

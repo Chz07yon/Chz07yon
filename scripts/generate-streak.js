@@ -17,7 +17,9 @@ const { renderDotMatrix, buildTextBitmap } = require("./dot-matrix");
 const themesConfig = require("./themes.json");
 
 const USERNAME = process.env.GITHUB_USERNAME || "Chz07yon";
-const OUTPUT_PATH = process.argv[2] || "out/streak-hud.svg";
+const POSITIONAL_ARGS = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const OUTPUT_PATH = POSITIONAL_ARGS[0] || "out/streak-hud.svg";
+const DEFAULT_LIGHT = process.argv.includes("--light") || (process.env.THEME_MODE || "").toLowerCase() === "light";
 const GRAPHQL_ENDPOINT = "https://api.github.com/graphql";
 
 function resolveActiveTheme(explicitTheme) {
@@ -31,6 +33,13 @@ function resolveActiveTheme(explicitTheme) {
     // Default to red if assets/theme is unavailable
   }
   return "red";
+}
+
+function resolvePalette(explicitTheme, explicitMode) {
+  const themeName = resolveActiveTheme(explicitTheme);
+  const themeObj = themesConfig.themes[themeName];
+  const isLight = explicitMode ? explicitMode.toLowerCase() === "light" : DEFAULT_LIGHT;
+  return isLight ? themeObj.light : themeObj;
 }
 
 function getIstTodayString(now = new Date()) {
@@ -242,9 +251,8 @@ function renderCenteredDotNumeral({ valueStr, centerX, baseY, onFill, offFill, u
   });
 }
 
-function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString()) {
-  const themeName = resolveActiveTheme(explicitTheme);
-  const theme = themesConfig.themes[themeName];
+function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString(), explicitMode) {
+  const theme = resolvePalette(explicitTheme, explicitMode);
   const bank = createGlyphBank("st");
 
   const width = 760;
@@ -265,7 +273,7 @@ function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString()) {
     valueStr: String(Math.max(0, metrics.longestStreak || 0)),
     centerX: 276,
     baseY: metricBaseY,
-    onFill: "#EFE3CC",
+    onFill: theme.fg,
     offFill: theme.r12,
     unitId: "stk-c2",
     patternId: "stk-p2",
@@ -274,7 +282,7 @@ function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString()) {
     valueStr: String(Math.max(0, metrics.contributionsThisYear || 0)),
     centerX: 458,
     baseY: metricBaseY,
-    onFill: "#EFE3CC",
+    onFill: theme.fg,
     offFill: theme.r12,
     unitId: "stk-c3",
     patternId: "stk-p3",
@@ -283,22 +291,22 @@ function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString()) {
   const lblCurrent = bank.addText(
     "CURRENT STREAK",
     { font: "space-regular", x: 96, y: labelY, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
-    { fill: "#EFE3CC" },
+    { fill: theme.fg },
   );
   const lblLongest = bank.addText(
     "LONGEST STREAK",
     { font: "space-regular", x: 276, y: labelY, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
-    { fill: "#EFE3CC" },
+    { fill: theme.fg },
   );
   const lblYear = bank.addText(
     "THIS YEAR",
     { font: "space-regular", x: 458, y: labelY, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
-    { fill: "#EFE3CC" },
+    { fill: theme.fg },
   );
   const lblLast7 = bank.addText(
     "LAST 7 DAYS",
     { font: "space-regular", x: 655, y: labelY, fontSize: 10, letterSpacing: 0.4, anchor: "middle" },
-    { fill: "#EFE3CC" },
+    { fill: theme.fg },
   );
 
   const sqSize = 15;
@@ -316,7 +324,7 @@ function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString()) {
 
     const fill = active ? theme.r100 : "none";
     const strokeAttr = isToday
-      ? ` stroke="#EFE3CC" stroke-width="1.5"`
+      ? ` stroke="${theme.fg}" stroke-width="1.5"`
       : active
         ? ""
         : ` stroke="${theme.r30}" stroke-width="1.1"`;
@@ -330,7 +338,7 @@ function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString()) {
         fontSize: 10,
         anchor: "middle",
       },
-      { fill: isToday ? "#EFE3CC" : theme.r80 },
+      { fill: isToday ? theme.fg : theme.r80 },
     );
 
     return `<rect x="${sx}" y="${sqY}" width="${sqSize}" height="${sqSize}" rx="2.5" fill="${fill}"${strokeAttr}/>\n    ${dayLabel}`;
@@ -343,7 +351,7 @@ function renderSvg(metrics, explicitTheme, todayIst = getIstTodayString()) {
     ${dmYear.defs}
     ${bank.renderDefs()}
   </defs>
-  <rect width="${width}" height="${height}" fill="#0F0D0C"/>
+  <rect width="${width}" height="${height}" fill="${theme.bg}"/>
   ${dmCurrent.markup}
   ${lblCurrent}
   <line x1="186" y1="16" x2="186" y2="84" stroke="${theme.r30}" stroke-width="1"/>
