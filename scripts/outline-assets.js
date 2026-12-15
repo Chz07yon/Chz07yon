@@ -436,154 +436,6 @@ ${itemsSvg}
 `;
 }
 
-function buildLanesSvg() {
-  const bank = createGlyphBank("lg");
-  const engHeading = bank.addText(
-    "ENGINEER",
-    { font: "ibm-bold", x: 56, y: 42, fontSize: 15, letterSpacing: 2.2, anchor: "start" },
-    { fill: "#EFE3CC" },
-  );
-  const studioHeading = bank.addText(
-    "STUDIO",
-    { font: "ibm-bold", x: 56, y: 184, fontSize: 15, letterSpacing: 2.2, anchor: "start" },
-    { fill: "#EFE3CC" },
-  );
-
-  const engPills = [
-    { label: "Embedded systems", x: 44, y: 62, w: 150 },
-    { label: "C", x: 204, y: 62, w: 36 },
-    { label: "Python", x: 250, y: 62, w: 74 },
-    { label: "MATLAB", x: 44, y: 95, w: 74 },
-    { label: "IoT", x: 128, y: 95, w: 50 },
-  ]
-    .map(
-      (p) =>
-        `    <rect x="${p.x}" y="${p.y}" width="${p.w}" height="26" rx="3" fill="#D4A62A" fill-opacity="0.08" stroke="#D4A62A" stroke-opacity="0.48" stroke-width="1"/>\n    ${bank.addText(
-          p.label,
-          { font: "space-regular", x: p.x + p.w / 2, y: p.y + 17.5, fontSize: 12.7, anchor: "middle" },
-          { fill: "#EFE3CC" },
-        )}`,
-    )
-    .join("\n");
-
-  const redPill = `    <rect x="44" y="206" width="158" height="26" rx="3" fill="#C0392B" fill-opacity="0.14" stroke="#C0392B" stroke-opacity="0.68" stroke-width="1"/>
-    ${bank.addSpans(
-      [
-        { text: "RED", fill: "#C0392B", font: "space-bold" },
-        { text: " (photo/video)", fill: "#EFE3CC" },
-      ],
-      { x: 123, y: 223.5, anchor: "middle", defaultFont: "space-regular", defaultSize: 12.7 },
-    )}`;
-
-  const cyanPill = `    <rect x="212" y="206" width="188" height="26" rx="3" fill="#2A7F9E" fill-opacity="0.16" stroke="#2A7F9E" stroke-opacity="0.72" stroke-width="1"/>
-    ${bank.addSpans(
-      [
-        { text: "CYAN", fill: "#2A7F9E", font: "space-bold" },
-        { text: " (digital design)", fill: "#EFE3CC" },
-      ],
-      { x: 306, y: 223.5, anchor: "middle", defaultFont: "space-regular", defaultSize: 12.7 },
-    )}`;
-
-  const aePill = `    <rect x="44" y="239" width="128" height="26" rx="3" fill="#C0392B" fill-opacity="0.12" stroke="#C0392B" stroke-opacity="0.58" stroke-width="1"/>
-    ${bank.addText(
-      "After Effects",
-      { font: "space-regular", x: 108, y: 256.5, fontSize: 12.7, anchor: "middle" },
-      { fill: "#EFE3CC" },
-    )}`;
-
-  const canvaPill = `    <rect x="182" y="239" width="66" height="26" rx="3" fill="#2A7F9E" fill-opacity="0.14" stroke="#2A7F9E" stroke-opacity="0.65" stroke-width="1"/>
-    ${bank.addText(
-      "Canva",
-      { font: "space-regular", x: 215, y: 256.5, fontSize: 12.7, anchor: "middle" },
-      { fill: "#EFE3CC" },
-    )}`;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="288" viewBox="0 0 760 288" role="img" aria-label="Lanes — ENGINEER: Embedded systems, C, Python, MATLAB, IoT | STUDIO: RED (photo/video), CYAN (digital design), After Effects, Canva">
-  <defs>
-    <radialGradient id="gold-aura" cx="50%" cy="28%" r="48%">
-      <stop offset="0%" stop-color="#D4A62A" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="red-aura" cx="50%" cy="74%" r="48%">
-      <stop offset="0%" stop-color="{{ACCENT}}" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="glass-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#19150E" stop-opacity="0.76"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0.86"/>
-    </linearGradient>
-    <linearGradient id="glass-red" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1A1110" stop-opacity="0.78"/>
-      <stop offset="100%" stop-color="#0F0D0C" stop-opacity="0.88"/>
-    </linearGradient>
-    <pattern id="lane-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#8a8a8a" stroke-width="0.4" stroke-opacity="0.10"/>
-    </pattern>
-    <filter id="glow-gold" x="-10%" y="-15%" width="120%" height="130%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="glow-red" x="-10%" y="-15%" width="120%" height="130%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    ${bank.renderDefs()}
-  </defs>
-
-  <rect width="760" height="288" fill="#0F0D0C"/>
-  <rect width="760" height="288" fill="url(#gold-aura)"/>
-  <rect width="760" height="288" fill="url(#red-aura)"/>
-
-  <line x1="36" y1="144" x2="724" y2="144" stroke="{{BORDER}}" stroke-width="1" stroke-opacity="0.55"/>
-  <line x1="380" y1="136" x2="380" y2="152" stroke="#8a8a8a" stroke-width="1" stroke-opacity="0.5"/>
-  <circle cx="380" cy="144" r="2.2" fill="#D4A62A"/>
-
-  <g>
-    <rect x="22" y="14" width="716" height="122" rx="4" fill="none" stroke="#D4A62A" stroke-opacity="0.24" stroke-width="1.5" filter="url(#glow-gold)"/>
-    <rect x="22" y="14" width="716" height="122" rx="4" fill="url(#glass-gold)" stroke="{{BORDER}}" stroke-width="1"/>
-    <rect x="22" y="14" width="716" height="122" rx="4" fill="url(#lane-grid)"/>
-    <line x1="36" y1="15" x2="724" y2="15" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
-    <g fill="none" stroke="#D4A62A" stroke-width="2" stroke-linecap="square" filter="url(#glow-gold)">
-      <path d="M 14 34 L 14 9 L 38 9"/><path d="M 722 9 L 746 9 L 746 34"/>
-      <path d="M 14 118 L 14 141 L 38 141"/><path d="M 722 141 L 746 141 L 746 118"/>
-    </g>
-    <g fill="none" stroke="#D4A62A" stroke-opacity="0.4" stroke-width="1">
-      <path d="M 590 120 L 672 120 L 686 108 L 718 108"/>
-    </g>
-    <circle cx="590" cy="120" r="1.8" fill="#D4A62A" fill-opacity="0.65"/>
-    <circle cx="718" cy="108" r="1.8" fill="#D4A62A" fill-opacity="0.65"/>
-    <rect x="44" y="27" width="3.5" height="18" rx="1" fill="#D4A62A" filter="url(#glow-gold)"/>
-    ${engHeading}
-    <line x1="44" y1="53" x2="716" y2="53" stroke="#D4A62A" stroke-opacity="0.28" stroke-width="1"/>
-${engPills}
-  </g>
-
-  <g>
-    <rect x="22" y="156" width="716" height="122" rx="4" fill="none" stroke="{{ACCENT}}" stroke-opacity="0.30" stroke-width="1.5" filter="url(#glow-red)"/>
-    <rect x="22" y="156" width="716" height="122" rx="4" fill="url(#glass-red)" stroke="{{BORDER}}" stroke-width="1"/>
-    <rect x="22" y="156" width="716" height="122" rx="4" fill="url(#lane-grid)"/>
-    <line x1="36" y1="157" x2="724" y2="157" stroke="#EFE3CC" stroke-opacity="0.08" stroke-width="1"/>
-    <g fill="none" stroke="{{ACCENT}}" stroke-width="2" stroke-linecap="square" filter="url(#glow-red)">
-      <path d="M 14 176 L 14 151 L 38 151"/><path d="M 722 151 L 746 151 L 746 176"/>
-      <path d="M 14 260 L 14 283 L 38 283"/><path d="M 722 283 L 746 283 L 746 260"/>
-    </g>
-    <g fill="none" stroke="#2A7F9E" stroke-opacity="0.65" stroke-width="1">
-      <path d="M 590 262 L 672 262 L 686 250 L 718 250"/>
-    </g>
-    <circle cx="590" cy="262" r="1.8" fill="#2A7F9E" fill-opacity="0.85"/>
-    <circle cx="718" cy="250" r="1.8" fill="#2A7F9E" fill-opacity="0.85"/>
-    <rect x="44" y="169" width="3.5" height="18" rx="1" fill="{{ACCENT}}" filter="url(#glow-red)"/>
-    ${studioHeading}
-    <line x1="44" y1="195" x2="716" y2="195" stroke="{{ACCENT}}" stroke-opacity="0.35" stroke-width="1"/>
-${redPill}
-${cyanPill}
-${aePill}
-${canvaPill}
-  </g>
-</svg>
-`;
-}
-
 function buildProjectsFilmStripSvg() {
   const bank = createGlyphBank("pg");
 
@@ -780,50 +632,6 @@ function buildFooterSvg() {
 `;
 }
 
-function buildTaglineSvg() {
-  const bank = createGlyphBank("tg");
-  const taglinePath = bank.addText(
-    "WELCOME TO THE WORKSPACE",
-    { font: "ibm-bold", x: 380, y: 27, fontSize: 14, letterSpacing: 2.2, anchor: "middle" },
-    { fill: "#EFE3CC" },
-  );
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="44" viewBox="0 0 760 44" role="img" aria-label="WELCOME TO THE WORKSPACE">
-  <defs>
-    ${bank.renderDefs()}
-  </defs>
-  <rect width="760" height="44" fill="#0F0D0C"/>
-  <line x1="80" y1="22" x2="218" y2="22" stroke="{{BORDER}}" stroke-width="1"/>
-  <line x1="542" y1="22" x2="680" y2="22" stroke="{{BORDER}}" stroke-width="1"/>
-  <rect x="229" y="19" width="5" height="5" transform="rotate(45 231.5 21.5)" fill="#D4A62A"/>
-  <rect x="526" y="19" width="5" height="5" transform="rotate(45 528.5 21.5)" fill="#D4A62A"/>
-  ${taglinePath}
-</svg>
-`;
-}
-
-function buildLetsBuildSvg() {
-  const bank = createGlyphBank("lb");
-  const linePath = bank.addText(
-    "Let's build something.",
-    { font: "ibm-bold", x: 380, y: 27, fontSize: 14, letterSpacing: 1.4, anchor: "middle" },
-    { fill: "#EFE3CC" },
-  );
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="44" viewBox="0 0 760 44" role="img" aria-label="Let's build something.">
-  <defs>
-    ${bank.renderDefs()}
-  </defs>
-  <rect width="760" height="44" fill="#0F0D0C"/>
-  <line x1="100" y1="22" x2="238" y2="22" stroke="{{R30}}" stroke-width="1"/>
-  <line x1="522" y1="22" x2="660" y2="22" stroke="{{R30}}" stroke-width="1"/>
-  <rect x="249" y="19.5" width="5" height="5" fill="{{R100}}"/>
-  <rect x="506" y="19.5" width="5" height="5" fill="{{R100}}"/>
-  ${linePath}
-</svg>
-`;
-}
-
 writeSvg("header.svg", buildHeaderSvg());
 buildButtonSvg("btn-instagram.svg", "instagram", [{ text: "Instagram", fill: "#EFE3CC" }], "Instagram");
 buildButtonSvg(
@@ -839,12 +647,9 @@ buildButtonSvg(
 buildButtonSvg("btn-linkedin.svg", "linkedin", [{ text: "LinkedIn", fill: "#EFE3CC" }], "LinkedIn");
 buildButtonSvg("btn-email.svg", "email", [{ text: "Email", fill: "#EFE3CC" }], "Email");
 buildButtonSvg("btn-github.svg", "github", [{ text: "GitHub", fill: "#EFE3CC" }], "GitHub");
-writeSvg("tagline.svg", buildTaglineSvg());
-writeSvg("lets-build.svg", buildLetsBuildSvg());
 writeSvg("divider.svg", buildDividerSvg());
 writeSvg("about.svg", buildAboutSvg());
 writeSvg("stack.svg", buildStackSvg());
-writeSvg("lanes.svg", buildLanesSvg());
 writeSvg("projects.svg", buildProjectsFilmStripSvg());
 writeSvg("hackathons.svg", buildHackathonsSvg());
 writeSvg("footer.svg", buildFooterSvg());

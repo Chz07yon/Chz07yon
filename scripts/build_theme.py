@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Renders themed SVG asset sets from assets/templates/*.svg using token
+Renders themed SVG asset sets from assets/templates/*.svg using 5-step ramp
 definitions in scripts/themes.json into assets/red/ and assets/cyan/.
 
-Only {{ACCENT}} and {{BORDER}} tokens are substituted so layout, text
-outlines, and all constant colours remain identical between themes.
+Only {{R12}}, {{R30}}, {{R55}}, {{R80}}, and {{R100}} tokens are substituted
+so layout, text outlines, and constant/division colours stay identical.
 """
 
 from __future__ import annotations
@@ -24,8 +24,7 @@ ASSETS_DIR = ROOT / "assets"
 
 TOKEN_PATTERN = re.compile(r"\{\{[^}]+\}\}")
 RAMP_TOKENS = ("{{R12}}", "{{R30}}", "{{R55}}", "{{R80}}", "{{R100}}")
-TRANSITIONAL_TOKENS = ("{{ACCENT}}", "{{BORDER}}")
-ALLOWED_TOKENS = set(RAMP_TOKENS) | set(TRANSITIONAL_TOKENS)
+ALLOWED_TOKENS = set(RAMP_TOKENS)
 
 
 def load_theme_config() -> dict:
@@ -40,7 +39,7 @@ def render_template(raw: str, theme: dict, name: str) -> str:
     found_tokens = set(TOKEN_PATTERN.findall(raw))
     disallowed = found_tokens - ALLOWED_TOKENS
     if disallowed:
-        raise ValueError(f"{name}: disallowed template token(s) {sorted(disallowed)}.")
+        raise ValueError(f"{name}: disallowed template token(s) {sorted(disallowed)}; only {sorted(ALLOWED_TOKENS)} allowed.")
 
     rendered = (
         raw.replace("{{R12}}", theme["r12"])
@@ -48,8 +47,6 @@ def render_template(raw: str, theme: dict, name: str) -> str:
         .replace("{{R55}}", theme["r55"])
         .replace("{{R80}}", theme["r80"])
         .replace("{{R100}}", theme["r100"])
-        .replace("{{ACCENT}}", theme["accent"])
-        .replace("{{BORDER}}", theme["border"])
     )
     if re.search(r"<text\b", rendered, re.IGNORECASE):
         raise ValueError(f"{name}: <text> element found; all text must be outlined paths.")
@@ -60,7 +57,7 @@ def render_template(raw: str, theme: dict, name: str) -> str:
 
 
 def verify_theme_parity(config: dict | None = None) -> int:
-    """Verify assets/red and assets/cyan differ only in approved theme tokens."""
+    """Verify assets/red and assets/cyan differ only in approved 5-step ramp tokens."""
     if config is None:
         config = load_theme_config()
     themes = config["themes"]
@@ -74,8 +71,6 @@ def verify_theme_parity(config: dict | None = None) -> int:
         (red_theme["r55"], cyan_theme["r55"]),
         (red_theme["r80"], cyan_theme["r80"]),
         (red_theme["r100"], cyan_theme["r100"]),
-        (red_theme["accent"], cyan_theme["accent"]),
-        (red_theme["border"], cyan_theme["border"]),
     }
     division_colors = {
         c for c in (constants.get("divisionRed"), constants.get("divisionCyan")) if c
@@ -145,10 +140,14 @@ def build_all(active_theme: str | None = None) -> None:
     if not templates:
         raise FileNotFoundError(f"No SVG templates found in {TEMPLATES_DIR}")
 
+    tpl_names = {tpl.name for tpl in templates}
     for theme_key in ("red", "cyan"):
         theme = themes[theme_key]
         out_dir = ASSETS_DIR / theme_key
         out_dir.mkdir(parents=True, exist_ok=True)
+        for old_svg in out_dir.glob("*.svg"):
+            if old_svg.name not in tpl_names:
+                old_svg.unlink()
         for tpl in templates:
             raw = tpl.read_text(encoding="utf-8")
             svg = render_template(raw, theme, f"{theme_key}/{tpl.name}")
@@ -163,6 +162,9 @@ def build_all(active_theme: str | None = None) -> None:
         src_dir = ASSETS_DIR / active_theme
         theme_dir = ASSETS_DIR / "theme"
         theme_dir.mkdir(parents=True, exist_ok=True)
+        for old_svg in theme_dir.glob("*.svg"):
+            if old_svg.name not in tpl_names:
+                old_svg.unlink()
         for svg_file in sorted(src_dir.glob("*.svg")):
             shutil.copy2(svg_file, theme_dir / svg_file.name)
         print(f"Synced {active_theme} theme into assets/theme/.")

@@ -2,9 +2,6 @@
   "constants": {
     "ink": "#0F0D0C",
     "cream": "#EFE3CC",
-    "brass": "#D4A62A",
-    "phosphorGreen": "#5FB36B",
-    "muted": "#8A8A8A",
     "divisionRed": "#E30202",
     "divisionCyan": "#17A1A6"
   },
@@ -17,22 +14,7 @@
       "r55": "#840706",
       "r80": "#B90404",
       "r100": "#E30202",
-      "ramp": ["#280C0B", "#4F0A09", "#840706", "#B90404", "#E30202"],
-      "accent": "#C0392B",
-      "border": "#5A1A1A",
-      "glassTop": "#171211",
-      "glassHeaderTop": "#1E1513",
-      "glassHeaderMid": "#14100E",
-      "titlebarTop": "#201513",
-      "titlebarBottom": "#15100F",
-      "auraMid": "#261110",
-      "surface": "#181211",
-      "frameBg": "#15110F",
-      "filmBg": "#120F0E",
-      "badgeBg": "#1D1612",
-      "barMid": "#CB6D2A",
-      "snakeDots": "#161311,#5A1A1A,#7D2620,#9E3026,#C0392B",
-      "statsRamp": ["#C0392B", "#A63127", "#8D2923", "#73211E", "#5A1A1A"]
+      "ramp": ["#280C0B", "#4F0A09", "#840706", "#B90404", "#E30202"]
     },
     "cyan": {
       "name": "CYAN",
@@ -42,22 +24,7 @@
       "r55": "#135E61",
       "r80": "#158387",
       "r100": "#17A1A6",
-      "ramp": ["#101F1E", "#11393A", "#135E61", "#158387", "#17A1A6"],
-      "accent": "#2A7F9E",
-      "border": "#12394A",
-      "glassTop": "#10191D",
-      "glassHeaderTop": "#121E24",
-      "glassHeaderMid": "#0E161A",
-      "titlebarTop": "#132128",
-      "titlebarBottom": "#0F181D",
-      "auraMid": "#0F242E",
-      "surface": "#111B20",
-      "frameBg": "#10171B",
-      "filmBg": "#0E1316",
-      "badgeBg": "#121E24",
-      "barMid": "#7FA065",
-      "snakeDots": "#101619,#12394A,#194F66,#216782,#2A7F9E",
-      "statsRamp": ["#2A7F9E", "#246D89", "#1E5C75", "#184A60", "#12394A"]
+      "ramp": ["#101F1E", "#11393A", "#135E61", "#158387", "#17A1A6"]
     }
   }
 }
