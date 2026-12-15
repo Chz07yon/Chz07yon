@@ -12,6 +12,7 @@ const path = require("path");
 const { textToPathElement, createGlyphBank, measureTextWidth } = require("./text-to-path");
 const { renderDotMatrix } = require("./dot-matrix");
 const { createRng, shuffledBuckets, buildCycleCss, buildSquareMask } = require("./anim-cycle");
+const { renderDividerMarkup, renderSectionHeading } = require("./section-chrome");
 
 const ASSETS_DIR = path.resolve(__dirname, "..", "assets", "templates");
 fs.mkdirSync(ASSETS_DIR, { recursive: true });
@@ -32,55 +33,30 @@ function writeSvg(filename, content) {
   }
 }
 
-function buildSectionBannerSvg(headingText, commandText, countText = "", blinkCursor = false) {
+function buildSectionBannerSvg(headingText, commandText, countText = "", blinkCursor = false, includeDivider = false) {
   const bank = createGlyphBank("bn");
-  const nameOpts = { font: "ibm-bold", x: 30, y: 25.5, fontSize: 15, letterSpacing: 1.4, anchor: "start" };
-  const headingPath = bank.addText(headingText, nameOpts, { fill: "{{FG}}" });
-  const nameW = measureTextWidth(headingText, { font: "ibm-bold", fontSize: 15, letterSpacing: 1.4 });
-  const cmdX = Math.round(30 + nameW + 16);
-  const cmdPath = bank.addText(
+  const yOff = includeDivider ? 24 : 0;
+  const totalH = 40 + yOff;
+  const divider = includeDivider ? `\n  ${renderDividerMarkup({ yOff: 0 })}` : "";
+  const heading = renderSectionHeading(bank, {
+    headingText,
     commandText,
-    { font: "space-regular", x: cmdX, y: 25, fontSize: 10.5, letterSpacing: 0.45, anchor: "start" },
-    { fill: "{{R55}}" },
-  );
-  const cmdW = measureTextWidth(commandText, { font: "space-regular", fontSize: 10.5, letterSpacing: 0.45 });
-  let countPath = "";
-  if (countText) {
-    const countX = Math.round(cmdX + cmdW + 12);
-    countPath = `\n  ${bank.addText(
-      countText,
-      { font: "space-bold", x: countX, y: 25, fontSize: 10.5, letterSpacing: 0.45, anchor: "start" },
-      { fill: "{{R100}}" },
-    )}`;
-  }
+    countText,
+    yOff,
+    blinkCursor,
+  });
 
-  let cursorCss = "";
-  let cursorMarkup = "";
-  if (blinkCursor) {
-    const curX = Math.round(cmdX + cmdW + 5);
-    cursorCss = `
-  <style>
-    .hk-cur { opacity: 1; }
-    @media (prefers-reduced-motion: no-preference) {
-      .hk-cur { animation: hkBlink 1s steps(1, end) infinite; }
-      @keyframes hkBlink {
-        0% { opacity: 1; }
-        50% { opacity: 0; }
-      }
-    }
-  </style>`;
-    cursorMarkup = `\n  <rect class="hk-cur" x="${curX}" y="25" width="7" height="2" fill="{{R100}}"/>`;
-  }
+  const cursorCss = heading.cursorCssRule
+    ? `\n  <style>\n    @media (prefers-reduced-motion: no-preference) { ${heading.cursorCssRule} }\n  </style>`
+    : "";
 
   const ariaLabel = countText ? `${headingText} — ${commandText} ${countText}` : `${headingText} — ${commandText}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="40" viewBox="0 0 760 40" role="img" aria-label="${ariaLabel}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="${totalH}" viewBox="0 0 760 ${totalH}" role="img" aria-label="${ariaLabel}">
   <defs>
     ${bank.renderDefs()}
   </defs>${cursorCss}
-  <rect width="760" height="40" fill="{{BG}}"/>
-  <rect x="16" y="17" width="6" height="6" fill="{{R100}}"/>
-  ${headingPath}
-  ${cmdPath}${countPath}${cursorMarkup}
+  <rect width="760" height="${totalH}" fill="{{BG}}"/>${divider}
+  ${heading.markup}
 </svg>
 `;
 }
@@ -88,12 +64,7 @@ function buildSectionBannerSvg(headingText, commandText, countText = "", blinkCu
 function buildDividerSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="24" viewBox="0 0 760 24" role="img" aria-hidden="true">
   <rect width="760" height="24" fill="{{BG}}"/>
-  <line x1="16" y1="12" x2="368" y2="12" stroke="{{R30}}" stroke-width="1"/>
-  <line x1="392" y1="12" x2="744" y2="12" stroke="{{R30}}" stroke-width="1"/>
-  <circle cx="380" cy="12" r="4" fill="none" stroke="{{R80}}" stroke-width="1"/>
-  <line x1="373" y1="12" x2="387" y2="12" stroke="{{R80}}" stroke-width="1"/>
-  <line x1="380" y1="5" x2="380" y2="19" stroke="{{R80}}" stroke-width="1"/>
-  <circle cx="380" cy="12" r="1.2" fill="{{R80}}"/>
+  ${renderDividerMarkup({ yOff: 0 })}
 </svg>
 `;
 }
@@ -355,15 +326,20 @@ function buildAboutSvg() {
     })
     .join("\n");
 
+  const topOffset = 64;
+  const heading = renderSectionHeading(bank, {
+    headingText: "ABOUT_ME",
+    commandText: "git log --graph",
+    yOff: 24,
+    blinkCursor: true,
+  });
+
   const css = buildCycleCss({
     prefix: "ag",
-    cycleMs: 11400,
     buildBuckets: 24,
-    clearBuckets: 16,
     buildStartMs: 150,
     buildEndMs: 2050,
-    clearStartMs: 9250,
-    clearEndMs: 10850,
+    extraRules: heading.cursorCssRule,
   });
   const bands = commits.map((_, i) => ({
     x: 14,
@@ -384,14 +360,17 @@ function buildAboutSvg() {
     mode: "row-stagger",
   });
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="${totalH}" viewBox="0 0 760 ${totalH}" role="img" aria-label="git log --graph — About Chris commit history">
+  const svgH = totalH + topOffset;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="${svgH}" viewBox="0 0 760 ${svgH}" role="img" aria-label="ABOUT_ME — git log --graph — About Chris commit timeline">
   <defs>
     ${bank.renderDefs()}
     ${mask}
   </defs>
   ${css}
-  <rect width="760" height="${totalH}" fill="{{BG}}"/>
-  <g mask="url(#ag-m)">
+  <rect width="760" height="${svgH}" fill="{{BG}}"/>
+  ${renderDividerMarkup({ yOff: 0 })}
+  ${heading.markup}
+  <g transform="translate(0,${topOffset})" mask="url(#ag-m)">
 ${spineSegments}
 ${rowsSvg}
   </g>
@@ -485,15 +464,19 @@ function buildStackSvg() {
     });
   });
 
+  const topOffset = 64;
+  const heading = renderSectionHeading(bank, {
+    headingText: "TECH_STACK",
+    commandText: "ls ~/stack | wc -l",
+    countText: "15",
+    yOff: 24,
+  });
+
   const css = buildCycleCss({
     prefix: "st",
-    cycleMs: 11800,
     buildBuckets: 20,
-    clearBuckets: 16,
     buildStartMs: 150,
     buildEndMs: 2050,
-    clearStartMs: 9550,
-    clearEndMs: 11150,
   });
   const mask = buildSquareMask({
     maskId: "st-m",
@@ -507,14 +490,17 @@ function buildStackSvg() {
   });
 
   const totalH = 148;
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="${totalH}" viewBox="0 0 760 ${totalH}" role="img" aria-label="Tech Stack — 15 tools: Arduino, ESP32, C, Python, MATLAB, TypeScript, JavaScript, HTML, Tailwind, Supabase, Vercel, GitHub, Logisim, Canva, After Effects">
+  const svgH = totalH + topOffset;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="${svgH}" viewBox="0 0 760 ${svgH}" role="img" aria-label="TECH_STACK — 15 tools: Arduino, ESP32, C, Python, MATLAB, TypeScript, JavaScript, HTML, Tailwind, Supabase, Vercel, GitHub, Logisim, Canva, After Effects">
   <defs>
     ${bank.renderDefs()}
     ${mask}
   </defs>
   ${css}
-  <rect width="760" height="${totalH}" fill="{{BG}}"/>
-  <g mask="url(#st-m)">
+  <rect width="760" height="${svgH}" fill="{{BG}}"/>
+  ${renderDividerMarkup({ yOff: 0 })}
+  ${heading.markup}
+  <g transform="translate(0,${topOffset})" mask="url(#st-m)">
 ${itemsSvg}
   </g>
 </svg>
@@ -596,15 +582,18 @@ function buildProjectsFilmStripSvg() {
     })
     .join("\n");
 
+  const topOffset = 64;
+  const heading = renderSectionHeading(bank, {
+    headingText: "PROJECTS",
+    commandText: "gh repo list --pinned",
+    yOff: 24,
+  });
+
   const css = buildCycleCss({
     prefix: "pg",
-    cycleMs: 11200,
     buildBuckets: 18,
-    clearBuckets: 16,
     buildStartMs: 150,
     buildEndMs: 2000,
-    clearStartMs: 9100,
-    clearEndMs: 10650,
   });
   const bands = entries.map((_, idx) => ({
     x: 14,
@@ -625,14 +614,17 @@ function buildProjectsFilmStripSvg() {
     mode: "row-stagger",
   });
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${totalH}" viewBox="0 0 ${width} ${totalH}" role="img" aria-label="PROJECTS — 01 Smart Disaster Monitoring System, 02 VVCE Connect, 03 THE RED STUDIOS website (RDX 3.0)">
+  const svgH = totalH + topOffset;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${svgH}" viewBox="0 0 ${width} ${svgH}" role="img" aria-label="PROJECTS — 01 Smart Disaster Monitoring System, 02 VVCE Connect, 03 THE RED STUDIOS website (RDX 3.0)">
   <defs>
     ${bank.renderDefs()}
     ${mask}
   </defs>
   ${css}
-  <rect width="${width}" height="${totalH}" fill="{{BG}}"/>
-  <g mask="url(#pg-m)">
+  <rect width="${width}" height="${svgH}" fill="{{BG}}"/>
+  ${renderDividerMarkup({ yOff: 0 })}
+  ${heading.markup}
+  <g transform="translate(0,${topOffset})" mask="url(#pg-m)">
 ${rowsSvg}
   </g>
 </svg>
@@ -686,15 +678,18 @@ function buildHackathonsSvg() {
     })
     .join("\n");
 
+  const topOffset = 64;
+  const heading = renderSectionHeading(bank, {
+    headingText: "HACKATHON_LOG",
+    commandText: "git tag --list",
+    yOff: 24,
+  });
+
   const css = buildCycleCss({
     prefix: "kg",
-    cycleMs: 11600,
     buildBuckets: 20,
-    clearBuckets: 16,
     buildStartMs: 150,
     buildEndMs: 2050,
-    clearStartMs: 9450,
-    clearEndMs: 11050,
   });
   const bands = items.map((_, i) => ({
     x: 14,
@@ -715,14 +710,17 @@ function buildHackathonsSvg() {
     mode: "row-stagger",
   });
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="${totalH}" viewBox="0 0 760 ${totalH}" role="img" aria-label="HACKATHON_LOG — git tag --list">
+  const svgH = totalH + topOffset;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="${svgH}" viewBox="0 0 760 ${svgH}" role="img" aria-label="HACKATHON_LOG — git tag --list">
   <defs>
     ${bank.renderDefs()}
     ${mask}
   </defs>
   ${css}
-  <rect width="760" height="${totalH}" fill="{{BG}}"/>
-  <g mask="url(#kg-m)">
+  <rect width="760" height="${svgH}" fill="{{BG}}"/>
+  ${renderDividerMarkup({ yOff: 0 })}
+  ${heading.markup}
+  <g transform="translate(0,${topOffset})" mask="url(#kg-m)">
 ${rowsSvg}
   </g>
 </svg>
@@ -798,19 +796,25 @@ function buildFooterSvg() {
     seedName: "footer-text",
     mode: "wipe-ltr",
   });
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="END_OF_TRANSMISSION · built with hardware, code and a camera · THE RED STUDIOS">
+  const topOffset = 24;
+  const svgH = height + topOffset;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${svgH}" viewBox="0 0 ${width} ${svgH}" role="img" aria-label="END_OF_TRANSMISSION · built with hardware, code and a camera · THE RED STUDIOS">
   <defs>
     ${bank.renderDefs()}
     ${textMask}
   </defs>
   ${css}
-  <rect width="${width}" height="${height}" fill="{{BG}}"/>
-  <g mask="url(#fg-m)">
-    ${cmdPaths}
-    ${endLinePaths}
+  <rect width="${width}" height="${svgH}" fill="{{BG}}"/>
+  ${renderDividerMarkup({ yOff: 0 })}
+  <g transform="translate(0,${topOffset})">
+    <g mask="url(#fg-m)">
+      ${cmdPaths}
+      ${endLinePaths}
+    </g>
+    <g class="fgb fgb21">${pctPath}</g>
+    <g>${leds.join("")}</g>
   </g>
-  <g class="fgb fgb21">${pctPath}</g>
-  <g>${leds.join("")}</g>
 </svg>
 `;
 }
@@ -837,11 +841,4 @@ writeSvg("stack.svg", buildStackSvg());
 writeSvg("projects.svg", buildProjectsFilmStripSvg());
 writeSvg("hackathons.svg", buildHackathonsSvg());
 writeSvg("footer.svg", buildFooterSvg());
-
-writeSvg("heading-about.svg", buildSectionBannerSvg("ABOUT_ME", "git log --graph", "", true));
-writeSvg("heading-stack.svg", buildSectionBannerSvg("TECH_STACK", "ls ~/stack | wc -l", "15"));
-writeSvg("heading-stats.svg", buildSectionBannerSvg("GITHUB_STATS", "gh api telemetry"));
-writeSvg("heading-contrib.svg", buildSectionBannerSvg("CONTRIBUTION_GRAPH", "gh contribution --year"));
-writeSvg("heading-projects.svg", buildSectionBannerSvg("PROJECTS", "gh repo list --pinned"));
-writeSvg("heading-hackathons.svg", buildSectionBannerSvg("HACKATHON_LOG", "git tag --list"));
-writeSvg("heading-telegram.svg", buildSectionBannerSvg("TELEGRAM", "cat contact.txt"));
+writeSvg("heading-telegram.svg", buildSectionBannerSvg("TELEGRAM", "cat contact.txt", "", false, true));

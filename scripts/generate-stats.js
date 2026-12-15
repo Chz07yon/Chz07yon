@@ -10,6 +10,7 @@ const fs = require("fs");
 const path = require("path");
 const { createGlyphBank } = require("./text-to-path");
 const { buildCycleCss } = require("./anim-cycle");
+const { renderDividerMarkup, renderSectionHeading } = require("./section-chrome");
 const themesConfig = require("./themes.json");
 
 const USERNAME = process.env.GITHUB_USERNAME || "Chz07yon";
@@ -381,27 +382,38 @@ function renderSvg(stats, explicitTheme, explicitMode) {
 
   const css = buildCycleCss({
     prefix: "sg",
-    cycleMs: 12200,
     buildBuckets: 24,
-    clearBuckets: 16,
     buildStartMs: 150,
     buildEndMs: 2050,
-    clearStartMs: 10000,
-    clearEndMs: 11600,
   });
+  const topOffset = 64;
+  const heading = renderSectionHeading(bank, {
+    headingText: "GITHUB_STATS",
+    commandText: "gh api telemetry",
+    yOff: 24,
+    fg: theme.fg,
+    r55: theme.r55,
+    r100: theme.r100,
+  });
+  const svgH = height + topOffset;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="GitHub Stats and Top Languages for ${escapeXml(USERNAME)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${svgH}" viewBox="0 0 ${width} ${svgH}" role="img" aria-label="GITHUB_STATS — GitHub Stats and Top Languages for ${escapeXml(USERNAME)}">
   <defs>
     ${bank.renderDefs()}
   </defs>
   ${css}
-  <rect width="${width}" height="${height}" fill="${theme.bg}"/>
-  ${wrapCell(0, `<rect x="16" y="17.5" width="5" height="5" fill="${theme.r100}"/>\n  ${statsHeading}\n  <line x1="20" y1="${barBottomY + 2}" x2="372" y2="${barBottomY + 2}" stroke="${theme.r30}" stroke-width="1"/>`)}
+  <rect width="${width}" height="${svgH}" fill="${theme.bg}"/>
+  ${renderDividerMarkup({ yOff: 0, r30: theme.r30, r80: theme.r80 })}
+  ${heading.markup}
+  <g transform="translate(0,${topOffset})">
+    <rect width="${width}" height="${height}" fill="${theme.bg}"/>
+    ${wrapCell(0, `<rect x="16" y="17.5" width="5" height="5" fill="${theme.r100}"/>\n    ${statsHeading}\n    <line x1="20" y1="${barBottomY + 2}" x2="372" y2="${barBottomY + 2}" stroke="${theme.r30}" stroke-width="1"/>`)}
 ${barsSvg}
-  ${wrapCell(1, `<line x1="392" y1="18" x2="392" y2="206" stroke="${theme.r30}" stroke-width="1"/>`)}
-  ${wrapCell(0, `<rect x="412" y="17.5" width="5" height="5" fill="${theme.r100}"/>\n  ${langsHeading}`)}
-  ${waffleCells.join("")}
+    ${wrapCell(1, `<line x1="392" y1="18" x2="392" y2="206" stroke="${theme.r30}" stroke-width="1"/>`)}
+    ${wrapCell(0, `<rect x="412" y="17.5" width="5" height="5" fill="${theme.r100}"/>\n    ${langsHeading}`)}
+    ${waffleCells.join("")}
 ${legendSvg}
+  </g>
 </svg>
 `;
 }

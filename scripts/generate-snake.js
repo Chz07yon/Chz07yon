@@ -10,6 +10,8 @@
 
 const fs = require("fs");
 const path = require("path");
+const { createGlyphBank } = require("./text-to-path");
+const { renderDividerMarkup, renderSectionHeading } = require("./section-chrome");
 const themesConfig = require("./themes.json");
 
 const USERNAME = process.env.GITHUB_USERNAME || "Chz07yon";
@@ -385,17 +387,36 @@ function assembleMinimalSvg({
   snakeClassAttr,
   progressClassAttr,
 }) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${ariaLabel}">
+  const bank = createGlyphBank("sn");
+  const topOffset = 64;
+  const heading = renderSectionHeading(bank, {
+    headingText: "CONTRIBUTION_GRAPH",
+    commandText: "gh contribution --year",
+    yOff: 24,
+    fg: theme.fg,
+    r55: theme.r55,
+    r100: theme.r100,
+  });
+  const svgH = height + topOffset;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${svgH}" viewBox="0 0 ${width} ${svgH}" role="img" aria-label="${ariaLabel}">
+  <defs>
+    ${bank.renderDefs()}
+  </defs>
 ${styleBlock}
-  <rect width="${width}" height="${height}" fill="${theme.bg}"/>
-  <g id="rs-grid">
-    ${cellRects.join("\n    ")}
+  <rect width="${width}" height="${svgH}" fill="${theme.bg}"/>
+  ${renderDividerMarkup({ yOff: 0, r30: theme.r30, r80: theme.r80 })}
+  ${heading.markup}
+  <g transform="translate(0,${topOffset})">
+    <g id="rs-grid">
+      ${cellRects.join("\n      ")}
+    </g>
+    <g${snakeClassAttr} id="rs-snake">
+      ${snakeMarkup}
+    </g>
+    <rect x="${gridX}" y="${progressY}" width="${gridW}" height="1" fill="${theme.r12}"/>
+    <rect${progressClassAttr} x="${gridX}" y="${progressY - 0.5}" width="${gridW}" height="2" rx="1" fill="${theme.r30}"/>
   </g>
-  <g${snakeClassAttr} id="rs-snake">
-    ${snakeMarkup}
-  </g>
-  <rect x="${gridX}" y="${progressY}" width="${gridW}" height="1" fill="${theme.r12}"/>
-  <rect${progressClassAttr} x="${gridX}" y="${progressY - 0.5}" width="${gridW}" height="2" rx="1" fill="${theme.r30}"/>
 </svg>
 `;
 }
