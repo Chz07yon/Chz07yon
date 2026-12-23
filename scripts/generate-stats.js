@@ -17,9 +17,9 @@ const USERNAME = process.env.GITHUB_USERNAME || "Chz07yon";
 const POSITIONAL_ARGS = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const OUTPUT_PATH = POSITIONAL_ARGS[0] || "out/stats-hud.svg";
 const DEFAULT_LIGHT = process.argv.includes("--light") || (process.env.THEME_MODE || "").toLowerCase() === "light";
-// Matches entries listed in hackathons.svg (4) and projects.svg (3)
+// Matches entries listed in hackathons.svg (4) and projects.svg (4)
 const HACKATHONS_ENTERED = 4;
-const LIVE_PROJECTS = 3;
+const LIVE_PROJECTS = 4;
 
 function resolveActiveTheme(explicitTheme) {
   const candidate = (explicitTheme || process.env.THEME || "").toLowerCase();

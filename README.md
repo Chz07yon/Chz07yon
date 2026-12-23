@@ -37,7 +37,7 @@
 <!-- ==================== PROJECTS ==================== -->
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/theme/light/projects.svg" />
-  <img src="assets/theme/projects.svg" width="100%" alt="PROJECTS — 01 Smart Disaster Monitoring System, 02 VVCE Connect, 03 THE RED STUDIOS website (RDX 3.0)" />
+  <img src="assets/theme/projects.svg" width="100%" alt="PROJECTS — 01 Smart Disaster Monitoring System, 02 VVCE Connect, 03 THE RED STUDIOS website (RDX 3.0), 04 Habitat Layout Creator (HLC)" />
 </picture>
 <!-- ==================== HACKATHON LOG ==================== -->
 <picture>
