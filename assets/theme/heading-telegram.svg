@@ -16,13 +16,13 @@
     <path id="bn13" d="M16 0L7 0L23-25L23-26L8-50L17-50L30-29L32-29L44-50L53-50L38-26L38-25L54 0L45 0L32-22L30-22L16 0Z"/>
   </defs>
   <rect width="760" height="64" fill="#0F0D0C"/>
-  <line x1="16" y1="12" x2="368" y2="12" stroke="#11393A" stroke-width="1"/>
-  <line x1="392" y1="12" x2="744" y2="12" stroke="#11393A" stroke-width="1"/>
-  <circle cx="380" cy="12" r="4" fill="none" stroke="#158387" stroke-width="1"/>
-  <line x1="373" y1="12" x2="387" y2="12" stroke="#158387" stroke-width="1"/>
-  <line x1="380" y1="5" x2="380" y2="19" stroke="#158387" stroke-width="1"/>
-  <circle cx="380" cy="12" r="1.2" fill="#158387"/>
-  <rect x="16" y="41" width="6" height="6" fill="#17A1A6"/>
+  <line x1="16" y1="12" x2="368" y2="12" stroke="#4F0A09" stroke-width="1"/>
+  <line x1="392" y1="12" x2="744" y2="12" stroke="#4F0A09" stroke-width="1"/>
+  <circle cx="380" cy="12" r="4" fill="none" stroke="#B90404" stroke-width="1"/>
+  <line x1="373" y1="12" x2="387" y2="12" stroke="#B90404" stroke-width="1"/>
+  <line x1="380" y1="5" x2="380" y2="19" stroke="#B90404" stroke-width="1"/>
+  <circle cx="380" cy="12" r="1.2" fill="#B90404"/>
+  <rect x="16" y="41" width="6" height="6" fill="#E30202"/>
   <g fill="#EFE3CC" transform="translate(30,49.5) scale(0.15)"><use xlink:href="#bn0"/><use xlink:href="#bn1" x="69"/><use xlink:href="#bn2" x="139"/><use xlink:href="#bn1" x="208"/><use xlink:href="#bn3" x="277"/><use xlink:href="#bn4" x="347"/><use xlink:href="#bn5" x="416"/><use xlink:href="#bn6" x="485"/></g>
-  <g fill="#135E61" transform="translate(128,49) scale(0.105)"><use xlink:href="#bn7"/><use xlink:href="#bn8" x="65"/><use xlink:href="#bn9" x="131"/><use xlink:href="#bn7" x="262"/><use xlink:href="#bn10" x="327"/><use xlink:href="#bn11" x="393"/><use xlink:href="#bn9" x="458"/><use xlink:href="#bn8" x="524"/><use xlink:href="#bn7" x="589"/><use xlink:href="#bn9" x="655"/><use xlink:href="#bn12" x="720"/><use xlink:href="#bn9" x="786"/><use xlink:href="#bn13" x="851"/><use xlink:href="#bn9" x="917"/></g>
+  <g fill="#840706" transform="translate(128,49) scale(0.105)"><use xlink:href="#bn7"/><use xlink:href="#bn8" x="65"/><use xlink:href="#bn9" x="131"/><use xlink:href="#bn7" x="262"/><use xlink:href="#bn10" x="327"/><use xlink:href="#bn11" x="393"/><use xlink:href="#bn9" x="458"/><use xlink:href="#bn8" x="524"/><use xlink:href="#bn7" x="589"/><use xlink:href="#bn9" x="655"/><use xlink:href="#bn12" x="720"/><use xlink:href="#bn9" x="786"/><use xlink:href="#bn13" x="851"/><use xlink:href="#bn9" x="917"/></g>
 </svg>
