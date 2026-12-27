@@ -39,7 +39,7 @@
     <g fill="#EFE3CC" transform="translate(32,19) scale(0.11)"><use xlink:href="#bt0"/><use xlink:href="#bt1" x="66"/><use xlink:href="#bt2" x="132"/></g>
   <g fill="#E30202" transform="translate(60.6,19) scale(0.11)"><use xlink:href="#bt3"/><use xlink:href="#bt2" x="66"/><use xlink:href="#bt4" x="132"/></g>
   <g fill="#EFE3CC" transform="translate(81.9,19) scale(0.11)"><use xlink:href="#bt5" x="66"/><use xlink:href="#bt0" x="132"/><use xlink:href="#bt6" x="199"/><use xlink:href="#bt4" x="265"/><use xlink:href="#bt7" x="331"/><use xlink:href="#bt8" x="397"/><use xlink:href="#bt5" x="463"/></g>
-    <rect x="11" y="25" width="4" height="4" fill="#E30202"/>
-    <line x1="17" y1="27" x2="141" y2="27" stroke="#4F0A09" stroke-width="1"/>
+    <rect x="11" y="25" width="4" height="4" fill="#17A1A6"/>
+    <line x1="17" y1="27" x2="141" y2="27" stroke="#11393A" stroke-width="1"/>
   </g>
 </svg>
